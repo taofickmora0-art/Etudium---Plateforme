@@ -6,6 +6,8 @@ import {
   Archive02Icon,
   ArrowTurnBackwardIcon,
   Delete02Icon,
+  FileEditIcon,
+  HourglassIcon,
   MoreVerticalIcon,
   PencilEdit02Icon,
   RefreshIcon,
@@ -21,6 +23,8 @@ import { actionsFormation, dejaPubliee, FenetresFormation, LIBELLES_ACTIONS, typ
 
 const ICONES: Record<ActionFormation, IconSvgElement> = {
   publier: Upload04Icon,
+  aVenir: HourglassIcon,
+  brouillon: FileEditIcon,
   renvoyer: ArrowTurnBackwardIcon,
   archiver: Archive02Icon,
   desactiver: UnavailableIcon,
@@ -55,7 +59,7 @@ export function MenuFormation({ formation: f, suiveurs }: Props) {
   const nom = `Actions pour « ${f.titre} »`;
   const items: MenuEntry[] = [
     { label: "Modifier", icon: PencilEdit02Icon, href: `/admin/formations/${f.id}` },
-    ...(f.statut === "publiee" ? [{ label: "Voir dans le catalogue", icon: ViewIcon, href: `/formations/${f.slug}` }] : []),
+    ...(f.statut === "publiee" || f.statut === "a_venir" ? [{ label: "Voir dans le catalogue", icon: ViewIcon, href: `/formations/${f.slug}` }] : []),
     ...(etats.length > 0 ? [{ separator: true as const }, ...etats.map((a) => ({ label: LIBELLES_ACTIONS[a], icon: ICONES[a], onSelect: ouvrir(a) }))] : []),
     { separator: true },
     { label: "Supprimer", icon: Delete02Icon, danger: true, onSelect: ouvrir(dejaPubliee(f) ? "suppressionImpossible" : "supprimer") },

@@ -12,7 +12,7 @@ import { peutDonnerAvis } from "@/lib/avis/regles";
 import type { AvisFormation } from "@/lib/avis/types";
 import type { CarteLivre } from "@/lib/bibliotheque/types";
 import type { Monetisation } from "@/lib/catalogue/monetisation";
-import { actionFiche, dureeLisible, estLeconDeContenu, etatAcces, leconsApercu, toutOuvert, type ActionFiche } from "@/lib/catalogue/regles";
+import { actionFiche, dureeLisible, estLeconDeContenu, etatAcces, leconsApercu, PHRASE_BIENTOT, toutOuvert, type ActionFiche, type Bientot } from "@/lib/catalogue/regles";
 import type { FicheFormation } from "@/lib/catalogue/types";
 import { cn } from "@/lib/cn";
 import type { StatutRendu } from "@/lib/exercices/types";
@@ -107,18 +107,20 @@ function CarteAcces({
   favori,
   acces,
   groupe,
+  bientot,
 }: {
   fiche: FicheFormation;
   progression: EtatProgression | null;
   favori: boolean | null;
   acces: AccesFormation | null;
   groupe: GroupeDeFormation | null;
+  bientot: Bientot | null;
 }) {
   const etat = etatDeLaCarte(fiche, acces);
   const parcours = [...fiche.parcours].sort((a, b) => a.ordre - b.ordre)[0];
   const apercus = leconsApercu(fiche);
   const suivie = progression?.commencee ? progression : null;
-  const reprise = suivie && (suivie.aReprendre || suivie.terminee);
+  const reprise = suivie && (suivie.aReprendre || suivie.terminee) && !bientot;
   const texte = "m-0 mt-2 text-sm leading-[22px] text-texte max-sm:text-[13px] max-sm:leading-5";
   const intitule = "text-sm leading-[22px] font-medium text-discret max-sm:text-[13px] max-sm:leading-5";
   const OUVERTE = {
@@ -132,13 +134,20 @@ function CarteAcces({
     <div className={CARTE_FICHE}>
       {suivie && <EnTeteProgression fiche={fiche} progression={suivie} />}
       {reprise && <ProchaineLecon fiche={fiche} progression={suivie} />}
-      {!reprise && etat !== "apercu" && etat !== "verrouillee" && (
+      {/* Rien ne s'ouvre encore (0082) : formation à venir, ou pré-lancement de la plateforme. */}
+      {bientot && (
+        <>
+          <span className={intitule}>Ouverture prochaine</span>
+          <p className={texte}>{PHRASE_BIENTOT[bientot]}</p>
+        </>
+      )}
+      {!bientot && !reprise && etat !== "apercu" && etat !== "verrouillee" && (
         <>
           <span className={intitule}>Votre formation</span>
           <p className={texte}>{OUVERTE[etat]}</p>
         </>
       )}
-      {!reprise && etat === "apercu" && (
+      {!bientot && !reprise && etat === "apercu" && (
         <>
           <span className={intitule}>Aperçu gratuit</span>
           <p className={texte}>{apercus.length > 1 ? `${apercus.length} leçons sont ouvertes en aperçu.` : "Une leçon est ouverte en aperçu."}</p>
@@ -150,7 +159,7 @@ function CarteAcces({
           )}
         </>
       )}
-      {!reprise && etat === "verrouillee" && (
+      {!bientot && !reprise && etat === "verrouillee" && (
         <>
           <span className="flex items-center gap-2 text-base leading-6 font-semibold text-encre max-sm:text-[15px]">
             <Icon icon={SquareLock02Icon} size={18} />
@@ -195,6 +204,13 @@ function CarteAcces({
 
 /** Le bouton du haut de la fiche, un seul (spec du 2 novembre 2026, §5) : s'inscrire, suivre le cours ou voir les abonnements. */
 function BoutonDuHaut({ fiche, action }: { fiche: FicheFormation; action: ActionFiche }) {
+  if (action.type === "bientot") {
+    return (
+      <Button size="lg" className={BOUTON_FICHE} disabled>
+        Ouverture prochaine
+      </Button>
+    );
+  }
   if (action.type === "inscrire") {
     return <BoutonInscription formationId={fiche.id} apres={action.apres ? adresseLecon(fiche.slug, action.apres.id) : null} className={BOUTON_FICHE} />;
   }
@@ -232,8 +248,11 @@ export function FicheConnectee({
   formateur = null,
   groupe = null,
   livres = [],
+  bientot = null,
 }: {
   fiche: FicheFormation;
+  /** Rien ne s'ouvre encore (0082) : formation à venir, ou pré-lancement de la plateforme ; null : comme d'habitude. */
+  bientot?: Bientot | null;
   /** Le lien compétence → monétisation (0048) : « À suivre d'abord », « Et ensuite ? Vendre cette compétence ». */
   monetisation?: Monetisation | null;
   progression?: EtatProgression | null;
@@ -260,7 +279,7 @@ export function FicheConnectee({
   // pas le voir disparaître de la note (spec des notifications, §5). Sinon, la note de la formation.
   const note = avis ? avis.resume.moyenne : fiche.note;
   const nbAvis = avis ? avis.resume.total : fiche.nbAvis;
-  const action = actionFiche(fiche, progression, acces);
+  const action = actionFiche(fiche, progression, acces, bientot !== null);
 
   return (
     <MiseEnPageFiche
@@ -269,7 +288,7 @@ export function FicheConnectee({
       cote={
         <>
           <FormateurDuCours fiche={fiche} formateur={formateur} />
-          <CarteAcces fiche={fiche} progression={progression} favori={favori} acces={acces} groupe={groupe} />
+          <CarteAcces fiche={fiche} progression={progression} favori={favori} acces={acces} groupe={groupe} bientot={bientot} />
           <CarteInclus fiche={fiche} />
         </>
       }

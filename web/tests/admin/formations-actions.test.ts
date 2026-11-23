@@ -220,6 +220,22 @@ describe("Back-office : formations", () => {
     expect(await setStatutFormation(F, "desactivee")).toEqual({ ok: false, message: "Appliquez la migration 0059 (guide « Ce qui te revient », section 60)." });
   });
 
+  it("« À venir » (0082) : un brouillon s'annonce, même sans leçon ; il revient en brouillon, jamais une formation publiée", async () => {
+    faux.repondre("formations.update", { data: [{ id: F }] });
+    expect(await setStatutFormation(F, "a_venir")).toEqual({ ok: true });
+    expect(faux.de("modules", "select")).toHaveLength(0);
+    expect(faux.de("formations", "update")[0].valeurs).toEqual({ statut: "a_venir" });
+    expect(await setStatutFormation(F, "brouillon")).toEqual({ ok: true });
+    // Remettre en brouillon ne vise qu'une formation à venir.
+    expect(faux.de("formations", "update")[1].filtres).toContainEqual(["eq", "statut", "a_venir"]);
+    faux.repondre("formations.update", { data: [] });
+    expect(await setStatutFormation(F, "brouillon")).toEqual({ ok: false, message: "Seule une formation à venir revient en brouillon." });
+    faux.repondre("formations.update", { error: { code: "P0001", message: "Seule une formation en brouillon peut être annoncée « à venir »." } });
+    expect(await setStatutFormation(F, "a_venir")).toEqual({ ok: false, message: "Seule une formation en brouillon peut être annoncée « à venir »." });
+    faux.repondre("formations.update", { error: { code: "22P02", message: 'invalid input value for enum statut_formation: "a_venir"' } });
+    expect(await setStatutFormation(F, "a_venir")).toEqual({ ok: false, message: "Appliquez la migration 0082 (guide « Ce qui te revient », section 81)." });
+  });
+
   it("seul un brouillon s'efface, avec ses fichiers", async () => {
     faux.repondre("formations.select", { data: { statut: "archivee", publiee_le: "2026-10-01T00:00:00Z" } });
     expect(await deleteFormation(F)).toEqual({ ok: false, message: "Une formation publiée s’archive, elle ne s’efface pas." });

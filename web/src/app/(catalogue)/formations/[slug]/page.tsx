@@ -13,6 +13,8 @@ import { ficheApercu, lienModifierLecons } from "@/lib/catalogue/apercu";
 import { avecBrouillonFormation, peutLireBrouillons } from "@/lib/editeur/apercu";
 import { Banner } from "@/components/ui/Banner";
 import { getFiche, lireMonetisation, listCatalogue } from "@/lib/catalogue/data";
+import { bientotDe } from "@/lib/catalogue/regles";
+import { lirePrelancement } from "@/lib/plateforme/prelancement";
 import { monetisationDe } from "@/lib/catalogue/monetisation";
 import { metadonneesFiche } from "@/lib/catalogue/partage";
 import type { FicheFormation } from "@/lib/catalogue/types";
@@ -73,15 +75,16 @@ async function Fiche({ params }: Params) {
   const monetisation = monetisationDe(fiche.id, liens, cartes);
   // Avis (1.11), progression (1.7) et favoris (1.9) : absents tant que leurs migrations ne sont pas appliquées. Le formateur
   // du cours (0070) : le bloc d'avant sans la migration.
+  // « Ouverture prochaine » (0082) : une formation à venir, ou le pré-lancement de la plateforme.
   if (!compte) {
-    const [avis, formateur] = await Promise.all([lireAvis(fiche.id), lireFormateurDeFiche(fiche.formateur?.id)]);
-    return <FichePublique fiche={fiche} avis={avis} monetisation={monetisation} formateur={formateur} livres={livres} />;
+    const [avis, formateur, prelancement] = await Promise.all([lireAvis(fiche.id), lireFormateurDeFiche(fiche.formateur?.id), lirePrelancement()]);
+    return <FichePublique fiche={fiche} avis={avis} monetisation={monetisation} formateur={formateur} livres={livres} bientot={bientotDe(fiche, prelancement, false)} />;
   }
   // L'équipe ou le formateur voit les informations générales du brouillon (fin du lot 4).
   const vue = peutLireBrouillons(compte.roles) ? await avecBrouillonFormation(fiche) : { fiche, brouillon: false };
   // Le meilleur score de chaque quiz, dans le programme (lot 3).
   const aDes = (type: string) => fiche.modules.some((m) => m.lecons.some((l) => l.type === type));
-  const [lignes, favoris, avis, lienModifier, scores, statuts, acces, formateur, groupe] = await Promise.all([
+  const [lignes, favoris, avis, lienModifier, scores, statuts, acces, formateur, groupe, prelancement] = await Promise.all([
     lireProgression(),
     lireFavoris(),
     lireAvis(fiche.id),
@@ -94,6 +97,7 @@ async function Fiche({ params }: Params) {
     lireFormateurDeFiche(fiche.formateur?.id),
     // Le groupe de discussion de la formation (0075) : « Rejoindre le groupe de discussion ». Pas en aperçu.
     apercu ? null : groupeDeLaFormation(fiche.id),
+    lirePrelancement(),
   ]);
   const page = (
     <FicheConnectee
@@ -109,6 +113,8 @@ async function Fiche({ params }: Params) {
       formateur={formateur}
       groupe={groupe}
       livres={livres}
+      // L'équipe et le formateur (formation ouverte pour eux, ou aperçu) voient tout, comme d'habitude.
+      bientot={bientotDe(fiche, prelancement, apercu || acces?.ouverte === true)}
     />
   );
   const avecBrouillon = vue.brouillon ? (

@@ -14,8 +14,7 @@ import {
   parcoursPrincipal,
   premiereLeconOuverte,
   programmeDeCarte,
-  titreModule,
-} from "@/lib/catalogue/regles";
+  titreModule, bientotDe } from "@/lib/catalogue/regles";
 import type { FicheFormation } from "@/lib/catalogue/types";
 import { parSlug } from "./cartes-design";
 
@@ -61,6 +60,8 @@ describe("Règles d'affichage du catalogue", () => {
     expect(badgeDeCarte(parSlug("intelligence-artificielle-etudes"))).toEqual({ tone: "nouveau", label: "Nouveau" });
     expect(badgeDeCarte(parSlug("marketing-digital-debutants"))).toBeUndefined();
     expect(badgeDeCarte(parSlug("microsoft-word-travaux-universitaires"))).toBeUndefined();
+    // Une formation « à venir » (0082, 23 novembre 2026) : ce badge passe avant les autres.
+    expect(badgeDeCarte({ ...parSlug("zotero-gerer-ses-references"), aVenir: true })).toEqual({ tone: "aVenir", label: "À venir" });
   });
 
   it("la couleur de l'illustration vient du premier parcours", () => {
@@ -175,5 +176,23 @@ describe("La fiche d'une formation (spec du 2 novembre 2026, §5)", () => {
     const l1 = fiche({}).modules[0].lecons[0];
     expect(actionFiche(fiche({ gratuite: false }), { commencee: true, aReprendre: l1, terminee: false }, null)).toEqual({ type: "lecon", libelle: "Poursuivre le cours", lecon: l1 });
     expect(actionFiche(fiche({ gratuite: false }), null, null)).toEqual({ type: "abonnements" });
+  });
+});
+
+describe("« Ouverture prochaine » (0082, 23 novembre 2026)", () => {
+  it("une formation à venir, ou le pré-lancement sans accès : ce seul bouton, quoi qu'il en soit de l'inscription", () => {
+    expect(actionFiche(fiche({ gratuite: true }), null, { inscrit: false, ouverte: false }, true)).toEqual({ type: "bientot" });
+    expect(actionFiche(fiche({ gratuite: false }), { commencee: true, aReprendre: null, terminee: false }, { inscrit: true, ouverte: false }, true)).toEqual({ type: "bientot" });
+    expect(actionFiche(fiche({ gratuite: true }), null, { inscrit: false, ouverte: true }, false)?.type).toBe("inscrire");
+  });
+});
+
+describe("Pourquoi ce n'est pas encore ouvert (0082)", () => {
+  it("à venir d'abord, puis le pré-lancement ; jamais pour qui a déjà l'accès (l'équipe, le formateur)", () => {
+    expect(bientotDe({ aVenir: true }, false, false)).toBe("a_venir");
+    expect(bientotDe({ aVenir: true }, true, false)).toBe("a_venir");
+    expect(bientotDe({ aVenir: false }, true, false)).toBe("prelancement");
+    expect(bientotDe({ aVenir: false }, false, false)).toBeNull();
+    expect(bientotDe({ aVenir: true }, true, true)).toBeNull();
   });
 });

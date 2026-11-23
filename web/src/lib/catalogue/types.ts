@@ -37,6 +37,8 @@ export type CarteCatalogue = {
   nbAvis: number;
   /** Chemin de l'image de couverture (espace « couvertures ») ; null : couverture par défaut du parcours. */
   couverture: string | null;
+  /** Annoncée « à venir » (0082) : visible, avec son badge, mais rien ne s'y suit encore. */
+  aVenir?: boolean;
 };
 
 /**

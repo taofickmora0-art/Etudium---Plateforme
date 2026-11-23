@@ -17,7 +17,7 @@ import { FenetreRenvoyerAuFormateur } from "../RenvoyerAuFormateur";
 // sa fiche (des boutons) et par le menu ⋮ de sa carte dans la liste (demande du 2 novembre 2026) : mêmes règles, mêmes
 // textes, mêmes messages.
 
-export type ActionFormation = "publier" | "renvoyer" | "archiver" | "desactiver" | "reactiver" | "republier" | "supprimer";
+export type ActionFormation = "publier" | "aVenir" | "brouillon" | "renvoyer" | "archiver" | "desactiver" | "reactiver" | "republier" | "supprimer";
 
 /** La fenêtre ouverte : celle d'une action, ou l'explication d'une suppression refusée (formation déjà publiée). */
 export type FenetreFormation = ActionFormation | "suppressionImpossible" | null;
@@ -25,13 +25,16 @@ export type FenetreFormation = ActionFormation | "suppressionImpossible" | null;
 type Resultat = { ok: boolean; message?: string; redirection?: string };
 
 /**
- * Les actions possibles selon l'état, dans l'ordre des boutons de l'onglet « Publication » : un brouillon se publie ou se
- * supprime ; en attente, il peut aussi repartir chez son formateur ; une formation publiée s'archive ou se désactive ;
- * désactivée, elle s'archive ou se réactive ; archivée, elle se republie.
+ * Les actions possibles selon l'état, dans l'ordre des boutons de l'onglet « Publication » : un brouillon se publie,
+ * s'annonce « à venir » (0082) ou se supprime ; en attente, il peut aussi repartir chez son formateur ; à venir, il se
+ * publie ou revient en brouillon ; une formation publiée s'archive ou se désactive ; désactivée, elle s'archive ou se
+ * réactive ; archivée, elle se republie.
  */
 export function actionsFormation({ statut, etat }: { statut: StatutFormation; etat: EtatFormation }): ActionFormation[] {
   const actions: ActionFormation[] = [];
-  if (statut === "brouillon") actions.push("publier");
+  if (statut === "brouillon" || statut === "a_venir") actions.push("publier");
+  if (statut === "brouillon") actions.push("aVenir");
+  if (statut === "a_venir") actions.push("brouillon");
   if (etat === "en_attente") actions.push("renvoyer");
   if (statut === "publiee" || statut === "desactivee") actions.push("archiver");
   if (statut === "publiee") actions.push("desactiver");
@@ -44,6 +47,8 @@ export function actionsFormation({ statut, etat }: { statut: StatutFormation; et
 /** Le libellé de chaque action (bouton de l'onglet « Publication », entrée du menu ⋮). */
 export const LIBELLES_ACTIONS: Record<ActionFormation, string> = {
   publier: "Publier",
+  aVenir: "Mettre à venir",
+  brouillon: "Remettre en brouillon",
   renvoyer: "Renvoyer au formateur",
   archiver: "Archiver",
   desactiver: "Désactiver",
@@ -54,7 +59,7 @@ export const LIBELLES_ACTIONS: Record<ActionFormation, string> = {
 
 /** Publiée au moins une fois : elle ne se supprime plus, elle s'archive (deleteFormation la refuse). */
 export function dejaPubliee({ statut, publieeLe }: { statut: StatutFormation; publieeLe?: string | null }): boolean {
-  return statut !== "brouillon" || Boolean(publieeLe);
+  return (statut !== "brouillon" && statut !== "a_venir") || Boolean(publieeLe);
 }
 
 type Props = {
@@ -95,6 +100,8 @@ export function FenetresFormation({ id, statut, suiveurs = null, fenetre, onFene
   };
   const archiver = lancer(() => setStatutFormation(id, "archivee"), "Formation archivée");
   const publier = lancer(() => setStatutFormation(id, "publiee"), "Formation publiée");
+  const annoncer = lancer(() => setStatutFormation(id, "a_venir"), "Formation annoncée « À venir »");
+  const retirer = lancer(() => setStatutFormation(id, "brouillon"), "Formation remise en brouillon");
   const impossible = {
     open: fenetre === "suppressionImpossible",
     onOpenChange: changer("suppressionImpossible"),
@@ -116,6 +123,26 @@ export function FenetresFormation({ id, statut, suiveurs = null, fenetre, onFene
         errorMessage={erreur}
         returnFocus={retourFocus}
         onConfirm={publier}
+      />
+      <ConfirmDialog
+        open={fenetre === "aVenir"}
+        onOpenChange={changer("aVenir")}
+        title="Annoncer cette formation « À venir » ?"
+        description="Elle apparaît au catalogue avec le badge « À venir », mais personne ne peut encore la suivre. Publiez-la pour tout ouvrir."
+        confirmLabel="Mettre à venir"
+        errorMessage={erreur}
+        returnFocus={retourFocus}
+        onConfirm={annoncer}
+      />
+      <ConfirmDialog
+        open={fenetre === "brouillon"}
+        onOpenChange={changer("brouillon")}
+        title="Remettre cette formation en brouillon ?"
+        description="Elle disparaît du catalogue. Vous pourrez l’annoncer de nouveau ou la publier."
+        confirmLabel="Remettre en brouillon"
+        errorMessage={erreur}
+        returnFocus={retourFocus}
+        onConfirm={retirer}
       />
       <ConfirmDialog
         open={fenetre === "republier"}

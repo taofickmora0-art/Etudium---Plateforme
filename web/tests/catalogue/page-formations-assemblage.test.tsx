@@ -15,6 +15,10 @@ const lireSuiviDuCompte = vi.fn<() => Promise<SuiviDuCompte>>();
 vi.mock("@/lib/mes-formations/data", () => ({ lireSuiviDuCompte: () => lireSuiviDuCompte() }));
 const lireApprenants = vi.fn<() => Promise<Record<string, number> | null>>();
 vi.mock("@/lib/inscriptions/data", () => ({ lireApprenants: () => lireApprenants() }));
+const lirePrelancement = vi.fn<() => Promise<boolean>>();
+vi.mock("@/lib/plateforme/prelancement", () => ({ lirePrelancement: () => lirePrelancement() }));
+const compteConnecte = vi.fn<() => Promise<{ roles: string[] } | null>>();
+vi.mock("@/lib/catalogue/visiteur", () => ({ compteConnecte: () => compteConnecte() }));
 
 const { PageCatalogue } = await import("@/components/catalogue/PageCatalogue");
 
@@ -40,6 +44,8 @@ describe("Page Formations assemblée", () => {
     lireSuiviDuCompte.mockReset();
     lireApprenants.mockReset();
     lireApprenants.mockResolvedValue({ [EXCEL]: 34 });
+    lirePrelancement.mockReset().mockResolvedValue(false);
+    compteConnecte.mockReset().mockResolvedValue({ roles: ["etudiant"] });
   });
 
   it("sans formation suivie : pas de rangée, « Toutes les formations » juste sous le titre", async () => {
@@ -106,5 +112,44 @@ describe("Page Formations assemblée", () => {
     expect(within(screen.getByRole("link", { name: /Maîtriser Microsoft Excel/ })).getByText("34 apprenants")).toBeInTheDocument();
     expect(screen.getAllByText("Voir le cours")).toHaveLength(10);
     expect(screen.queryByRole("button", { name: /favoris/ })).toBeNull();
+  });
+
+  describe("le pré-lancement (0082)", () => {
+    const BANDEAU = "Étudium ouvre bientôt : les formations s’ouvriront au lancement.";
+
+    it("sans pré-lancement : aucun bandeau", async () => {
+      lireSuiviDuCompte.mockResolvedValue(suivi());
+      await afficher(CONNECTE);
+      expect(screen.queryByText(BANDEAU)).toBeNull();
+    });
+
+    it("l'étudiant et le visiteur voient le bandeau, au-dessus des cartes toujours visibles", async () => {
+      lirePrelancement.mockResolvedValue(true);
+      lireSuiviDuCompte.mockResolvedValue(suivi());
+      const { unmount } = await afficher(CONNECTE);
+      expect(screen.getByText(BANDEAU).closest("[role=status]")).not.toBeNull();
+      expect(screen.getAllByText("Voir le cours")).toHaveLength(10);
+      unmount();
+      await afficher({ params: {}, variante: "public", chemin: "/formations" });
+      expect(screen.getByText(BANDEAU).closest("[role=status]")).not.toBeNull();
+      expect(compteConnecte).toHaveBeenCalledTimes(1);
+    });
+
+    it("ni l'équipe des contenus ni les formateurs (ils ouvrent tout) ; un compte illisible : le bandeau, le catalogue reste", async () => {
+      lirePrelancement.mockResolvedValue(true);
+      lireSuiviDuCompte.mockResolvedValue(suivi());
+      for (const roles of [["admin"], ["etudiant", "formateur"]]) {
+        compteConnecte.mockResolvedValueOnce({ roles });
+        const { unmount } = await afficher(CONNECTE);
+        expect(screen.queryByText(BANDEAU)).toBeNull();
+        unmount();
+      }
+      const espion = vi.spyOn(console, "error").mockImplementation(() => {});
+      compteConnecte.mockRejectedValueOnce(new Error("cookies"));
+      await afficher(CONNECTE);
+      expect(screen.getByText(BANDEAU)).toBeInTheDocument();
+      expect(screen.getAllByText("Voir le cours")).toHaveLength(10);
+      espion.mockRestore();
+    });
   });
 });

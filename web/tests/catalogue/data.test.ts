@@ -35,7 +35,12 @@ describe("Lecture du catalogue", () => {
     const [carte] = await listCatalogue();
     expect(carte).toMatchObject({ slug: "maitriser-microsoft-excel", dureeSecondes: 1920, nbModules: 2, nbLecons: 3, badge: "populaire" });
     expect(carte.parcours).toEqual([{ slug: "reussite-academique", nom: "Réussite académique", nomCourt: "Académique", couleur: "academique", ordre: 1, position: 2 }]);
-    expect(faux.de("formations", "select")[0].filtres).toContainEqual(["eq", "statut", "publiee"]);
+    // Les formations « à venir » aussi (0082) : au catalogue, avec leur badge.
+    expect(faux.de("formations", "select")[0].filtres).toContainEqual(["in", "statut", ["publiee", "a_venir"]]);
+    expect(carte.aVenir).toBe(false);
+    faux.vider();
+    faux.repondre("formations.select", { data: [{ ...LIGNE, statut: "a_venir" }] });
+    expect((await listCatalogue())[0].aVenir).toBe(true);
   });
 
   it("un parcours désactivé n'apparaît pas sur la carte", async () => {
@@ -84,7 +89,7 @@ describe("Lecture du catalogue", () => {
     expect(String(appel.valeurs)).toContain("formateurs(id, nom, titre, domaine, presentation)");
     expect(String(appel.valeurs)).not.toContain("lecons_contenus");
     expect(String(appel.valeurs)).toContain("accessible");
-    expect(appel.filtres).toContainEqual(["eq", "statut", "publiee"]);
+    expect(appel.filtres).toContainEqual(["in", "statut", ["publiee", "a_venir"]]);
     expect(appel.filtres).toContainEqual(["eq", "slug", "maitriser-microsoft-excel"]);
   });
 

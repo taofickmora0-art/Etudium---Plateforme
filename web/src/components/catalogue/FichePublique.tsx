@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import type { AvisFormation } from "@/lib/avis/types";
 import type { CarteLivre } from "@/lib/bibliotheque/types";
 import type { Monetisation } from "@/lib/catalogue/monetisation";
-import { leconsApercu } from "@/lib/catalogue/regles";
+import { leconsApercu, PHRASE_BIENTOT, type Bientot } from "@/lib/catalogue/regles";
 import type { FicheFormation } from "@/lib/catalogue/types";
 import type { ApercuFormateur } from "@/lib/formateurs/types";
 import { BandeAppelAction } from "./BlocsFiche";
@@ -28,7 +28,7 @@ import {
  * La carte d'accès du visiteur : ce que la formation lui demande (un compte gratuit, ou un abonnement) et l'aperçu
  * gratuit. Le bouton pour créer son compte est en haut de la fiche (« S’inscrire à ce cours »).
  */
-function CarteOffre({ fiche }: { fiche: FicheFormation }) {
+function CarteOffre({ fiche, bientot }: { fiche: FicheFormation; bientot: Bientot | null }) {
   const parcours = [...fiche.parcours].sort((a, b) => a.ordre - b.ordre)[0];
   const apercus = leconsApercu(fiche);
   const texte = "m-0 mt-1 text-sm leading-[22px] text-pretty text-discret max-sm:text-[13px] max-sm:leading-5";
@@ -50,7 +50,9 @@ function CarteOffre({ fiche }: { fiche: FicheFormation }) {
           <p className={texte}>Basique, Standard ou Premium : 3 mois, 6 mois ou 1 an.</p>
         </>
       )}
-      {apercus[0] && (
+      {/* Rien ne s'ouvre encore (0082) : ni aperçu, une phrase. */}
+      {bientot && <p className="m-0 mt-3.5 border-t border-bordure-carte pt-3.5 text-sm leading-[22px] text-texte max-sm:text-[13px] max-sm:leading-5">{PHRASE_BIENTOT[bientot]}</p>}
+      {!bientot && apercus[0] && (
         <>
           <p className="m-0 mt-3.5 border-t border-bordure-carte pt-3.5 text-sm leading-[22px] text-texte max-sm:text-[13px] max-sm:leading-5">
             {apercus.length > 1 ? `${apercus.length} leçons sont ouvertes en aperçu.` : "Une leçon est ouverte en aperçu."}
@@ -76,8 +78,11 @@ export function FichePublique({
   monetisation = null,
   formateur = null,
   livres = [],
+  bientot = null,
 }: {
   fiche: FicheFormation;
+  /** Rien ne s'ouvre encore (0082) : formation à venir, ou pré-lancement ; « Créer mon compte » plutôt que « S'inscrire à ce cours ». */
+  bientot?: Bientot | null;
   /** Null sans la migration 0010. */
   avis?: AvisFormation | null;
   /** Le lien compétence → monétisation (0048) : « À suivre d'abord », « Et ensuite ? Vendre cette compétence ». */
@@ -98,7 +103,7 @@ export function FichePublique({
               fiche={fiche}
               action={
                 <Button asChild size="lg" className={BOUTON_FICHE}>
-                  <Link href={inscription}>S’inscrire à ce cours</Link>
+                  <Link href={inscription}>{bientot ? "Créer mon compte" : "S’inscrire à ce cours"}</Link>
                 </Button>
               }
             />
@@ -107,7 +112,7 @@ export function FichePublique({
           cote={
             <>
               <FormateurDuCours fiche={fiche} formateur={formateur} />
-              <CarteOffre fiche={fiche} />
+              <CarteOffre fiche={fiche} bientot={bientot} />
               <CarteInclus fiche={fiche} />
             </>
           }

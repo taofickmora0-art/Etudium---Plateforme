@@ -11,6 +11,8 @@ import { actionsFormation, FenetresFormation, LIBELLES_ACTIONS, type ActionForma
 /** L'allure de chaque bouton : l'action principale en bleu, les retraits en contour, les actions graves en rouge doux. */
 const VARIANTES: Record<ActionFormation, ComponentProps<typeof Button>["variant"]> = {
   publier: "principal",
+  aVenir: "contour",
+  brouillon: "contour",
   renvoyer: "contour",
   archiver: "contour",
   desactiver: "dangerDoux",
@@ -21,6 +23,7 @@ const VARIANTES: Record<ActionFormation, ComponentProps<typeof Button>["variant"
 
 const EXPLICATION: Record<StatutFormation, string> = {
   brouillon: "Brouillon : visible seulement par l’équipe et par son formateur.",
+  a_venir: "À venir : visible dans le catalogue avec son badge, mais personne ne peut encore la suivre.",
   publiee: "Publiée : visible dans le catalogue.",
   archivee: "Archivée : retirée du catalogue. Rien n’est supprimé.",
   desactivee: "Désactivée : plus aucun accès pour les étudiants. Leur progression, leurs certificats et leurs avis sont gardés.",

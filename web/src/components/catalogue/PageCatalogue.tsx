@@ -1,4 +1,9 @@
 import { siTablesAbsentes } from "@/components/admin/TablesAbsentes";
+import { Banner } from "@/components/ui/Banner";
+import { compteConnecte } from "@/lib/catalogue/visiteur";
+import { PHRASE_BIENTOT } from "@/lib/catalogue/regles";
+import { peutLireBrouillons } from "@/lib/editeur/apercu";
+import { lirePrelancement } from "@/lib/plateforme/prelancement";
 import { listCatalogue, listParcoursCatalogue } from "@/lib/catalogue/data";
 import { ecrireFiltres, lireFiltres, type Filtres } from "@/lib/catalogue/filtres";
 import type { EtatsCartes } from "@/lib/catalogue/types";
@@ -48,11 +53,15 @@ export async function PageCatalogue({
       listParcoursCatalogue(),
       ouRien(lireApprenants, "du nombre d'apprenants"),
       variante === "connecte" ? ouRien(lireSuiviDuCompte, "des formations suivies") : Promise.resolve(null),
+      lirePrelancement(),
+      variante === "connecte" ? ouRien(compteConnecte, "du compte") : Promise.resolve(null),
     ]);
   } catch (erreur) {
     return siTablesAbsentes(erreur);
   }
-  const [cartes, parcours, apprenants, suivi] = donnees;
+  const [cartes, parcours, apprenants, suivi, prelancement, compte] = donnees;
+  // Le pré-lancement (0082) se dit en haut du catalogue, sauf à l'équipe et aux formateurs (ils ouvrent tout).
+  const bandeau = prelancement && !(compte && peutLireBrouillons(compte.roles)) ? <Banner tone="information" title={PHRASE_BIENTOT.prelancement} /> : null;
   // Sans formation suivie, aucune rangée : pas d'espace vide sous le titre.
   const suivies = avecMesFormations ? (suivi?.suivies ?? []) : [];
   const rangee = suivies.length > 0 ? <ListeMesFormations suivies={suivies} /> : undefined;
@@ -61,7 +70,7 @@ export async function PageCatalogue({
   const filtres = { ...lireFiltres(params, parcours.map((p) => p.slug)), ...imposer };
   // La clé suit les filtres de l'adresse : une navigation (« Toutes les formations » dans le menu) repart de zéro
   // au lieu de garder l'état précédent du catalogue.
-  return (
+  const catalogue = (
     <Catalogue
       key={ecrireFiltres(filtres) || "tous"}
       cartes={cartes}
@@ -73,5 +82,13 @@ export async function PageCatalogue({
       rangee={rangee}
       etats={etats}
     />
+  );
+  return bandeau ? (
+    <div className="flex flex-col gap-4">
+      {bandeau}
+      {catalogue}
+    </div>
+  ) : (
+    catalogue
   );
 }

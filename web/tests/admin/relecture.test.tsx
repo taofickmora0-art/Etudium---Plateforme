@@ -184,6 +184,7 @@ describe("Relecture au back-office", () => {
       "Toutes",
       "En attente",
       "Brouillons",
+      "À venir",
       "Publiées",
       "Désactivées",
       "Archivées",

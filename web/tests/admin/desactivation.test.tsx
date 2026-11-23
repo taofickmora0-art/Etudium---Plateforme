@@ -78,6 +78,7 @@ describe("Désactiver une formation au back-office", () => {
       "Toutes",
       "En attente",
       "Brouillons",
+      "À venir",
       "Publiées",
       "Désactivées",
       "Archivées",

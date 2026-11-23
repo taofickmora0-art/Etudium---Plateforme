@@ -61,7 +61,9 @@ export const libelleExercice = (statut?: StatutRendu) => (statut ? `Exercice · 
  * Le badge d'une carte, un seul et le même partout (spec §11) : « Gratuit » d'abord, puis le badge saisi au
  * back-office (Populaire, Nouveau). Plus de « Complémentaire » : aucune formation ne s'achète seule (restructuration, §5.2).
  */
-export function badgeDeCarte(carte: Pick<CarteCatalogue, "gratuite" | "badge">): CardTag | undefined {
+export function badgeDeCarte(carte: Pick<CarteCatalogue, "gratuite" | "badge" | "aVenir">): CardTag | undefined {
+  // « À venir » (0082) passe avant tout : rien ne s'y suit encore.
+  if (carte.aVenir) return { tone: "aVenir", label: "À venir" };
   if (carte.gratuite) return { tone: "gratuit", label: "Gratuit" };
   if (carte.badge === "populaire") return { tone: "populaire", label: "Populaire" };
   if (carte.badge === "nouveau") return { tone: "nouveau", label: "Nouveau" };
@@ -108,12 +110,33 @@ export const estLeconDeContenu = (l: { type?: string }) => (l.type ?? "lecon") =
 /** Le titre d'un module, le même partout (fiche, programme de la leçon, tiroir, en-tête) : « Module 2 - Formules ». */
 export const titreModule = (numero: number, titre: string) => `Module ${numero} - ${titre}`;
 
+/** Pourquoi rien ne s'ouvre encore (0082) : la formation est annoncée « à venir », ou la plateforme est en pré-lancement. */
+export type Bientot = "a_venir" | "prelancement";
+
+/** Ce que la fiche en dit, en une phrase. */
+export const PHRASE_BIENTOT: Record<Bientot, string> = {
+  a_venir: "Cette formation arrive bientôt : elle s’ouvrira à sa publication.",
+  prelancement: "Étudium ouvre bientôt : les formations s’ouvriront au lancement.",
+};
+
+/**
+ * « Ouverture prochaine » ? Pas pour qui a déjà l'accès (`ouverte` : l'équipe, le formateur, la base les laisse entrer) ;
+ * sinon une formation à venir, puis le pré-lancement de la plateforme.
+ */
+export function bientotDe(fiche: Pick<CarteCatalogue, "aVenir">, prelancement: boolean, ouverte: boolean): Bientot | null {
+  if (ouverte) return null;
+  if (fiche.aVenir) return "a_venir";
+  return prelancement ? "prelancement" : null;
+}
+
 /** Le bouton du haut de la fiche (spec du 2 novembre 2026, §5) : un seul, selon l'inscription et l'accès. */
 export type ActionFiche =
   /** « S'inscrire à ce cours » ; `apres` : la leçon de « Commencer le cours » une fois inscrit (la première du programme). */
   | { type: "inscrire"; apres: LeconFiche | null }
   | { type: "lecon"; libelle: "Commencer le cours" | "Poursuivre le cours" | "Revoir la formation"; lecon: LeconFiche }
-  | { type: "abonnements" };
+  | { type: "abonnements" }
+  /** « Ouverture prochaine » (0082) : formation à venir, ou pré-lancement de la plateforme sans accès. */
+  | { type: "bientot" };
 
 /**
  * Le bouton du haut de la fiche d'un compte connecté. Avec l'inscription (migration 0069) : non inscrit à une formation
@@ -126,7 +149,9 @@ export function actionFiche(
   fiche: Pick<FicheFormation, "gratuite" | "modules">,
   progression: { commencee: boolean; aReprendre: LeconFiche | null; terminee: boolean } | null,
   acces: AccesFormation | null,
+  bientot = false,
 ): ActionFiche | null {
+  if (bientot) return { type: "bientot" };
   if (acces && !acces.ouverte) return fiche.gratuite ? null : { type: "abonnements" };
   if (acces && !acces.inscrit && !toutOuvert(fiche)) return { type: "inscrire", apres: lecons(fiche)[0] ?? null };
   const premiere = premiereLeconOuverte(fiche);

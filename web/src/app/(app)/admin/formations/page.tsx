@@ -4,6 +4,8 @@ import Link from "next/link";
 import { BookOpen01Icon, Clock01Icon, PencilEdit02Icon, UserMultipleIcon } from "@hugeicons/core-free-icons";
 import { FiltreStatut } from "@/components/admin/FiltreStatut";
 import { chiffresDesEtats, GrilleFormationsAdmin } from "@/components/admin/formations/GrilleFormationsAdmin";
+import { ReglagePrelancement } from "@/components/admin/formations/ReglagePrelancement";
+import { lirePrelancement } from "@/lib/plateforme/prelancement";
 import { PageAdmin } from "@/components/admin/PageAdmin";
 import { siTablesAbsentes } from "@/components/admin/TablesAbsentes";
 import { GRILLE_CHIFFRES, Tuile } from "@/components/tableau/Blocs";
@@ -27,7 +29,7 @@ const NOUVELLE = (
   </Button>
 );
 
-const FILTRES: FiltreEtat[] = ["en_attente", "brouillon", "publiee", "desactivee", "archivee"];
+const FILTRES: FiltreEtat[] = ["en_attente", "brouillon", "a_venir", "publiee", "desactivee", "archivee"];
 
 const chiffre = (n: number) => n.toLocaleString("fr-FR");
 
@@ -41,15 +43,18 @@ async function ListeFormations({ searchParams }: Recherche) {
   const filtre = FILTRES.find((f) => f === statut) ?? null;
   let formations: FormationResume[];
   let chiffres: ChiffresFormations | null;
+  let prelancement: boolean;
   try {
-    [formations, chiffres] = await Promise.all([listFormations(), lireChiffresFormations()]);
+    [formations, chiffres, prelancement] = await Promise.all([listFormations(), lireChiffresFormations(), lirePrelancement()]);
   } catch (erreur) {
     return <PageAdmin titre="Formations" fil={[{ label: "Formations" }]}>{siTablesAbsentes(erreur, { equipe: true })}</PageAdmin>;
   }
   const affichees = filtre ? formations.filter((f) => correspondAuFiltre(f.etat, filtre)) : formations;
   const etats = chiffresDesEtats(formations);
   return (
-    <PageAdmin titre="Formations" description="Brouillons, formations publiées, désactivées et archivées." fil={[{ label: "Formations" }]} action={NOUVELLE}>
+    <PageAdmin titre="Formations" description="Brouillons, formations à venir, publiées, désactivées et archivées." fil={[{ label: "Formations" }]} action={NOUVELLE}>
+      {/* Le pré-lancement de la plateforme (0082) : les formations se voient, rien ne s'ouvre encore aux étudiants. */}
+      <ReglagePrelancement actif={prelancement} className="mb-6" />
       {formations.length === 0 ? (
         <EmptyState
           icon={BookOpen01Icon}

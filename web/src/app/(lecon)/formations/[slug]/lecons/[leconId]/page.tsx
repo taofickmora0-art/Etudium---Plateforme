@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { siTablesAbsentes } from "@/components/admin/TablesAbsentes";
 import { moiCommunaute } from "@/components/communaute/ContenuCommunaute";
 import { adresseLecon } from "@/components/catalogue/ProgrammeFiche";
@@ -27,6 +27,7 @@ import { etatFormation } from "@/lib/progression/regles";
 import { lireMesScores } from "@/lib/quiz/data";
 import { lireStatutsExercices } from "@/lib/exercices/data";
 import { groupeDeLaFormation } from "@/lib/groupes/data";
+import { lirePrelancement } from "@/lib/plateforme/prelancement";
 import type { DonneesLecon } from "@/lib/lecon/types";
 
 type Params = { params: Promise<{ slug: string; leconId: string }> };
@@ -82,6 +83,10 @@ async function Lecon({ params }: Params) {
   }
   // Formation non publiée (sauf aperçu), leçon d'une autre formation ou adresse inventée : page introuvable.
   if (!donnees) notFound();
+  // Rien ne s'ouvre encore (0082) : formation à venir, ou pré-lancement de la plateforme. Qui n'a pas l'accès à cette
+  // leçon (l'équipe et le formateur l'ont) retourne à la fiche, qui dit « Ouverture prochaine ».
+  const ouverte = donnees.fiche.modules.some((m) => m.lecons.some((l) => l.id === leconId && l.accessible));
+  if (!apercuFormation && !ouverte && (donnees.fiche.aVenir || (await lirePrelancement()))) redirect(`/formations/${slug}`);
 
   const { lecon } = donnees;
   // Une leçon en brouillon n'est lue que par l'équipe et le formateur : c'est un aperçu, comme une formation non publiée.

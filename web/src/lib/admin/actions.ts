@@ -455,11 +455,12 @@ async function enregistrerMonetisation(supabase: Supabase, id: string, parcoursC
 }
 
 /**
- * Publier (au moins une leçon), archiver, republier, désactiver ou réactiver une formation. La base garde les passages
- * permis (0059 : seule une formation publiée se désactive ; une formation désactivée redevient publiée).
+ * Publier (au moins une leçon), archiver, republier, désactiver ou réactiver une formation ; l'annoncer « à venir », avec
+ * ou sans leçons, ou la remettre en brouillon (0082). La base garde les passages permis (0059 : seule une formation
+ * publiée se désactive ; 0082 : seul un brouillon s'annonce « à venir »).
  */
-export async function setStatutFormation(id: string, statut: "publiee" | "archivee" | "desactivee"): Promise<Resultat> {
-  if (!estUuid(id) || !["publiee", "archivee", "desactivee"].includes(statut)) return { ok: false, message: ECHEC };
+export async function setStatutFormation(id: string, statut: "publiee" | "archivee" | "desactivee" | "a_venir" | "brouillon"): Promise<Resultat> {
+  if (!estUuid(id) || !["publiee", "archivee", "desactivee", "a_venir", "brouillon"].includes(statut)) return { ok: false, message: ECHEC };
   try {
     const garde = await exigerDomaine("contenus");
     if ("erreur" in garde) return { ok: false, message: garde.erreur };
@@ -475,9 +476,15 @@ export async function setStatutFormation(id: string, statut: "publiee" | "archiv
       const lecons = modules.reduce((total, m) => total + (m.lecons ?? []).filter((l) => l.publiee !== false && estLeconDeContenu(l)).length, 0);
       if (lecons === 0) return { ok: false, message: FORMATION_VIDE };
     }
-    const { error } = await supabase.from("formations").update({ statut }).eq("id", id);
-    // Avant la 0059, l'état « desactivee » n'existe pas (valeur d'énumération refusée, 22P02).
+    // Remettre en brouillon ne vise qu'une formation à venir : jamais une formation publiée (ses inscrits perdraient tout).
+    const { data, error } =
+      statut === "brouillon"
+        ? await supabase.from("formations").update({ statut }).eq("id", id).eq("statut", "a_venir").select("id")
+        : await supabase.from("formations").update({ statut }).eq("id", id);
+    if (!error && statut === "brouillon" && (!Array.isArray(data) || data.length === 0)) return { ok: false, message: "Seule une formation à venir revient en brouillon." };
+    // Avant la 0059 (ou la 0082), l'état « desactivee » (ou « a_venir ») n'existe pas (valeur d'énumération refusée, 22P02).
     if (error?.code === "22P02" && statut === "desactivee") return { ok: false, message: "Appliquez la migration 0059 (guide « Ce qui te revient », section 60)." };
+    if (error?.code === "22P02" && statut === "a_venir") return { ok: false, message: "Appliquez la migration 0082 (guide « Ce qui te revient », section 81)." };
     if (error) return { ok: false, message: error.code === "P0001" && error.message ? typographie(error.message) : ECHEC };
   } catch {
     return { ok: false, message: ECHEC };

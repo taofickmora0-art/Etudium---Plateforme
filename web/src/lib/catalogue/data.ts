@@ -7,7 +7,8 @@ import type { LienMonetisation } from "./monetisation";
 import { estLeconDeContenu } from "./regles";
 import type { CarteCatalogue, FicheFormation, LeconFiche, ModuleFiche, ParcoursCatalogue } from "./types";
 
-// Lecture du catalogue : formations publiées seulement, même pour l'équipe (les brouillons se voient au back-office).
+// Lecture du catalogue : formations publiées et « à venir » (0082) seulement, même pour l'équipe (les brouillons se
+// voient au back-office).
 // Les règles d'accès de la 0004 s'appliquent (un visiteur est « anon ») ; le contenu des leçons (vidéo) n'est jamais lu ici.
 
 /** Forme d'une adresse de formation (spec §2) : sinon, page introuvable sans interroger la base. */
@@ -15,7 +16,9 @@ const ADRESSE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const COLONNES_PARCOURS = "slug, nom, nom_court, couleur, ordre, actif";
 const COLONNES_CARTE =
-  "id, slug, titre, resume, niveau, gratuite, badge, publiee_le, " + `formations_parcours(ordre, parcours(${COLONNES_PARCOURS}))`;
+  "id, slug, titre, resume, niveau, gratuite, badge, publiee_le, statut, " + `formations_parcours(ordre, parcours(${COLONNES_PARCOURS}))`;
+/** Les formations du catalogue : publiées, et annoncées « à venir » (0082). */
+const AU_CATALOGUE = ["publiee", "a_venir"];
 
 // Colonnes des migrations récentes : note et nombre d'avis (0010), couverture (0012). Une colonne absente (42703)
 // fait relire sans elle : le catalogue s'affiche avant que les migrations soient appliquées.
@@ -63,6 +66,7 @@ function versCarte(f: Ligne, lecons: Ligne[], nbModules: number): CarteCatalogue
     note: f.note_moyenne === null || f.note_moyenne === undefined ? null : Number(f.note_moyenne),
     nbAvis: Number(f.nb_avis ?? 0),
     couverture: texte(f.couverture) || null,
+    aVenir: texte(f.statut) === "a_venir",
   };
 }
 
@@ -71,7 +75,7 @@ export async function listCatalogue(): Promise<CarteCatalogue[]> {
   const supabase = await createClient();
   const lignes = (await lireAvecRepli(VARIANTES_CARTES, (variante) => {
     const [notes, lecons = ""] = variante.split("|");
-    return supabase.from("formations").select(`${COLONNES_CARTE}${notes}, modules(lecons(duree_secondes${lecons}))`).eq("statut", "publiee");
+    return supabase.from("formations").select(`${COLONNES_CARTE}${notes}, modules(lecons(duree_secondes${lecons}))`).in("statut", AU_CATALOGUE);
   })) as Ligne[] | null;
   return (lignes ?? []).map((f) => versCarte(f, liste(f.modules).flatMap((m) => liste(m.lecons)), liste(f.modules).length));
 }
@@ -182,11 +186,11 @@ function versFiche(f: Ligne): FicheFormation {
 export const getFiche = cache(async (slug: string): Promise<FicheFormation | null> => {
   if (demoModeActive() || !ADRESSE.test(slug)) return null;
   const supabase = await createClient();
-  const f = (await avecFiche((variante) => supabase.from("formations").select(colonnesFiche(variante)).eq("statut", "publiee").eq("slug", slug).maybeSingle())) as Ligne | null;
+  const f = (await avecFiche((variante) => supabase.from("formations").select(colonnesFiche(variante)).in("statut", AU_CATALOGUE).eq("slug", slug).maybeSingle())) as Ligne | null;
   return f ? versFiche(f) : null;
 });
 
-export type StatutFiche = "publiee" | "archivee" | "brouillon" | "desactivee";
+export type StatutFiche = "publiee" | "a_venir" | "archivee" | "brouillon" | "desactivee";
 
 /**
  * Les fiches de plusieurs formations (Mes formations, Favoris), quel que soit leur statut : les règles de la base
@@ -195,7 +199,7 @@ export type StatutFiche = "publiee" | "archivee" | "brouillon" | "desactivee";
 export async function listFiches(ids: string[]): Promise<(FicheFormation & { statut: StatutFiche })[]> {
   if (demoModeActive() || ids.length === 0) return [];
   const supabase = await createClient();
-  const lignes = (await avecFiche((variante) => supabase.from("formations").select(`${colonnesFiche(variante)}, statut`).in("id", ids))) as Ligne[] | null;
+  const lignes = (await avecFiche((variante) => supabase.from("formations").select(colonnesFiche(variante)).in("id", ids))) as Ligne[] | null;
   return liste(lignes).map((f) => ({ ...versFiche(f), statut: (texte(f.statut) || "publiee") as StatutFiche }));
 }
 
@@ -206,6 +210,6 @@ export async function listFiches(ids: string[]): Promise<(FicheFormation & { sta
 export const lireFicheParAdresse = cache(async (slug: string): Promise<(FicheFormation & { statut: StatutFiche }) | null> => {
   if (demoModeActive() || !ADRESSE.test(slug)) return null;
   const supabase = await createClient();
-  const f = (await avecFiche((variante) => supabase.from("formations").select(`${colonnesFiche(variante)}, statut`).eq("slug", slug).maybeSingle())) as Ligne | null;
+  const f = (await avecFiche((variante) => supabase.from("formations").select(colonnesFiche(variante)).eq("slug", slug).maybeSingle())) as Ligne | null;
   return f ? { ...versFiche(f), statut: (texte(f.statut) || "publiee") as StatutFiche } : null;
 });

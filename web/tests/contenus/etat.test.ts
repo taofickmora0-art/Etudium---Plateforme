@@ -29,11 +29,12 @@ describe("État d'une formation", () => {
       brouillon: "Brouillon",
       en_attente: "En attente de validation",
       a_corriger: "À corriger",
+      a_venir: "À venir",
       publiee: "Publiée",
       desactivee: "Désactivée",
       archivee: "Archivée",
     });
-    expect(TON_ETAT).toEqual({ brouillon: "enAttente", en_attente: "populaire", a_corriger: "echoue", publiee: "valide", desactivee: "echoue", archivee: "aCorriger" });
+    expect(TON_ETAT).toEqual({ brouillon: "enAttente", en_attente: "populaire", a_corriger: "echoue", a_venir: "aVenir", publiee: "valide", desactivee: "echoue", archivee: "aCorriger" });
   });
 
   it("le filtre du back-office : Brouillons réunit les brouillons et ceux à corriger", () => {
@@ -45,5 +46,8 @@ describe("État d'une formation", () => {
     expect(correspondAuFiltre("archivee", "publiee")).toBe(false);
     expect(correspondAuFiltre("desactivee", "desactivee")).toBe(true);
     expect(correspondAuFiltre("desactivee", "publiee")).toBe(false);
+    expect(correspondAuFiltre("a_venir", "a_venir")).toBe(true);
+    expect(correspondAuFiltre("a_venir", "publiee")).toBe(false);
+    expect(correspondAuFiltre("a_venir", "brouillon")).toBe(false);
   });
 });

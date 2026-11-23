@@ -30,6 +30,7 @@ const STATUT_DE: Record<Etat, FormationResume["statut"]> = {
   brouillon: "brouillon",
   en_attente: "brouillon",
   a_corriger: "brouillon",
+  a_venir: "a_venir",
   publiee: "publiee",
   desactivee: "desactivee",
   archivee: "archivee",
@@ -78,9 +79,10 @@ beforeEach(() => {
 
 describe("Le menu ⋮ d'une carte de formation", () => {
   it.each<[Etat, string[]]>([
-    ["brouillon", ["Modifier", "Publier", "Supprimer"]],
-    ["a_corriger", ["Modifier", "Publier", "Supprimer"]],
-    ["en_attente", ["Modifier", "Publier", "Renvoyer au formateur", "Supprimer"]],
+    ["brouillon", ["Modifier", "Publier", "Mettre à venir", "Supprimer"]],
+    ["a_corriger", ["Modifier", "Publier", "Mettre à venir", "Supprimer"]],
+    ["en_attente", ["Modifier", "Publier", "Mettre à venir", "Renvoyer au formateur", "Supprimer"]],
+    ["a_venir", ["Modifier", "Voir dans le catalogue", "Publier", "Remettre en brouillon", "Supprimer"]],
     ["publiee", ["Modifier", "Voir dans le catalogue", "Archiver", "Désactiver", "Supprimer"]],
     ["desactivee", ["Modifier", "Archiver", "Réactiver", "Supprimer"]],
     ["archivee", ["Modifier", "Republier", "Supprimer"]],
@@ -247,8 +249,9 @@ describe("L'onglet « Publication » garde son comportement", () => {
     );
 
   it.each<[Etat, string[]]>([
-    ["brouillon", ["Publier", "Supprimer le brouillon"]],
-    ["en_attente", ["Publier", "Renvoyer au formateur", "Supprimer le brouillon"]],
+    ["brouillon", ["Publier", "Mettre à venir", "Supprimer le brouillon"]],
+    ["en_attente", ["Publier", "Mettre à venir", "Renvoyer au formateur", "Supprimer le brouillon"]],
+    ["a_venir", ["Publier", "Remettre en brouillon"]],
     ["publiee", ["Archiver", "Désactiver"]],
     ["desactivee", ["Archiver", "Réactiver"]],
     ["archivee", ["Republier"]],

@@ -19,6 +19,7 @@ const TONES = {
   academique: "bg-bleu-pale text-bleu",
   digital: "bg-premium-fond text-premium-texte",
   business: "bg-[#FFEDD9] text-business-texte",
+  aVenir: "bg-premium-fond text-premium-texte",
 } as const;
 
 export type TagTone = keyof typeof TONES;

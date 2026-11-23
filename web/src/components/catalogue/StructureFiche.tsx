@@ -62,6 +62,7 @@ export function TitreFiche({ fiche, note, nbAvis }: { fiche: FicheFormation; not
       {fiche.modules.length > 0 && <p className="m-0 text-[15px] leading-[22px] font-medium text-texte max-sm:text-sm max-sm:leading-5">{resumeProgramme(fiche)}</p>}
       {(fiche.description || fiche.resume) && <Lead className="text-discret">{fiche.description || fiche.resume}</Lead>}
       <div className="mt-1 flex flex-wrap items-center gap-3">
+        {fiche.aVenir && <Tag tone="aVenir">À venir</Tag>}
         {parcours && <Tag tone={parcoursPrincipal(fiche) as TagTone}>{parcours.nomCourt}</Tag>}
         <div className="flex flex-wrap items-center gap-[7px] text-sm leading-[22px] text-discret max-sm:text-[13px] max-sm:leading-5">
           {meta.flatMap(({ etoile, texte }, index) => {

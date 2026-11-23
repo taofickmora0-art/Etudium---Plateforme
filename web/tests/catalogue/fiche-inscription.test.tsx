@@ -269,3 +269,28 @@ describe("La colonne de droite : le formateur du cours", () => {
     expect(screen.queryByRole("button", { name: "Message" })).toBeNull();
   });
 });
+
+describe("« Ouverture prochaine » (0082, 23 novembre 2026)", () => {
+  it("une formation à venir : le badge, un bouton grisé, et la carte le dit ; ni inscription ni aperçu", () => {
+    render(<FicheConnectee fiche={{ ...GRATUITE, aVenir: true }} acces={{ inscrit: false, ouverte: false }} bientot="a_venir" />);
+    expect(screen.getByText("À venir")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ouverture prochaine" })).toBeDisabled();
+    expect(screen.getByText("Cette formation arrive bientôt : elle s’ouvrira à sa publication.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /S’inscrire/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Voir l’aperçu gratuit" })).toBeNull();
+  });
+
+  it("le pré-lancement : la même chose, avec sa phrase", () => {
+    render(<FicheConnectee fiche={EXCEL} acces={{ inscrit: false, ouverte: false }} bientot="prelancement" />);
+    expect(screen.getByRole("button", { name: "Ouverture prochaine" })).toBeDisabled();
+    expect(screen.getByText("Étudium ouvre bientôt : les formations s’ouvriront au lancement.")).toBeInTheDocument();
+    expect(screen.queryByText("À venir")).toBeNull();
+  });
+
+  it("pour un visiteur : « Créer mon compte », sans aperçu gratuit", () => {
+    render(<FichePublique fiche={{ ...EXCEL, aVenir: true }} bientot="a_venir" />);
+    expect(screen.getByRole("link", { name: "Créer mon compte" })).toHaveAttribute("href", "/inscription?next=%2Fformations%2Fmaitriser-microsoft-excel");
+    expect(screen.queryByRole("link", { name: "Voir l’aperçu gratuit" })).toBeNull();
+    expect(screen.getByText("Cette formation arrive bientôt : elle s’ouvrira à sa publication.")).toBeInTheDocument();
+  });
+});
