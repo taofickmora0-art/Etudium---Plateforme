@@ -93,18 +93,25 @@ export function HeroLanding() {
         </div>
         <p className="m-0 mt-5 text-sm leading-[22px] text-discret">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
       </div>
-      <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 pb-6 max-sm:px-5 max-sm:pb-5">
-        <span className="mr-1 w-full text-center text-sm leading-[22px] text-discret sm:w-auto">Trois parcours au lancement</span>
-        {PUCES_PARCOURS.map((puce) => (
-          <a
-            key={puce.nom}
-            href="#parcours"
-            className="focus-etudium inline-flex min-h-10 items-center gap-[9px] rounded-full border border-bordure-carte bg-panneau py-2 pr-4 pl-3 text-sm leading-5 font-medium text-encre no-underline shadow-pastille transition-colors hover:bg-bleu-clair max-sm:min-h-9"
-          >
-            <span aria-hidden="true" className={cn("size-2.5 flex-none rounded-full", puce.couleur)} />
-            {puce.nom}
-          </a>
-        ))}
+      {/*
+        La phrase sur sa ligne, les trois parcours toujours ensemble en dessous (capture du 1er décembre 2026 : sur tablette,
+        « Entrepreneuriat » tombait seul à la ligne). Une rangée de pilules dès 640 px ; au téléphone, trois petites cartes
+        égales, le nom sur deux lignes au besoin.
+      */}
+      <div className="relative flex flex-col items-center gap-3.5 px-6 pb-6 max-sm:gap-3 max-sm:px-4 max-sm:pb-5">
+        <span className="text-center text-sm leading-[22px] text-discret">Trois parcours au lancement</span>
+        <div className="grid w-full max-w-[360px] grid-cols-3 gap-2 sm:flex sm:w-auto sm:max-w-none sm:justify-center sm:gap-3">
+          {PUCES_PARCOURS.map((puce) => (
+            <a
+              key={puce.nom}
+              href="#parcours"
+              className="focus-etudium flex min-w-0 flex-col items-center justify-start gap-2 rounded-[16px] border border-bordure-carte bg-panneau px-1.5 pt-3 pb-2.5 text-center text-xs leading-4 font-medium text-balance text-encre no-underline shadow-pastille transition-colors hover:bg-bleu-clair sm:min-h-10 sm:flex-row sm:items-center sm:justify-center sm:gap-[9px] sm:rounded-full sm:py-2 sm:pr-4 sm:pl-3 sm:text-sm sm:leading-5 sm:whitespace-nowrap"
+            >
+              <span aria-hidden="true" className={cn("size-2.5 flex-none rounded-full", puce.couleur)} />
+              {puce.nom}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
