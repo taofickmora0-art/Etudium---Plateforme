@@ -5,12 +5,13 @@ import { HeroLanding } from "@/components/landing/HeroLanding";
 import { SectionCommunaute } from "@/components/landing/SectionCommunaute";
 import { SectionFaq } from "@/components/landing/SectionFaq";
 import { SectionFormules } from "@/components/landing/SectionFormules";
-import { SectionAccompagnement, SectionEtapes, SectionProblemes, SectionSolution } from "@/components/landing/SectionsPresentation";
+import { SectionAccompagnement, SectionEtapes, SectionMoments, SectionProblemes, SectionSolution } from "@/components/landing/SectionsPresentation";
 
 function toutesLesSections() {
   return render(
     <>
       <HeroLanding />
+      <SectionMoments />
       <SectionProblemes />
       <SectionSolution />
       <SectionEtapes />
@@ -29,19 +30,20 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
     toutesLesSections();
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent("Les compétences qui comptent, pendant vos études et après.");
+    expect(h1[0]).toHaveTextContent("L’écosystème des étudiants, pendant et après leurs études.");
   });
 
   it("chaque section est reliée à son titre", () => {
     const { container } = toutesLesSections();
     const sections = [...container.querySelectorAll("section")];
-    expect(sections).toHaveLength(8);
+    expect(sections).toHaveLength(9);
     for (const section of sections) {
       const id = section.getAttribute("aria-labelledby");
       expect(id, section.outerHTML.slice(0, 80)).toBeTruthy();
       expect(["H1", "H2"]).toContain(document.getElementById(id ?? "")?.tagName);
     }
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Ce qu’Étudium vous apporte, à chaque étape",
       "Le diplôme ne suffit plus. Les outils et les compétences font la différence.",
       "Un seul endroit pour apprendre, pratiquer et être accompagné",
       "Quatre étapes, de l’inscription au certificat",
@@ -50,6 +52,17 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
       "Une communauté par parcours",
       "Tout ce qu’il faut savoir avant de commencer",
     ]);
+  });
+
+  it("le positionnement : pendant, en parallèle et après les études, dans cet ordre", () => {
+    toutesLesSections();
+    const moments = screen.getByRole("heading", { level: 2, name: "Ce qu’Étudium vous apporte, à chaque étape" }).closest("section") as HTMLElement;
+    expect(within(moments).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Réussir votre parcours universitaire",
+      "Développer vos propres revenus",
+      "Préparer votre avenir professionnel",
+    ]);
+    for (const quand of ["Pendant vos études", "En parallèle de vos études", "Après vos études"]) expect(within(moments).getByText(quand)).toBeInTheDocument();
   });
 
   it("les ancres de l'en-tête et du pied de page existent", () => {

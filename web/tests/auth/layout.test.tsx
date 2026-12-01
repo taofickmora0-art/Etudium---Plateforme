@@ -13,7 +13,7 @@ describe("Mise en page des écrans de compte", () => {
     expect(screen.getByRole("link", { name: "Étudium, accueil" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Retour au site" })).toHaveAttribute("href", "/");
     expect(within(screen.getByRole("main")).getByRole("heading", { level: 1, name: "Content de vous revoir" })).toBeInTheDocument();
-    expect(within(screen.getByRole("complementary")).getByText("Les compétences qui comptent, pendant vos études et après.")).toBeInTheDocument();
+    expect(within(screen.getByRole("complementary")).getByText("L’écosystème des étudiants, pendant et après leurs études.")).toBeInTheDocument();
   });
 
   it("le panneau de l'inscription liste ce qu'apporte le compte", () => {

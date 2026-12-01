@@ -6,9 +6,9 @@ import { SectionFormules } from "@/components/landing/SectionFormules";
 import { CadrePublic } from "@/components/site/CadrePublic";
 
 export const metadata: Metadata = {
-  title: "Étudium · Les compétences qui comptent, pendant vos études et après",
+  title: "Étudium · L’écosystème des étudiants, pendant et après leurs études",
   description:
-    "Étudium accompagne les étudiants et les jeunes diplômés : outils universitaires, compétences digitales et activités en ligne. Vous apprenez, vous pratiquez, un formateur vous accompagne, et vous obtenez un certificat vérifiable.",
+    "Étudium accompagne les étudiants et les jeunes diplômés pendant et après leurs études : des compétences pratiques, académiques et digitales pour réussir leur parcours universitaire, développer des revenus et préparer leur avenir professionnel.",
 };
 
 /**

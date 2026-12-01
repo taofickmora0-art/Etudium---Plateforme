@@ -21,6 +21,7 @@ describe("Le modèle d'e-mail", () => {
     expect(m.html).toContain('href="https://etudium.app/abonnement/recus/ET-R-2026-000123"');
     expect(m.html).toContain("Ouvrir Étudium");
     expect(m.html).toContain("Vous recevez cet e-mail car il concerne votre compte Étudium.");
+    expect(m.html).toContain("Étudium · L’écosystème des étudiants, pendant et après leurs études.");
     expect(m.html).toContain("Bonjour,");
   });
 

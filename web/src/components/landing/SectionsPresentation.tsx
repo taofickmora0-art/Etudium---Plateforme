@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import {
   AssignmentsIcon,
+  Briefcase01Icon,
   BubbleChatIcon,
   Certificate01Icon,
   CheckmarkCircle02Icon,
+  Mortarboard01Icon,
   PlayCircleIcon,
   QrCodeIcon,
   Quiz01Icon,
+  Rocket01Icon,
   Target02Icon,
   TeachingIcon,
   Video01Icon,
@@ -16,10 +19,10 @@ import { CourseIllustration } from "@/components/ui/CourseIllustration";
 import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
-import { ATOUTS, ETAPES, PROBLEMES } from "@/lib/landing/textes";
+import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
 import { EnTeteSection, SECTION_BLANCHE, SECTION_NUE } from "./BlocsLanding";
 
-// Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10).
+// Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10), et le positionnement (1er décembre 2026).
 
 const TONS_TUILE = {
   bleu: "bg-bleu-pale text-bleu",
@@ -38,6 +41,38 @@ function Tuile({ icon, taille, ton }: { icon: IconSvgElement; taille: 44 | 48; t
 }
 
 const NUMERO = (n: number) => String(n + 1).padStart(2, "0");
+
+/** L'icône et la couleur de chaque moment : les études (bleu), les revenus (violet), le travail (vert). */
+const STYLE_MOMENTS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; accent: string }[] = [
+  { icon: Mortarboard01Icon, ton: "bleu", accent: "text-bleu" },
+  { icon: Rocket01Icon, ton: "digital", accent: "text-premium-texte" },
+  { icon: Briefcase01Icon, ton: "reussite", accent: "text-reussite-texte" },
+];
+
+/**
+ * Le positionnement, juste sous le hero : ce qu'Étudium apporte pendant les études, en parallèle, puis après. Trois
+ * cartes blanches sur le fond de la page, comme « La solution ».
+ */
+export function SectionMoments() {
+  return (
+    <section aria-labelledby="titre-moments" className={SECTION_NUE}>
+      <EnTeteSection pastille="Pendant et après vos études" ton="blanc" titre="Ce qu’Étudium vous apporte, à chaque étape" idTitre="titre-moments" centre />
+      <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(270px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
+        {MOMENTS.map((moment, i) => (
+          <div key={moment.quand} className="box-border flex min-w-0 flex-col rounded-bloc bg-panneau p-[clamp(22px,2.6vw,32px)] max-sm:p-5">
+            <Tuile icon={STYLE_MOMENTS[i].icon} taille={48} ton={STYLE_MOMENTS[i].ton} />
+            <span className={cn("mt-[22px] text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase max-sm:mt-4", STYLE_MOMENTS[i].accent)}>{moment.quand}</span>
+            {/* Deux lignes réservées : les textes des trois cartes partent à la même hauteur. */}
+            <h3 className="mt-1 mb-0 min-h-[60px] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:min-h-0 max-sm:text-xl max-sm:leading-7">
+              {moment.titre}
+            </h3>
+            <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-discret">{moment.texte}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /** « Vous vous reconnaissez ? » (§4) : quatre difficultés, en liste numérotée. */
 export function SectionProblemes() {

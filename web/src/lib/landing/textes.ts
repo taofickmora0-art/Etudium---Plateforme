@@ -4,6 +4,28 @@ import type { CouleurParcours } from "@/lib/contenus/libelles";
 
 type Bloc = { titre: string; texte: string };
 
+/**
+ * Ce qu'Étudium apporte, à chaque étape (positionnement du 1er décembre 2026) : pendant les études, en parallèle,
+ * puis après. Les textes du positionnement, resserrés pour la landing.
+ */
+export const MOMENTS: { quand: string; titre: string; texte: string }[] = [
+  {
+    quand: "Pendant vos études",
+    titre: "Réussir votre parcours universitaire",
+    texte: "Les compétences académiques et pratiques pour mieux apprendre, maîtriser les outils universitaires et réussir vos études.",
+  },
+  {
+    quand: "En parallèle de vos études",
+    titre: "Développer vos propres revenus",
+    texte: "Des compétences digitales et entrepreneuriales pour lancer une activité et saisir des opportunités, même étudiant.",
+  },
+  {
+    quand: "Après vos études",
+    titre: "Préparer votre avenir professionnel",
+    texte: "Des compétences valorisées et un profil renforcé, pour saisir les opportunités de l’emploi et de l’entrepreneuriat.",
+  },
+];
+
 /** « Vous vous reconnaissez ? » (§4). */
 export const PROBLEMES: Bloc[] = [
   { titre: "Votre mémoire avance lentement", texte: "Faute de méthode pour chercher, citer et rédiger, chaque chapitre prend des semaines." },

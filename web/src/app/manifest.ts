@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Étudium",
     short_name: "Étudium",
-    description: "Formation, compétences digitales et accompagnement pour les étudiants et les jeunes diplômés.",
+    description: "L’écosystème des étudiants et des jeunes diplômés, pendant et après leurs études.",
     lang: "fr",
     // Identité fixe de l'appli installée : on pourra changer start_url sans créer une « nouvelle » appli.
     id: "/",

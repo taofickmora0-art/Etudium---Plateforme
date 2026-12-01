@@ -9,7 +9,7 @@ import { SectionFaq } from "./SectionFaq";
 import { SectionFormations } from "./SectionFormations";
 import { SectionFormules } from "./SectionFormules";
 import { SectionParcours } from "./SectionParcours";
-import { SectionAccompagnement, SectionEtapes, SectionProblemes, SectionSolution } from "./SectionsPresentation";
+import { SectionAccompagnement, SectionEtapes, SectionMoments, SectionProblemes, SectionSolution } from "./SectionsPresentation";
 
 /**
  * Une lecture en base qui échoue donne une liste vide (et une trace), plutôt qu'une page en erreur. Les interruptions
@@ -36,7 +36,8 @@ export async function FormulesDepuisBase() {
 }
 
 /**
- * La landing (NdLanding, spec du lot 1 §9), dans l'ordre du design. Témoignages et chiffres sont absents tant qu'il
+ * La landing (NdLanding, spec du lot 1 §9), dans l'ordre du design ; le positionnement (« pendant, en parallèle, après »)
+ * suit le hero depuis le 1er décembre 2026. Témoignages et chiffres sont absents tant qu'il
  * n'y a ni vrais témoignages ni chiffres parlants (Q11). Les formations et les prix des formules sont lus en base : ils
  * arrivent en propriété (Suspense).
  */
@@ -44,6 +45,7 @@ export function ContenuLanding({ formations, formules }: { formations: ReactNode
   return (
     <>
       <HeroLanding />
+      <SectionMoments />
       <SectionProblemes />
       <SectionSolution />
       <SectionParcours />

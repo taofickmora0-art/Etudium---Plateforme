@@ -37,7 +37,7 @@ export function PiedDePagePublic() {
     <footer className="box-border flex flex-wrap gap-x-12 gap-y-8 rounded-panneau bg-[#060F75] trame-points p-[clamp(28px,4.5vw,56px)] text-[#C2C8FF]">
       <div className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3.5">
         <Logo hauteur={36} inverse className="self-start" />
-        <span className="text-[15px] leading-6">Formation, compétences digitales et accompagnement pour les étudiants et les jeunes diplômés.</span>
+        <span className="text-[15px] leading-6">L’écosystème des étudiants et des jeunes diplômés, pendant et après leurs études.</span>
       </div>
       {COLONNES.map((colonne) => (
         <nav key={colonne.titre} aria-label={colonne.titre} className="flex flex-[0_1_180px] flex-col gap-1">

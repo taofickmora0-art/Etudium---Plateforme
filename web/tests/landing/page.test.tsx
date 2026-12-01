@@ -25,6 +25,7 @@ describe("Landing assemblée (spec du lot 1, §9)", () => {
   it("les sections dans l'ordre du design, sans témoignages ni chiffres", async () => {
     await rendre();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Ce qu’Étudium vous apporte, à chaque étape",
       "Le diplôme ne suffit plus. Les outils et les compétences font la différence.",
       "Un seul endroit pour apprendre, pratiquer et être accompagné",
       "Choisissez la direction qui vous ressemble",

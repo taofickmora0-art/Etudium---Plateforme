@@ -112,6 +112,7 @@ describe("Pied de page public (NdLanding §16)", () => {
       ["Confidentialité", "/confidentialite"],
     ]);
     expect(screen.queryByRole("link", { name: "Contact" })).toBeNull();
+    expect(screen.getByText("L’écosystème des étudiants et des jeunes diplômés, pendant et après leurs études.")).toBeInTheDocument();
   });
 });
 

@@ -103,7 +103,7 @@ export function modeleEmail(e: ContenuEmail, site: string): ModeleEmail {
             <tr>
               <td style="padding: 20px 4px 0; font-family: ${POLICE}; font-size: 12px; line-height: 18px; color: #667085">
                 ${raison}<br />
-                Étudium · Formation, compétences digitales et accompagnement des étudiants et des jeunes diplômés.
+                Étudium · L’écosystème des étudiants, pendant et après leurs études.
               </td>
             </tr>
           </table>

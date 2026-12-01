@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ATOUTS, ETAPES, FORMULES, POINTS_PARCOURS, PROBLEMES } from "@/lib/landing/textes";
+import { ATOUTS, ETAPES, FORMULES, MOMENTS, POINTS_PARCOURS, PROBLEMES } from "@/lib/landing/textes";
 import { QUESTIONS_FREQUENTES } from "@/lib/site/faq";
 
 describe("Textes fixes de la landing (annexe §23)", () => {
@@ -13,6 +13,7 @@ describe("Textes fixes de la landing (annexe §23)", () => {
     const tous = [
       ...QUESTIONS_FREQUENTES.flatMap((q) => [q.question, q.reponse]),
       ...[...PROBLEMES, ...ETAPES, ...ATOUTS].flatMap((t) => [t.titre, t.texte]),
+      ...MOMENTS.flatMap((m) => [m.quand, m.titre, m.texte]),
       ...FORMULES.flatMap((f) => [f.nom, f.description, ...f.points]),
       ...Object.values(POINTS_PARCOURS).flat(),
     ];
@@ -44,5 +45,6 @@ describe("Textes fixes de la landing (annexe §23)", () => {
     expect(PROBLEMES).toHaveLength(4);
     expect(ETAPES).toHaveLength(4);
     expect(ATOUTS).toHaveLength(4);
+    expect(MOMENTS.map((m) => m.quand)).toEqual(["Pendant vos études", "En parallèle de vos études", "Après vos études"]);
   });
 });

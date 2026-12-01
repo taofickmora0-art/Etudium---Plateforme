@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // Adresse du site, pour les liens absolus (image de partage) : NEXT_PUBLIC_SITE_URL, exigée par le build de production.
   metadataBase: new URL(adresseDuSite()),
   title: "Étudium",
-  description: "Formation, compétences digitales et accompagnement pour les étudiants et les jeunes diplômés.",
+  description: "L’écosystème des étudiants et des jeunes diplômés, pendant et après leurs études.",
   // Ajoutée à l'écran d'accueil de l'iPhone : s'ouvre comme une appli, sous le nom « Étudium ».
   appleWebApp: { capable: true, title: "Étudium", statusBarStyle: "default" },
 };

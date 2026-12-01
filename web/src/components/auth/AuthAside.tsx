@@ -8,7 +8,7 @@ import { Tag } from "@/components/ui/Tag";
 export type AuthAsideVariant = "connexion" | "inscription" | "compte";
 
 const TEXTES: Record<AuthAsideVariant, { pastille: string; phrase: string }> = {
-  connexion: { pastille: "Formation · Pratique · Accompagnement", phrase: "Les compétences qui comptent, pendant vos études et après." },
+  connexion: { pastille: "Formation · Pratique · Accompagnement", phrase: "L’écosystème des étudiants, pendant et après leurs études." },
   inscription: { pastille: "Compte gratuit", phrase: "Apprenez, pratiquez, faites-vous accompagner." },
   compte: { pastille: "Votre compte", phrase: "Votre progression est enregistrée." },
 };

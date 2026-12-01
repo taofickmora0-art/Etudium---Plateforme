@@ -102,11 +102,11 @@ export function HeroLanding() {
               id="titre-accueil"
               className="m-0 max-w-[760px] text-[clamp(38px,4.9vw,68px)] leading-[1.04] font-medium tracking-[-0.035em] text-balance text-white max-sm:text-[34px] max-sm:leading-[1.08]"
             >
-              Les compétences qui comptent, pendant vos études et après.
+              L’écosystème des étudiants, pendant et après leurs études.
             </h1>
             <p className="m-0 max-w-[620px] text-lg leading-[29px] text-pretty text-bleu-pale max-sm:text-base max-sm:leading-[26px]">
-              Étudium accompagne les étudiants et les jeunes diplômés : outils universitaires, compétences digitales et activités en ligne. Vous
-              apprenez, vous pratiquez, un formateur vous accompagne, et vous obtenez un certificat vérifiable.
+              Les compétences pratiques, académiques et digitales pour réussir votre parcours universitaire, développer vos propres revenus et
+              préparer votre avenir professionnel.
             </p>
             <div className="mt-1.5 flex flex-wrap gap-3">
               <BoutonCompteHero />
