@@ -495,6 +495,26 @@ export async function setStatutFormation(id: string, statut: "publiee" | "archiv
   return { ok: true };
 }
 
+/**
+ * Met une formation en avant sur la page d'accueil (« Pour bien commencer »), ou l'en retire (0083, demande du
+ * 1er décembre 2026). La base garde les règles : l'équipe seule, quatre au plus, publiées ou à venir.
+ */
+export async function mettreSurAccueil(id: string, actif: boolean): Promise<Resultat> {
+  if (!estUuid(id) || typeof actif !== "boolean") return { ok: false, message: ECHEC };
+  try {
+    const garde = await exigerDomaine("contenus");
+    if ("erreur" in garde) return { ok: false, message: garde.erreur };
+    const { error } = await garde.supabase.from("formations").update({ en_avant: actif }).eq("id", id);
+    // Avant la 0083, la colonne n'existe pas (42703).
+    if (error?.code === "42703") return { ok: false, message: "Appliquez la migration 0083 (guide « Ce qui te revient », section 82)." };
+    if (error) return { ok: false, message: (error.code === "P0001" || error.code === "42501") && error.message ? typographie(error.message) : ECHEC };
+  } catch {
+    return { ok: false, message: ECHEC };
+  }
+  refresh();
+  return { ok: true };
+}
+
 /** Supprime un brouillon et ses fichiers. Une formation déjà publiée (même archivée) ne s'efface pas (spec §10). */
 export async function deleteFormation(id: string, espace: EspaceEdition = "admin"): Promise<Resultat> {
   if (!estUuid(id)) return { ok: false, message: ECHEC };

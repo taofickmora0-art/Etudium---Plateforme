@@ -28,6 +28,22 @@ const carte = (slug: string, parcours: ParcoursCatalogue, jours: number, champs:
 const slugs = (cartes: CarteCatalogue[]) => cartes.map((c) => c.slug);
 
 describe("Formations « Pour bien commencer » (annexe §19, Q1)", () => {
+  it("celles que l'équipe met en avant (0083), dans l'ordre où elle les a choisies, quatre au plus ; sinon la sélection automatique", () => {
+    const cartes = [
+      carte("excel", ACA, 60, { badge: "populaire" }),
+      carte("canva", DIG, 30, { gratuite: true }),
+      carte("spss", ACA, 10, { enAvant: true, enAvantLe: "2026-12-01T12:00:00Z" }),
+      carte("embauchable", ACA, 12, { enAvant: true, enAvantLe: "2026-12-01T09:00:00Z" }),
+      carte("ia", DIG, 5),
+    ];
+    // Les mises en avant seules, la première choisie d'abord : rien d'automatique ne s'y mêle.
+    expect(slugs(formationsPourBienCommencer(cartes))).toEqual(["embauchable", "spss"]);
+    const cinq = ["a", "b", "c", "d", "e"].map((s, i) => carte(s, ACA, i, { enAvant: true, enAvantLe: `2026-12-0${i + 1}T00:00:00Z` }));
+    expect(slugs(formationsPourBienCommencer(cinq))).toEqual(["a", "b", "c", "d"]);
+    // Aucune mise en avant : la sélection automatique, comme avant.
+    expect(slugs(formationsPourBienCommencer(cartes.map((c) => ({ ...c, enAvant: false }))))).toHaveLength(4);
+  });
+
   it("reproduit la maquette avec les données d'exemple", () => {
     const cartes = [
       carte("excel", ACA, 60, { badge: "populaire" }),

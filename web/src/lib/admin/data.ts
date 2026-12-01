@@ -200,7 +200,8 @@ export async function listFormations(filtre?: { formateurId: string }): Promise<
   // La carte du back-office : résumé, couverture (0012), note (0010) et formateur ; repli sans elles. La date de
   // publication (0004) est de base : le menu des cartes ne propose « Supprimer » qu'aux formations jamais publiées.
   const carte = ", resume, couverture, note_moyenne, nb_avis, formateurs(nom)";
-  const lignes = await lireAvecRepli([`${relue}${carte}|, type`, `${relue}|, type`, `${relue}|`, "|"], (variante) => {
+  // La mise en avant sur l'accueil (0083) d'abord : sans la migration, la liste se lit sans elle.
+  const lignes = await lireAvecRepli([`${relue}${carte}, en_avant|, type`, `${relue}${carte}|, type`, `${relue}|, type`, `${relue}|`, "|"], (variante) => {
     const [colonnes, lecons] = variante.split("|");
     const requete = supabase.from("formations").select(`id, slug, titre, statut, niveau, publiee_le${colonnes}, formations_parcours(parcours(nom_court, couleur)), modules(lecons(id${lecons}))`);
     return filtre ? requete.eq("formateur_id", filtre.formateurId).order("modifie_le", { ascending: false }) : requete.order("titre");
@@ -226,6 +227,7 @@ export async function listFormations(filtre?: { formateurId: string }): Promise<
       nbAvis: Number(f.nb_avis ?? 0) || 0,
       formateur: texte(un(f.formateurs)?.nom) || null,
       couleur: couleurDuParcours(f),
+      enAvant: f.en_avant === true,
     };
   });
 }

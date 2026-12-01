@@ -43,6 +43,19 @@ describe("Lecture du catalogue", () => {
     expect((await listCatalogue())[0].aVenir).toBe(true);
   });
 
+  it("la mise en avant sur l'accueil (0083) est lue ; sans la migration, le catalogue se lit sans elle", async () => {
+    faux.repondre("formations.select", { data: [{ ...LIGNE, en_avant: true, en_avant_le: "2026-12-01T10:00:00Z" }] });
+    const [carte] = await listCatalogue();
+    expect(carte).toMatchObject({ enAvant: true, enAvantLe: "2026-12-01T10:00:00Z" });
+    expect(String(faux.de("formations", "select")[0].valeurs)).toContain("en_avant, en_avant_le");
+    faux.vider();
+    faux.repondre("formations.select", (appel) =>
+      String(appel.valeurs).includes("en_avant") ? { data: null, error: { code: "42703", message: "column formations.en_avant does not exist" } } : { data: [LIGNE], error: null },
+    );
+    const [sans] = await listCatalogue();
+    expect(sans.enAvant).toBe(false);
+  });
+
   it("un parcours désactivé n'apparaît pas sur la carte", async () => {
     faux.repondre("formations.select", { data: [{ ...LIGNE, formations_parcours: [{ ordre: 1, parcours: { ...PARCOURS, actif: false } }] }] });
     const [carte] = await listCatalogue();
@@ -128,8 +141,9 @@ describe("Lecture du catalogue", () => {
     const reponse = (appel: { valeurs?: unknown }) => (String(appel.valeurs).includes("note_moyenne") ? { error: { code: "42703" } } : { data: [LIGNE] });
     faux.repondre("formations.select", reponse);
     expect(await listCatalogue()).toMatchObject([{ slug: "maitriser-microsoft-excel", note: null, nbAvis: 0, couverture: null }]);
-    // Avec le type des leçons (0031) et la couverture, puis la couverture (0012), puis les seules notes (0010), puis rien.
-    expect(faux.de("formations", "select")).toHaveLength(4);
+    // Avec la mise en avant (0083), puis le type des leçons (0031) et la couverture, puis la couverture (0012), puis les
+    // seules notes (0010), puis rien.
+    expect(faux.de("formations", "select")).toHaveLength(5);
     faux.vider();
     faux.repondre("formations.select", (appel) => (String(appel.valeurs).includes("note_moyenne") ? { error: { code: "42703" } } : { data: LIGNE }));
     expect(await getFiche("maitriser-microsoft-excel")).toMatchObject({ slug: "maitriser-microsoft-excel", note: null, nbAvis: 0 });

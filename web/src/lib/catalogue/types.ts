@@ -39,6 +39,9 @@ export type CarteCatalogue = {
   couverture: string | null;
   /** Annoncée « à venir » (0082) : visible, avec son badge, mais rien ne s'y suit encore. */
   aVenir?: boolean;
+  /** Mise en avant sur la page d'accueil par l'équipe (0083), et depuis quand (l'ordre de l'accueil). */
+  enAvant?: boolean;
+  enAvantLe?: string | null;
 };
 
 /**

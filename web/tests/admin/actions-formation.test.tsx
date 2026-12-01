@@ -12,7 +12,9 @@ import type { FormationAdmin, FormationResume } from "@/lib/admin/types";
 const setStatutFormation = vi.fn();
 const deleteFormation = vi.fn();
 const renvoyerAuFormateur = vi.fn();
+const mettreSurAccueil = vi.fn();
 vi.mock("@/lib/admin/actions", () => ({
+  mettreSurAccueil: (...a: unknown[]) => mettreSurAccueil(...a),
   setStatutFormation: (...a: unknown[]) => setStatutFormation(...a),
   deleteFormation: (...a: unknown[]) => deleteFormation(...a),
   renvoyerAuFormateur: (...a: unknown[]) => renvoyerAuFormateur(...a),
@@ -75,6 +77,7 @@ beforeEach(() => {
   deleteFormation.mockReset().mockResolvedValue({ ok: true, redirection: "/admin/formations" });
   renvoyerAuFormateur.mockReset().mockResolvedValue({ ok: true });
   for (const f of Object.values(routeur)) f.mockReset();
+  mettreSurAccueil.mockReset();
 });
 
 describe("Le menu ⋮ d'une carte de formation", () => {
@@ -82,8 +85,8 @@ describe("Le menu ⋮ d'une carte de formation", () => {
     ["brouillon", ["Modifier", "Publier", "Mettre à venir", "Supprimer"]],
     ["a_corriger", ["Modifier", "Publier", "Mettre à venir", "Supprimer"]],
     ["en_attente", ["Modifier", "Publier", "Mettre à venir", "Renvoyer au formateur", "Supprimer"]],
-    ["a_venir", ["Modifier", "Voir dans le catalogue", "Publier", "Remettre en brouillon", "Supprimer"]],
-    ["publiee", ["Modifier", "Voir dans le catalogue", "Archiver", "Désactiver", "Supprimer"]],
+    ["a_venir", ["Modifier", "Voir dans le catalogue", "Mettre sur l’accueil", "Publier", "Remettre en brouillon", "Supprimer"]],
+    ["publiee", ["Modifier", "Voir dans le catalogue", "Mettre sur l’accueil", "Archiver", "Désactiver", "Supprimer"]],
     ["desactivee", ["Modifier", "Archiver", "Réactiver", "Supprimer"]],
     ["archivee", ["Modifier", "Republier", "Supprimer"]],
   ])("%s : les entrées du menu", async (etat, attendues) => {
@@ -93,6 +96,29 @@ describe("Le menu ⋮ d'une carte de formation", () => {
     expect(entrees(menu)).toEqual(attendues);
     expect(within(menu).getByRole("menuitem", { name: "Modifier" })).toHaveAttribute("href", "/admin/formations/f1");
     expect(within(menu).getByRole("menuitem", { name: "Supprimer" })).toHaveClass("text-erreur-texte");
+  });
+
+  it("l'accueil (0083) : « Mettre sur l’accueil » la met en avant ; mise en avant, l'étiquette « Sur l’accueil » et « Retirer de l’accueil »", async () => {
+    mettreSurAccueil.mockResolvedValue({ ok: true });
+    const u = user();
+    const { unmount } = carte(formation("publiee"));
+    await u.click(within(await ouvrirMenu(u)).getByRole("menuitem", { name: "Mettre sur l’accueil" }));
+    expect(mettreSurAccueil).toHaveBeenCalledWith("f1", true);
+    expect(routeur.refresh).toHaveBeenCalled();
+    expect(await screen.findByText("Formation mise sur l’accueil")).toBeInTheDocument();
+    unmount();
+    carte(formation("publiee", { enAvant: true }));
+    expect(screen.getByText("Sur l’accueil")).toBeInTheDocument();
+    await u.click(within(await ouvrirMenu(u)).getByRole("menuitem", { name: "Retirer de l’accueil" }));
+    expect(mettreSurAccueil).toHaveBeenLastCalledWith("f1", false);
+  });
+
+  it("l'accueil : un refus de la base (quatre au plus) s'affiche", async () => {
+    mettreSurAccueil.mockResolvedValue({ ok: false, message: "Quatre formations au plus sur l’accueil : retirez-en une d’abord." });
+    const u = user();
+    carte(formation("a_venir"));
+    await u.click(within(await ouvrirMenu(u)).getByRole("menuitem", { name: "Mettre sur l’accueil" }));
+    expect(await screen.findByText("Quatre formations au plus sur l’accueil : retirez-en une d’abord.")).toBeInTheDocument();
   });
 
   it("publiée : « Voir dans le catalogue » mène à sa fiche publique", async () => {

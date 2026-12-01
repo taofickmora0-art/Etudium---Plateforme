@@ -32,6 +32,8 @@ function CarteFormationAdmin({ formation: f, chiffres }: { formation: FormationR
   const meta = [compter(f.nbLecons, "leçon"), c && compter(c.apprenants, "apprenant"), c && compter(c.certificats, "certificat")].filter(Boolean).join(" · ");
   const avecNote = f.note !== null && f.note !== undefined && (f.nbAvis ?? 0) > 0;
   const alertes: { tone: TagTone; label: string }[] = [];
+  // Mise en avant sur la page d'accueil (0083).
+  if (f.enAvant && (f.statut === "publiee" || f.statut === "a_venir")) alertes.push({ tone: "valide", label: "Sur l’accueil" });
   if (f.modificationsNonPubliees) alertes.push({ tone: "aCorriger", label: "Modifications non publiées" });
   if (c && c.aCorriger > 0) alertes.push({ tone: "populaire", label: `${c.aCorriger} exercice${c.aCorriger > 1 ? "s" : ""} à corriger` });
   if (f.modifieeParFormateurLe) alertes.push({ tone: "enAttente", label: `Modifiée par le formateur le ${dateCourte(f.modifieeParFormateurLe)}` });
@@ -48,7 +50,10 @@ function CarteFormationAdmin({ formation: f, chiffres }: { formation: FormationR
       coinGaucheOccupe
       horsLien={
         <div className="absolute top-3 left-3 flex">
-          <MenuFormation formation={{ id: f.id, slug: f.slug, titre: f.titre, statut: f.statut, etat: f.etat, publieeLe: f.publieeLe ?? null }} suiveurs={c?.apprenants ?? null} />
+          <MenuFormation
+            formation={{ id: f.id, slug: f.slug, titre: f.titre, statut: f.statut, etat: f.etat, publieeLe: f.publieeLe ?? null, enAvant: f.enAvant ?? false }}
+            suiveurs={c?.apprenants ?? null}
+          />
         </div>
       }
     >

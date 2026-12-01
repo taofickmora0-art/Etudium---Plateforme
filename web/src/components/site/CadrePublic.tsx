@@ -14,7 +14,7 @@ export function CadrePublic({ children, aere = false }: { children: ReactNode; /
       <EnTetePublic flottant />
       <main
         id="contenu"
-        className={`mx-auto flex w-full max-w-[1240px] flex-1 flex-col pt-2 ${aere ? "gap-[clamp(28px,4.5vw,56px)]" : "gap-[clamp(14px,2vw,20px)]"}`}
+        className={`mx-auto flex w-full max-w-[1240px] flex-1 flex-col pt-2 ${aere ? "gap-[clamp(20px,3vw,36px)]" : "gap-[clamp(14px,2vw,20px)]"}`}
       >
         {children}
       </main>

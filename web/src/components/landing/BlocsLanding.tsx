@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 
 /** Section sur fond blanc (SECTION-BLANCHE). */
 export const SECTION_BLANCHE = "box-border min-w-0 rounded-panneau bg-panneau p-[clamp(28px,5vw,64px)] max-sm:px-5 max-sm:py-7";
-/** Section posée sur le fond de la page (SECTION-NUE) ; un peu moins haute depuis le 1er décembre 2026. */
-export const SECTION_NUE = "box-border min-w-0 rounded-panneau px-[clamp(4px,2.5vw,36px)] py-[clamp(24px,3.6vw,44px)]";
+/** Section posée sur le fond de la page (SECTION-NUE) ; moins haute depuis le 1er décembre 2026 (deux fois resserrée). */
+export const SECTION_NUE = "box-border min-w-0 rounded-panneau px-[clamp(4px,2.5vw,36px)] py-[clamp(18px,2.6vw,32px)]";
 
 /**
  * Un élément qui apparaît en glissant quand il entre à l'écran (composant Apparitions) ; `rang` le décale un peu après

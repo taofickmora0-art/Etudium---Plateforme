@@ -50,6 +50,8 @@ export type FormationResume = {
    * supprimée (menu ⋮ des cartes du back-office).
    */
   publieeLe?: string | null;
+  /** Mise en avant sur la page d'accueil (0083) ; faux avant la 0083. */
+  enAvant?: boolean;
   /** Pour la carte du back-office : le résumé, la couverture, la note, le formateur, la couleur du premier parcours. */
   resume?: string;
   couverture?: string | null;

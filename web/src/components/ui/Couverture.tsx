@@ -59,7 +59,7 @@ export function Couverture({ src, parcours, sizes, prioritaire = false, format =
         </span>
       ) : (
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-          <TuileParcours parcours={parcours} className="size-[30%] max-h-20 max-w-20 min-h-12 min-w-12 -rotate-6" />
+          <TuileParcours parcours={parcours} className="aspect-square h-[42%] max-h-20 min-h-12 w-auto -rotate-6" />
         </span>
       )}
     </div>

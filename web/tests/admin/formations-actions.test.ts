@@ -10,7 +10,7 @@ vi.mock("next/cache", () => ({ refresh: () => refresh() }));
 const viderFileApres = vi.fn();
 vi.mock("@/lib/envois/declencher", () => ({ viderFileApres: () => viderFileApres() }));
 
-const { createFormation, saveFormationInfos, setStatutFormation, deleteFormation } = await import("@/lib/admin/actions");
+const { createFormation, saveFormationInfos, setStatutFormation, deleteFormation, mettreSurAccueil } = await import("@/lib/admin/actions");
 const { IDLE } = await import("@/lib/auth/schemas");
 
 const F = "11111111-1111-4111-8111-111111111111";
@@ -234,6 +234,20 @@ describe("Back-office : formations", () => {
     expect(await setStatutFormation(F, "a_venir")).toEqual({ ok: false, message: "Seule une formation en brouillon peut être annoncée « à venir »." });
     faux.repondre("formations.update", { error: { code: "22P02", message: 'invalid input value for enum statut_formation: "a_venir"' } });
     expect(await setStatutFormation(F, "a_venir")).toEqual({ ok: false, message: "Appliquez la migration 0082 (guide « Ce qui te revient », section 81)." });
+  });
+
+  it("l'accueil (0083) : l'équipe met une formation en avant ou l'en retire ; la base dit ses refus ; sans la 0083, la migration à appliquer", async () => {
+    expect(await mettreSurAccueil(F, true)).toEqual({ ok: true });
+    expect(faux.de("formations", "update")[0].valeurs).toEqual({ en_avant: true });
+    expect(faux.de("formations", "update")[0].filtres).toContainEqual(["eq", "id", F]);
+    expect(refresh).toHaveBeenCalled();
+    expect(await mettreSurAccueil(F, false)).toEqual({ ok: true });
+    expect(faux.de("formations", "update")[1].valeurs).toEqual({ en_avant: false });
+    faux.repondre("formations.update", { error: { code: "P0001", message: "Quatre formations au plus sur l’accueil : retirez-en une d’abord." } });
+    expect(await mettreSurAccueil(F, true)).toEqual({ ok: false, message: "Quatre formations au plus sur l’accueil : retirez-en une d’abord." });
+    faux.repondre("formations.update", { error: { code: "42703", message: 'column "en_avant" of relation "formations" does not exist' } });
+    expect(await mettreSurAccueil(F, true)).toEqual({ ok: false, message: "Appliquez la migration 0083 (guide « Ce qui te revient », section 82)." });
+    expect(await mettreSurAccueil("pas-un-id", true)).toEqual({ ok: false, message: "Une erreur est survenue. Vérifiez votre connexion, puis réessayez." });
   });
 
   it("seul un brouillon s'efface, avec ses fichiers", async () => {

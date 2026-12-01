@@ -35,7 +35,12 @@ const COLONNES_FACULTATIVES = [", note_moyenne, nb_avis, couverture", ", note_mo
 // La fiche lit aussi le statut (0027) et le type (0031) des leçons : « colonnes de la formation|colonnes des leçons ».
 const VARIANTES_FICHE = [`${COLONNES_FACULTATIVES[0]}|, publiee, type`, `${COLONNES_FACULTATIVES[0]}|, publiee`, ...COLONNES_FACULTATIVES.map((c) => `${c}|`)];
 // Les cartes lisent le type des leçons (0031) : un quiz ne compte ni dans « n leçons » ni dans la durée.
-const VARIANTES_CARTES = [`${COLONNES_FACULTATIVES[0]}|, type`, ...COLONNES_FACULTATIVES.map((c) => `${c}|`)];
+// La mise en avant sur l'accueil (0083) d'abord : sans la migration, les cartes se lisent sans elle.
+const VARIANTES_CARTES = [
+  `${COLONNES_FACULTATIVES[0]}, en_avant, en_avant_le|, type`,
+  `${COLONNES_FACULTATIVES[0]}|, type`,
+  ...COLONNES_FACULTATIVES.map((c) => `${c}|`),
+];
 const avecFiche = (lire: Parameters<typeof lireAvecRepli>[1]) => lireAvecRepli(VARIANTES_FICHE, lire);
 
 const versParcours = (p: Ligne): ParcoursCatalogue => ({
@@ -76,6 +81,8 @@ function versCarte(f: Ligne, lecons: Ligne[], nbModules: number): CarteCatalogue
     nbAvis: Number(f.nb_avis ?? 0),
     couverture: texte(f.couverture) || null,
     aVenir: texte(f.statut) === "a_venir",
+    enAvant: f.en_avant === true,
+    enAvantLe: texte(f.en_avant_le) || null,
   };
 }
 

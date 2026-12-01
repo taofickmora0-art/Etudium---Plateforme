@@ -7,6 +7,7 @@ import {
   ArrowTurnBackwardIcon,
   Delete02Icon,
   FileEditIcon,
+  Home01Icon,
   HourglassIcon,
   MoreVerticalIcon,
   PencilEdit02Icon,
@@ -18,6 +19,8 @@ import {
 import type { IconSvgElement } from "@/components/ui/Icon";
 import { IconButton } from "@/components/ui/IconButton";
 import { Menu, type MenuEntry } from "@/components/ui/Menu";
+import { useToast } from "@/components/ui/Toast";
+import { mettreSurAccueil } from "@/lib/admin/actions";
 import type { FormationResume } from "@/lib/admin/types";
 import { actionsFormation, dejaPubliee, FenetresFormation, LIBELLES_ACTIONS, type ActionFormation, type FenetreFormation } from "./ActionsFormation";
 
@@ -34,7 +37,7 @@ const ICONES: Record<ActionFormation, IconSvgElement> = {
 };
 
 type Props = {
-  formation: Pick<FormationResume, "id" | "slug" | "titre" | "statut" | "etat" | "publieeLe">;
+  formation: Pick<FormationResume, "id" | "slug" | "titre" | "statut" | "etat" | "publieeLe" | "enAvant">;
   /** Ses apprenants, pour la fenêtre « Désactiver » ; null sans les chiffres des cartes (0068). */
   suiveurs: number | null;
 };
@@ -47,6 +50,7 @@ type Props = {
  */
 export function MenuFormation({ formation: f, suiveurs }: Props) {
   const router = useRouter();
+  const { toast } = useToast();
   const [fenetre, setFenetre] = useState<FenetreFormation>(null);
   const bouton = useRef<HTMLButtonElement>(null);
   // Une entrée du menu ouvre une fenêtre : le menu, en se fermant, ne doit pas lui reprendre le focus.
@@ -56,10 +60,26 @@ export function MenuFormation({ formation: f, suiveurs }: Props) {
     setFenetre(quoi);
   };
   const etats = actionsFormation(f).filter((a) => a !== "supprimer");
+  // La page d'accueil (0083) : l'équipe choisit les formations de « Pour bien commencer », publiées ou à venir.
+  const enLigne = f.statut === "publiee" || f.statut === "a_venir";
+  const basculerAccueil = async () => {
+    const r = await mettreSurAccueil(f.id, !f.enAvant).catch(() => ({ ok: false as const, message: "L’opération n’a pas abouti. Réessayez." }));
+    if (!r.ok) {
+      toast({ tone: "erreur", title: r.message ?? "L’opération n’a pas abouti. Réessayez." });
+      return;
+    }
+    toast({ tone: "reussite", title: f.enAvant ? "Formation retirée de l’accueil" : "Formation mise sur l’accueil" });
+    router.refresh();
+  };
   const nom = `Actions pour « ${f.titre} »`;
   const items: MenuEntry[] = [
     { label: "Modifier", icon: PencilEdit02Icon, href: `/admin/formations/${f.id}` },
-    ...(f.statut === "publiee" || f.statut === "a_venir" ? [{ label: "Voir dans le catalogue", icon: ViewIcon, href: `/formations/${f.slug}` }] : []),
+    ...(enLigne
+      ? [
+          { label: "Voir dans le catalogue", icon: ViewIcon, href: `/formations/${f.slug}` },
+          { label: f.enAvant ? "Retirer de l’accueil" : "Mettre sur l’accueil", icon: Home01Icon, onSelect: () => void basculerAccueil() },
+        ]
+      : []),
     ...(etats.length > 0 ? [{ separator: true as const }, ...etats.map((a) => ({ label: LIBELLES_ACTIONS[a], icon: ICONES[a], onSelect: ouvrir(a) }))] : []),
     { separator: true },
     { label: "Supprimer", icon: Delete02Icon, danger: true, onSelect: ouvrir(dejaPubliee(f) ? "suppressionImpossible" : "supprimer") },
