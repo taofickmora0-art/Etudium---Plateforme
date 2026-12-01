@@ -11,11 +11,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        principal: "bg-bleu text-white enabled:hover:bg-bleu-survol [a&]:hover:bg-bleu-survol",
+        // Le halo bleu du style doux (1er décembre 2026).
+        principal: "bg-bleu text-white shadow-[0_12px_24px_-14px_rgba(11,24,201,0.75)] enabled:hover:bg-bleu-survol [a&]:hover:bg-bleu-survol",
         // Bleu doux : fond bleu clair, texte bleu (bas des cartes du catalogue, spec du 2 novembre 2026, §4).
         doux: "bg-bleu-clair text-bleu enabled:hover:bg-bleu-pale [a&]:hover:bg-bleu-pale",
         gris: "bg-coque text-texte enabled:hover:bg-coque-survol [a&]:hover:bg-coque-survol",
-        contour: "border border-bordure bg-panneau text-texte enabled:hover:bg-page [a&]:hover:bg-page",
+        contour: "border border-bordure bg-panneau text-texte shadow-[0_8px_18px_-16px_rgba(11,24,201,0.45)] enabled:hover:bg-page [a&]:hover:bg-page",
         discret: "bg-transparent text-texte enabled:hover:bg-coque [a&]:hover:bg-coque",
         danger: "bg-erreur-vif text-white enabled:hover:bg-erreur-texte [a&]:hover:bg-erreur-texte",
         dangerDoux: "bg-erreur-fond text-erreur-texte enabled:hover:bg-erreur-survol [a&]:hover:bg-erreur-survol",

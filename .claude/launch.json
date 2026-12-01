@@ -4,14 +4,36 @@
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev"
+      ],
       "port": 3000
     },
     {
       "name": "web-production",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "start", "--", "-p", "3100"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3100"
+      ],
       "port": 3100
+    },
+    {
+      "name": "web-demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "process.env.NEXT_PUBLIC_SUPABASE_URL='demo';require('child_process').spawn('npm',['--prefix','web','run','dev'],{stdio:'inherit',shell:true,env:process.env}).on('exit',c=>process.exit(c??0))"
+      ],
+      "port": 3000
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { PANNEAU_DOUX } from "@/components/ui/Doux";
 import Link from "next/link";
 import { SectionAvis } from "@/components/avis/SectionAvis";
 import { PourAllerPlusLoin } from "@/components/bibliotheque/PourAllerPlusLoin";
@@ -96,7 +97,7 @@ export function FichePublique({
   const inscription = `/inscription?next=${encodeURIComponent(`/formations/${fiche.slug}`)}`;
   return (
     <>
-      <section className="box-border rounded-panneau bg-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4">
+      <section className={`box-border rounded-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4 ${PANNEAU_DOUX}`}>
         <MiseEnPageFiche
           entete={
             <EnTeteFiche

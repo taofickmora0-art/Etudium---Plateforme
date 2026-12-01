@@ -3,7 +3,8 @@ import { cn } from "@/lib/cn";
 
 // Échelle typographique de la planche « Fondations » (Inter).
 const HEADING = {
-  page: { tag: "h1", className: "text-[32px] leading-10 font-medium tracking-[-0.01em] text-titre text-balance max-sm:text-[26px] max-sm:leading-8" },
+  // Semi-gras et serré, comme les titres de la page d'accueil (style doux, 1er décembre 2026).
+  page: { tag: "h1", className: "text-[32px] leading-10 font-semibold tracking-[-0.025em] text-titre text-balance max-sm:text-[26px] max-sm:leading-8" },
   section: { tag: "h2", className: "text-xl leading-7 font-semibold text-encre max-sm:text-lg max-sm:leading-[26px]" },
   card: { tag: "h3", className: "text-base leading-6 font-semibold text-encre" },
 } as const;
@@ -15,7 +16,7 @@ type HeadingProps = {
   children: ReactNode;
 };
 
-/** Titre de page (32/40 · 500 ; 26/32 sur téléphone), de section (20/28 · 600 ; 18/26) ou de carte (16/24 · 600). */
+/** Titre de page (32/40 · 600 ; 26/32 sur téléphone), de section (20/28 · 600 ; 18/26) ou de carte (16/24 · 600). */
 export function Heading({ level, as, className, children }: HeadingProps) {
   const { tag, className: base } = HEADING[level];
   const Tag = as ?? tag;

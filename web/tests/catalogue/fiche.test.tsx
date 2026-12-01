@@ -123,8 +123,11 @@ describe("Fiche d'une formation, pour un compte connecté", () => {
   it("sur petit écran, rien ne déborde : boutons qui passent à la ligne, illustrations masquées", () => {
     render(<FichePublique fiche={EXCEL} />);
     for (const lien of screen.getAllByRole("link", { name: "Créer mon compte gratuit" })) expect(lien.className).not.toMatch(/(^|s)whitespace-nowrap/);
+    // L'appel final, carte claire depuis le 1er décembre 2026 : ses tuiles sont posées par-dessus (elles ne prennent
+    // pas de place) dans une carte qui coupe ce qui dépasse.
     const bande = screen.getByText("Commencez gratuitement dès aujourd’hui").closest("section")!;
-    expect(bande.querySelector("[data-illustrations]")).toHaveClass("max-sm:hidden");
+    expect(bande).toHaveClass("overflow-hidden");
+    expect(bande.querySelector('[data-decor="appel"]')).toHaveAttribute("aria-hidden", "true");
   });
 });
 

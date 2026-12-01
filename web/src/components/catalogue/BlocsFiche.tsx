@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight02Icon, Clock01Icon, AssignmentsIcon, PlayCircleIcon, Quiz01Icon, SmartPhone01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Clock01Icon, AssignmentsIcon, PlayCircleIcon, Quiz01Icon, SmartPhone01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Avatar } from "@/components/ui/Avatar";
-import { CourseIllustration } from "@/components/ui/CourseIllustration";
+import { AppelFinalLanding } from "@/components/landing/AppelFinalLanding";
 import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { dureeLisible, leconsApercu, nombreDExercices, nombreDeLecons, nombreDeQuiz } from "@/lib/catalogue/regles";
 import type { FicheFormation, FormateurFiche } from "@/lib/catalogue/types";
@@ -93,63 +93,16 @@ export function AvisVides({ variante, phrase = true }: { variante: "public" | "c
   );
 }
 
-/** Trois illustrations de parcours inclinées (bandeaux bleus). */
-export function PilesParcours({ taille }: { taille: "md" | "lg" }) {
-  const carre = taille === "lg" ? "size-[104px] rounded-[29px]" : "size-[84px] rounded-[24px]";
-  const decalage = taille === "lg" ? "-ml-[17px]" : "-ml-[13px]";
-  return (
-    <div aria-hidden="true" className="flex items-center">
-      {(
-        [
-          ["academique", "", "-rotate-7"],
-          ["digital", decalage, "rotate-4"],
-          ["business", decalage, "-rotate-3"],
-        ] as const
-      ).map(([parcours, marge, rotation]) => (
-        <span key={parcours} className={cn("flex items-center justify-center bg-white shadow-[0_10px_28px_rgba(4,10,80,0.22)]", carre, marge, rotation)}>
-          <CourseIllustration parcours={parcours} size={taille === "lg" ? 64 : 52} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export const MOTIF_BLEU = "bg-bleu trame-points text-white";
 
-/** Bande bleue d'appel à l'action, en bas des pages publiques (NdFormationPublic §5.5, NdLanding). */
+/**
+ * L'appel final des pages publiques (fiches) : la même carte claire que la page d'accueil depuis le 1er décembre 2026
+ * (titre, inscription, catalogue, tuiles en volume), au lieu de la bande bleue.
+ */
 export function BandeAppelAction() {
-  return (
-    <section className={cn("box-border rounded-panneau p-[clamp(28px,5vw,64px)]", MOTIF_BLEU)}>
-      <div className="flex flex-wrap items-center justify-between gap-x-14 gap-y-8">
-        <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-7">
-          <div className="flex max-w-[800px] flex-col gap-4">
-            <h2 className="m-0 text-[clamp(36px,4.8vw,62px)] leading-[1.08] font-medium tracking-[-0.028em] text-balance text-white">
-              Commencez gratuitement dès aujourd’hui
-            </h2>
-            <p className="m-0 max-w-[640px] text-[17px] leading-[27px] text-pretty text-[#DDE1FF]">
-              Créez votre compte en une minute, suivez les formations gratuites, puis choisissez votre formule quand vous êtes prêt.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <LienBlanc href="/inscription">
-              <span>Créer mon compte gratuit</span>
-              <Icon icon={ArrowRight02Icon} size={18} />
-            </LienBlanc>
-            <LienContourBlanc href="/formations" hauteur="min-h-[52px] px-[22px] py-3 text-base">
-              Découvrir les formations
-            </LienContourBlanc>
-          </div>
-        </div>
-        {/* Les illustrations (près de 320 px de large) passent sous le texte : masquées sur petit écran pour ne pas déborder. */}
-        <div data-illustrations className="flex-none px-5 py-3 max-sm:hidden">
-          <PilesParcours taille="lg" />
-        </div>
-      </div>
-    </section>
-  );
+  return <AppelFinalLanding />;
 }
 
-/** Bouton contour blanc sur fond bleu (BTN-OUTLINE-W). */
 export function LienContourBlanc({ href, hauteur, children }: { href: string; hauteur: string; children: ReactNode }) {
   return (
     <Link

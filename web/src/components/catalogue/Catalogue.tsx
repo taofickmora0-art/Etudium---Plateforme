@@ -1,5 +1,6 @@
 "use client";
 
+import { PANNEAU_DOUX } from "@/components/ui/Doux";
 import { useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Search01Icon } from "@hugeicons/core-free-icons";
@@ -101,7 +102,7 @@ export function Catalogue({ cartes, parcours, filtresInitiaux, variante, chemin,
     return (
       <>
         <HerosCatalogue />
-        <section aria-label="Formations" className="box-border flex-1 rounded-panneau bg-panneau p-[clamp(24px,4vw,40px)]">
+        <section aria-label="Formations" className={`box-border flex-1 rounded-panneau p-[clamp(24px,4vw,40px)] max-sm:p-4 ${PANNEAU_DOUX}`}>
           <div className="flex min-w-0 flex-col gap-4">
             <div className="flex flex-wrap items-end gap-4">
               <div className="flex max-w-[560px] min-w-0 flex-[1_1_320px] flex-col gap-1.5">

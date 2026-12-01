@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AuthHeading, AuthLayout } from "@/components/auth/AuthLayout";
 import { SignInNotices } from "@/components/auth/FromAddress";
 import { SignInForm } from "@/components/auth/SignInForm";
-import { CourseIllustration } from "@/components/ui/CourseIllustration";
+import { TrioParcours } from "@/components/ui/TuilesParcours";
 
 export const metadata: Metadata = { title: "Connexion · Étudium" };
 
@@ -16,9 +16,8 @@ export default function ConnexionPage() {
       <AuthHeading
         title="Content de vous revoir"
         illustration={
-          <span className="lg:hidden">
-            <CourseIllustration parcours="academique" size={56} />
-          </span>
+          // Les trois parcours en tuiles, sur téléphone (style de la page d'accueil, 1er décembre 2026).
+          <TrioParcours taille="sm" className="lg:hidden" />
         }
       >
         Connectez-vous pour reprendre votre apprentissage.

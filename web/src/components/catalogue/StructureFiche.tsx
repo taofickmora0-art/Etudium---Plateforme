@@ -1,3 +1,4 @@
+import { OMBRE_CARTE } from "@/components/ui/Doux";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight01Icon, BookOpen01Icon, StarIcon } from "@hugeicons/core-free-icons";
@@ -22,7 +23,7 @@ import { TagFormateur } from "@/components/formateurs/TagFormateur";
 // §5) : en haut, le fil et un seul bouton ; à gauche, le titre, « Contenus du cours » et la suite ; à droite, le
 // formateur, l'accès et « Inclus dans la formation ». La couverture n'y est plus (elle reste sur la carte du catalogue).
 
-export const CARTE_FICHE = "box-border flex min-w-0 flex-col rounded-carte border border-bordure-carte bg-panneau p-5 max-sm:p-4";
+export const CARTE_FICHE = `box-border flex min-w-0 flex-col rounded-carte border border-bordure-carte bg-panneau p-5 max-sm:p-4 ${OMBRE_CARTE}`;
 const TITRE_SECTION = "m-0 text-xl leading-7 font-semibold text-encre max-sm:text-lg max-sm:leading-[26px]";
 export const TITRE_CARTE = "m-0 text-base leading-6 font-semibold text-encre max-sm:text-[15px] max-sm:leading-[22px]";
 

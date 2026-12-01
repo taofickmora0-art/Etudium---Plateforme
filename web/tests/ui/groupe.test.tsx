@@ -29,6 +29,8 @@ describe("Groupe", () => {
 describe("IconTile", () => {
   it("le ton « information » est bleu (tuile « Formations en cours »)", () => {
     const { container } = render(<IconTile icon={CourseIcon} tone="information" />);
-    expect(container.firstElementChild).toHaveClass("bg-bleu-pale", "text-bleu");
+    // Un dégradé bleu clair (léger volume du style doux, 1er décembre 2026), l'icône en bleu.
+    expect(container.firstElementChild).toHaveClass("text-bleu");
+    expect(container.firstElementChild?.className).toContain("#D9DEFF");
   });
 });

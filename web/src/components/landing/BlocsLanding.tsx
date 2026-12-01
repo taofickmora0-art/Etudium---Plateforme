@@ -15,23 +15,8 @@ export const SECTION_NUE = "box-border min-w-0 rounded-panneau px-[clamp(4px,2.5
  */
 export const apparition = (rang = 0) => ({ "data-apparition": "", style: { "--delai": rang } as CSSProperties });
 
-/**
- * Carte douce (style Gradia) : blanche, bord blanc, ombre bleutée très diffuse ; `TEINTES_CARTE` y ajoute un dégradé
- * pastel qui part d'un coin.
- */
-export const CARTE_DOUCE =
-  "relative box-border flex min-w-0 flex-col rounded-bloc border border-white bg-panneau shadow-[0_1px_2px_rgba(20,20,30,0.04),0_24px_46px_-30px_rgba(11,24,201,0.38)]";
-
-/** Les dégradés pastel des cartes douces, aux couleurs des parcours. */
-export const TEINTES_CARTE = {
-  aucune: "",
-  bleu: "bg-[radial-gradient(120%_90%_at_0%_0%,#E2E6FF_0%,rgba(255,255,255,0)_62%),radial-gradient(90%_70%_at_100%_100%,#F0EDFF_0%,rgba(255,255,255,0)_60%)]",
-  violet: "bg-[radial-gradient(120%_90%_at_0%_0%,#EDE6FF_0%,rgba(255,255,255,0)_62%),radial-gradient(90%_70%_at_100%_100%,#FCE9F6_0%,rgba(255,255,255,0)_60%)]",
-  orange: "bg-[radial-gradient(120%_90%_at_0%_0%,#FFEADB_0%,rgba(255,255,255,0)_62%),radial-gradient(90%_70%_at_100%_100%,#FFF6D9_0%,rgba(255,255,255,0)_60%)]",
-  vert: "bg-[radial-gradient(120%_90%_at_0%_0%,#DDF5E6_0%,rgba(255,255,255,0)_62%),radial-gradient(90%_70%_at_100%_100%,#E8F0FF_0%,rgba(255,255,255,0)_60%)]",
-} as const;
-
-export type TeinteCarte = keyof typeof TEINTES_CARTE;
+// Les cartes douces sont communes à tout le site depuis le 1er décembre 2026 (ui/Doux).
+export { CARTE_DOUCE, TEINTES_CARTE, type TeinteCarte } from "@/components/ui/Doux";
 
 const TONS_PASTILLE = {
   /** Sur fond bleu (PASTILLE-W). */
