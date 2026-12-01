@@ -133,6 +133,16 @@ describe("Pied de page public (NdLanding §16)", () => {
 });
 
 describe("En-tête flottant de la page d'accueil (style Gradia, 1er décembre 2026)", () => {
+  it("la page d'accueil (« Étudium Campus », 2 décembre 2026) : la pilule en verre, et le pied de page nuit", () => {
+    const { unmount } = render(<EnTetePublic flottant verre />);
+    expect(screen.getByRole("banner")).toHaveAttribute("data-variante", "verre");
+    expect(screen.getByRole("banner")).toHaveClass("verre", "verre-clair", "sticky");
+    unmount();
+    render(<PiedDePagePublic nuit />);
+    expect(screen.getByRole("contentinfo")).toHaveAttribute("data-variante", "nuit");
+    expect(screen.getByRole("contentinfo")).toHaveClass("bg-nuit");
+  });
+
   it("une pilule blanche qui flotte au-dessus de la page ; ailleurs, l'en-tête d'origine ; les mêmes liens", () => {
     const { unmount } = render(<EnTetePublic flottant />);
     expect(screen.getByRole("banner")).toHaveAttribute("data-variante", "flottant");

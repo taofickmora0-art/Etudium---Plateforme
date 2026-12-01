@@ -6,7 +6,7 @@ import { SectionParcours } from "@/components/landing/SectionParcours";
 import { CARTES_DESIGN } from "../catalogue/cartes-design";
 
 describe("Les trois parcours (NdLanding §6)", () => {
-  it("les trois parcours du lancement, avec les textes du design, sans attendre la base", () => {
+  it("les trois parcours du lancement, avec les textes du design, chacun sur sa photo, sans attendre la base", () => {
     render(<SectionParcours />);
     const section = document.getElementById("parcours") as HTMLElement;
     expect(section).toHaveAttribute("aria-labelledby", "titre-parcours");
@@ -19,8 +19,10 @@ describe("Les trois parcours (NdLanding §6)", () => {
     expect(
       screen.getByText("Les outils et méthodes pour réussir à l’université : bureautique, recherche documentaire, rédaction scientifique, mémoire et soutenance."),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("list")).toHaveLength(3);
-    for (const liste of screen.getAllByRole("list")) expect(within(liste).getAllByRole("listitem")).toHaveLength(6);
+    // Chaque carte : une photo d'étudiants africains, et dessus un panneau en verre sombre.
+    expect(section.querySelectorAll("img")).toHaveLength(3);
+    for (const titre of within(section).getAllByRole("heading", { level: 3 })) expect(titre.closest(".verre-sombre")).not.toBeNull();
+    expect(within(section).getByRole("link", { name: "Voir tout le catalogue" })).toHaveAttribute("href", "/formations");
     for (const [nom, slug] of [
       ["Réussite académique", "reussite-academique"],
       ["Compétences digitales", "competences-digitales"],

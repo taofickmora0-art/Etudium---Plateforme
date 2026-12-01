@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { lireFormules } from "@/lib/abonnement/data";
 import { listCatalogue } from "@/lib/catalogue/data";
-import { AppelFinalLanding } from "./AppelFinalLanding";
 import { SCRIPT_APPARITIONS } from "@/lib/landing/apparitions";
+import { AppelCampus } from "./AppelCampus";
 import { Apparitions } from "./Apparitions";
 import { HeroLanding } from "./HeroLanding";
 import { SectionCommunaute } from "./SectionCommunaute";
@@ -11,7 +11,7 @@ import { SectionFaq } from "./SectionFaq";
 import { SectionFormations } from "./SectionFormations";
 import { SectionFormules } from "./SectionFormules";
 import { SectionParcours } from "./SectionParcours";
-import { SectionAccompagnement, SectionEtapes, SectionMoments, SectionProblemes, SectionSolution } from "./SectionsPresentation";
+import { BandeEnBref, SectionEtapes, SectionMoments } from "./SectionsPresentation";
 
 /**
  * Une lecture en base qui échoue donne une liste vide (et une trace), plutôt qu'une page en erreur. Les interruptions
@@ -38,10 +38,12 @@ export async function FormulesDepuisBase() {
 }
 
 /**
- * La landing (NdLanding, spec du lot 1 §9), dans l'ordre du design ; le positionnement (« pendant, en parallèle, après »)
- * suit le hero depuis le 1er décembre 2026. Témoignages et chiffres sont absents tant qu'il
- * n'y a ni vrais témoignages ni chiffres parlants (Q11). Les formations et les prix des formules sont lus en base : ils
- * arrivent en propriété (Suspense).
+ * La landing (NdLanding, spec du lot 1 §9), au style « Étudium Campus » depuis le 2 décembre 2026 : de vraies photos
+ * d'étudiants africains, du verre façon iPhone, un surligneur jaune. Le haut de page, les faits en bref, le
+ * positionnement (« pendant, en parallèle, après »), les parcours, les étapes, les formations, les formules, la communauté
+ * et l'accompagnement, les questions fréquentes, l'appel final. Témoignages et chiffres sont absents tant qu'il n'y a ni
+ * vrais témoignages ni chiffres parlants (Q11). Les formations et les prix des formules sont lus en base : ils arrivent
+ * en propriété (Suspense).
  */
 export function ContenuLanding({ formations, formules }: { formations: ReactNode; formules: ReactNode }) {
   return (
@@ -50,17 +52,15 @@ export function ContenuLanding({ formations, formules }: { formations: ReactNode
       <script dangerouslySetInnerHTML={{ __html: SCRIPT_APPARITIONS }} />
       <Apparitions />
       <HeroLanding />
+      <BandeEnBref />
       <SectionMoments />
-      <SectionProblemes />
-      <SectionSolution />
       <SectionParcours />
       <SectionEtapes />
       {formations}
       {formules}
-      <SectionAccompagnement />
       <SectionCommunaute />
       <SectionFaq />
-      <AppelFinalLanding />
+      <AppelCampus />
     </>
   );
 }

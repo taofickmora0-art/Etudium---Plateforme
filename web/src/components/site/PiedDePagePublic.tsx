@@ -34,17 +34,20 @@ const COLONNES = [
 
 /**
  * Pied de page public : bleu nuit à motif de points, dernier élément du bloc gris-bleu de la page. `clair` : la carte
- * claire à dégradé de la page d'accueil (style Gradia, 1er décembre 2026).
+ * claire à dégradé des pages publiques (style Gradia, 1er décembre 2026). `nuit` : la page d'accueil (« Étudium
+ * Campus », 2 décembre 2026), une carte nuit unie aux grands arrondis.
  */
-export function PiedDePagePublic({ clair = false }: { clair?: boolean }) {
+export function PiedDePagePublic({ clair = false, nuit = false }: { clair?: boolean; nuit?: boolean }) {
   return (
     <footer
-      data-variante={clair ? "clair" : undefined}
+      data-variante={clair ? "clair" : nuit ? "nuit" : undefined}
       className={cn(
         "box-border flex flex-wrap gap-x-12 gap-y-8 rounded-panneau p-[clamp(28px,4.5vw,56px)]",
         clair
           ? "border border-white bg-panneau bg-[radial-gradient(120%_90%_at_0%_0%,#E2E6FF_0%,rgba(255,255,255,0)_55%),radial-gradient(90%_80%_at_100%_100%,#F0EDFF_0%,rgba(255,255,255,0)_60%)] text-ardoise shadow-[0_1px_2px_rgba(20,20,30,0.04),0_24px_46px_-30px_rgba(11,24,201,0.38)]"
-          : "bg-[#060F75] trame-points text-[#C2C8FF]",
+          : nuit
+            ? "rounded-[36px] bg-nuit text-white/75 max-sm:rounded-[28px]"
+            : "bg-[#060F75] trame-points text-[#C2C8FF]",
       )}
     >
       <div className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3.5">

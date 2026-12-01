@@ -22,21 +22,19 @@ describe("Landing assemblée (spec du lot 1, §9)", () => {
     listParcoursCatalogue.mockReset().mockResolvedValue(PARCOURS_DESIGN);
   });
 
-  it("les sections dans l'ordre du design, sans témoignages ni chiffres", async () => {
+  it("les sections dans l'ordre du style « Étudium Campus » (2 décembre 2026), sans témoignages ni chiffres", async () => {
     await rendre();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Ce qu’Étudium vous apporte, à chaque étape",
-      "Le diplôme ne suffit plus. Les outils et les compétences font la différence.",
-      "Un seul endroit pour apprendre, pratiquer et être accompagné",
       "Choisissez la direction qui vous ressemble",
       "Quatre étapes, de l’inscription au certificat",
       "Pour bien commencer",
       "Un abonnement de 3 mois à 1 an, sans prélèvement automatique",
       "Vous n’apprenez jamais seul",
-      "Une communauté par parcours",
       "Tout ce qu’il faut savoir avant de commencer",
-      "Commencez gratuitement dès aujourd’hui",
+      "Votre parcours commence aujourd’hui.",
     ]);
+    expect(screen.getByRole("list", { name: "Étudium en bref" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     // Les parcours sont du texte fixe : rien à lire en base, rien qui arrive après coup au-dessus des ancres.
     expect(listParcoursCatalogue).not.toHaveBeenCalled();

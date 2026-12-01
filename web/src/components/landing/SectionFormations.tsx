@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { CarteFormation } from "@/components/catalogue/CarteFormation";
-import { Button } from "@/components/ui/Button";
 import { GRILLE_QUATRE_OU_DEUX } from "@/components/ui/grilles";
 import { Icon } from "@/components/ui/Icon";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -18,8 +17,8 @@ export function SectionFormations({ cartes }: { cartes: CarteCatalogue[] }) {
   if (choix.length === 0) return null;
   return (
     <section aria-labelledby="titre-formations" className={SECTION_NUE}>
-      <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" centre />
-      <div {...apparition(1)} className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
+      <EnTeteSection surtitre="Choisies par l’équipe" titre="Pour bien commencer" idTitre="titre-formations" centre />
+      <div {...apparition(1)} className={`mt-10 max-sm:mt-7 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
         {choix.map((carte) => (
           <CarteFormation key={carte.id} carte={carte} titleAs="h3" />
         ))}
@@ -36,8 +35,8 @@ export function SectionFormations({ cartes }: { cartes: CarteCatalogue[] }) {
 export function FormationsEnAttente() {
   return (
     <section aria-labelledby="titre-formations" aria-busy="true" className={SECTION_NUE}>
-      <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" centre />
-      <div className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
+      <EnTeteSection surtitre="Choisies par l’équipe" titre="Pour bien commencer" idTitre="titre-formations" centre />
+      <div className={`mt-10 max-sm:mt-7 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
@@ -58,21 +57,17 @@ export function FormationsEnAttente() {
   );
 }
 
-/** « Voir tout le catalogue », centré sous les cartes (style Gradia). */
+/** « Voir tout le catalogue », centré sous les cartes : la pilule blanche bordée (style « Étudium Campus »). */
 function LienCatalogue() {
   return (
     <div className="mt-10 flex justify-center max-sm:mt-7">
-      <Button
-        asChild
-        variant="contour"
-        size="lg"
-        className="shadow-[0_10px_24px_-16px_rgba(11,24,201,0.5)] max-sm:h-auto max-sm:min-h-11 max-sm:py-2.5 max-sm:text-[15px] max-sm:whitespace-normal"
+      <Link
+        href="/formations"
+        className="focus-etudium inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-[#DDE1EE] bg-panneau px-6 text-[15px] font-semibold text-nuit no-underline transition-colors hover:bg-bleu-clair"
       >
-        <Link href="/formations">
-          <span>Voir tout le catalogue</span>
-          <Icon icon={ArrowRight02Icon} size={20} />
-        </Link>
-      </Button>
+        <span>Voir tout le catalogue</span>
+        <Icon icon={ArrowRight02Icon} size={18} />
+      </Link>
     </div>
   );
 }

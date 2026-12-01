@@ -15,9 +15,9 @@ export function BoiteQuestions({ className }: { className?: string }) {
 /** Questions fréquentes (NdLanding §14), cible de « Questions fréquentes » dans le pied de page. */
 export function SectionFaq() {
   return (
-    <section id="faq" aria-labelledby="titre-faq" className={SECTION_NUE}>
-      <EnTeteSection pastille="Questions fréquentes" ton="blanc" titre="Tout ce qu’il faut savoir avant de commencer" idTitre="titre-faq" centre />
-      <div {...apparition(1)} className="mx-auto mt-12 w-full max-w-[860px] max-sm:mt-8">
+    <section id="faq" aria-labelledby="titre-faq" className={cn(SECTION_NUE, "scroll-mt-24")}>
+      <EnTeteSection surtitre="Questions fréquentes" titre="Tout ce qu’il faut savoir avant de commencer" idTitre="titre-faq" centre />
+      <div {...apparition(1)} className="mx-auto mt-10 w-full max-w-[860px] max-sm:mt-7">
         <BoiteQuestions />
       </div>
     </section>

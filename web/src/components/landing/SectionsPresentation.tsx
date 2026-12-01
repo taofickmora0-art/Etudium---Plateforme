@@ -1,333 +1,202 @@
-import type { CSSProperties, ReactNode } from "react";
-import {
-  AiIdeaIcon,
-  AssignmentsIcon,
-  BookOpen01Icon,
-  Briefcase01Icon,
-  BubbleChatIcon,
-  Certificate01Icon,
-  CheckmarkCircle02Icon,
-  ComputerIcon,
-  MoneyBag02Icon,
-  Mortarboard01Icon,
-  PlayCircleIcon,
-  QrCodeIcon,
-  Quiz01Icon,
-  Rocket01Icon,
-  Target02Icon,
-  TeachingIcon,
-  UserAdd01Icon,
-  Video01Icon,
-  Wallet01Icon,
-} from "@hugeicons/core-free-icons";
-import { Avatar, AvatarGroup } from "@/components/ui/Avatar";
-import { Icon, type IconSvgElement } from "@/components/ui/Icon";
-import { Tag } from "@/components/ui/Tag";
-import { TuileParcours } from "@/components/ui/TuilesParcours";
+import Link from "next/link";
+import { AiIdeaIcon, ArrowRight02Icon, Home01Icon, Mortarboard01Icon, Notification01Icon, PlayIcon, UserGroupIcon, UserIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
-import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
-import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
-import { TuileVolume, type TeinteTuile } from "./Decor";
+import { ETAPES, MOMENTS } from "@/lib/landing/textes";
+import { apparition, CARTE_CAMPUS, EnTeteSection, SECTION_NUE, SECTION_NUIT } from "./BlocsLanding";
+import { Photo } from "./Photo";
 
-// Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10) et le positionnement (1er décembre 2026), au style
-// clair de Gradia (essai du 1er décembre 2026) : en-têtes centrés, cartes douces, tuiles en volume.
+/** Les faits qui rassurent, sous le haut de page : vrais, sans chiffres inventés (Q11). */
+const FAITS = [
+  { valeur: "3 parcours", detail: "Réussite académique, compétences digitales, entrepreneuriat" },
+  { valeur: "Gratuit", detail: "pour créer votre compte et commencer" },
+  { valeur: "Mobile Money", detail: "pour payer, sans carte bancaire" },
+  { valeur: "QR Code", detail: "sur chaque certificat, vérifiable par un recruteur" },
+];
 
-const NUMERO = (n: number) => String(n + 1).padStart(2, "0");
-
-/** Une tuile en volume, posée (sans flotter), toujours décorative. */
-function TuilePosee({ icon, teinte, className }: { icon: IconSvgElement; teinte: TeinteTuile; className: string }) {
+/** Étudium en bref : une bande blanche de quatre faits, deux par ligne sur téléphone. */
+export function BandeEnBref() {
   return (
-    <span aria-hidden="true" className="flex flex-none">
-      <TuileVolume icon={icon} teinte={teinte} className={className} />
-    </span>
+    <ul
+      aria-label="Étudium en bref"
+      {...apparition()}
+      className={cn(CARTE_CAMPUS, "m-0 grid list-none grid-cols-4 p-0 py-6 max-lg:grid-cols-2 max-lg:py-0 max-sm:rounded-[24px]")}
+    >
+      {FAITS.map((fait, i) => (
+        <li
+          key={fait.valeur}
+          className={cn(
+            "flex min-w-0 flex-col gap-1 px-7 max-lg:py-5 max-sm:px-4 max-sm:py-4",
+            i > 0 && "lg:border-l lg:border-[#E3E6F0]",
+            i % 2 === 1 && "max-lg:border-l max-lg:border-[#E3E6F0]",
+            i > 1 && "max-lg:border-t max-lg:border-[#E3E6F0]",
+          )}
+        >
+          <span className="text-[28px] leading-9 font-bold tracking-[-0.03em] text-nuit max-sm:text-xl max-sm:leading-7">{fait.valeur}</span>
+          <span className="text-sm leading-5 text-discret max-sm:text-[12.5px] max-sm:leading-[17px]">{fait.detail}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** La tuile, le fond et l'accent de chaque moment : les études (bleu), les revenus (violet), le travail (vert). */
-const STYLE_MOMENTS: { icon: IconSvgElement; teinte: TeinteTuile; fond: string; accent: string }[] = [
-  { icon: Mortarboard01Icon, teinte: "bleu", fond: "bg-bleu-clair", accent: "text-bleu" },
-  { icon: Rocket01Icon, teinte: "violet", fond: "bg-digital-fond", accent: "text-premium-texte" },
-  { icon: Briefcase01Icon, teinte: "vert", fond: "bg-[#EEF9F2]", accent: "text-reussite-texte" },
+/** La photo de chaque moment, des étudiants africains : en blouse sur leur campus, à l'ordinateur, diplômé. */
+const PHOTOS_MOMENTS = [
+  { fichier: "etudiants-blouses-campus.jpg", position: "50% 30%" },
+  { fichier: "etudiante-cotonou-ordinateur.jpg", position: "50% 30%" },
+  { fichier: "diplome-toge.jpg", position: "50% 22%" },
 ];
 
 /**
- * Le positionnement, juste sous le hero : ce qu'Étudium apporte pendant les études, en parallèle, puis après. Trois
- * cartes pastel, chacune avec sa tuile en volume qui déborde du coin (les « Services » de Gradia).
+ * Ce qu'Étudium apporte, à chaque étape (positionnement du 1er décembre 2026) : trois cartes à photo, pendant les études,
+ * en parallèle (la carte surlignée en jaune), après.
  */
 export function SectionMoments() {
   return (
     <section aria-labelledby="titre-moments" className={SECTION_NUE}>
-      <EnTeteSection pastille="Pendant et après vos études" ton="blanc" titre="Ce qu’Étudium vous apporte, à chaque étape" idTitre="titre-moments" centre />
-      <div className="mt-16 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(270px,calc((100%-40px)/3))),1fr))] gap-x-5 gap-y-12 max-sm:mt-12 max-sm:gap-y-10">
+      <div className="flex flex-wrap items-end gap-x-16 gap-y-5">
+        <div className="min-w-0 flex-[1_1_520px]">
+          <EnTeteSection
+            surtitre="Pendant et après vos études"
+            titre={
+              <>
+                Ce qu’Étudium vous apporte, <span className="surligneur">à chaque étape</span>
+              </>
+            }
+            idTitre="titre-moments"
+          />
+        </div>
+        <div {...apparition(1)} className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5">
+          <p className="m-0 text-base leading-[26px] text-pretty text-ardoise max-sm:text-[15px] max-sm:leading-6">
+            Étudium n’est pas une simple bibliothèque de vidéos. Chaque formation combine cours, exercices corrigés, accompagnement et certification.
+          </p>
+          <Link href="/formations" className="focus-etudium inline-flex items-center gap-2 self-start rounded-full text-[15px] font-semibold text-bleu no-underline hover:underline">
+            Voir le catalogue
+            <Icon icon={ArrowRight02Icon} size={18} />
+          </Link>
+        </div>
+      </div>
+      <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 max-sm:mt-7 max-sm:gap-3">
         {MOMENTS.map((moment, i) => (
-          <div
+          <article
             key={moment.quand}
             {...apparition(i)}
-            className={cn(
-              "relative box-border flex min-w-0 flex-col rounded-bloc border border-white p-[clamp(22px,2.6vw,32px)] pt-[clamp(30px,3.4vw,40px)] shadow-[0_18px_40px_-24px_rgba(11,24,201,0.35)] max-sm:p-5 max-sm:pt-7",
-              STYLE_MOMENTS[i].fond,
-            )}
+            className={cn(CARTE_CAMPUS, "flex flex-col p-3", i === 1 && "bg-surligneur")}
           >
-            <span aria-hidden="true" className="absolute -top-8 right-6 max-sm:-top-7 max-sm:right-5">
-              <TuileVolume icon={STYLE_MOMENTS[i].icon} teinte={STYLE_MOMENTS[i].teinte} className="size-[76px] rotate-[10deg] max-sm:size-16" />
-            </span>
-            <span className={cn("pr-20 text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase", STYLE_MOMENTS[i].accent)}>{moment.quand}</span>
-            {/* Deux lignes réservées : les textes des trois cartes partent à la même hauteur. */}
-            <h3 className="mt-1 mb-0 min-h-[60px] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:min-h-0 max-sm:text-xl max-sm:leading-7">
-              {moment.titre}
-            </h3>
-            <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-ardoise">{moment.texte}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** L'icône, la couleur et la place de chaque difficulté : deux grandes cartes en dégradé, deux petites (bento). */
-const STYLE_PROBLEMES: { icon: IconSvgElement; couleur: string; teinte: TeinteCarte; large: boolean }[] = [
-  { icon: BookOpen01Icon, couleur: "text-bleu", teinte: "bleu", large: true },
-  { icon: ComputerIcon, couleur: "text-premium-texte", teinte: "aucune", large: false },
-  { icon: AiIdeaIcon, couleur: "text-business-texte", teinte: "aucune", large: false },
-  { icon: MoneyBag02Icon, couleur: "text-reussite-texte", teinte: "orange", large: true },
-];
-
-/** « Vous vous reconnaissez ? » (§4) : quatre difficultés, en grille de cartes (les « Features » de Gradia). */
-export function SectionProblemes() {
-  return (
-    <section aria-labelledby="titre-problemes" className={SECTION_NUE}>
-      <EnTeteSection
-        pastille="Vous vous reconnaissez ?"
-        ton="orange"
-        titre="Le diplôme ne suffit plus. Les outils et les compétences font la différence."
-        idTitre="titre-problemes"
-        centre
-      />
-      <ol className="mt-12 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 max-sm:mt-8 max-sm:gap-3">
-        {PROBLEMES.map((probleme, i) => {
-          const style = STYLE_PROBLEMES[i];
-          return (
-            <li
-              key={probleme.titre}
-              {...apparition(i % 2)}
-              className={cn(CARTE_DOUCE, TEINTES_CARTE[style.teinte], "min-h-[220px] p-[clamp(22px,2.4vw,30px)] max-sm:min-h-0 max-sm:p-5", style.large && "lg:col-span-2")}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className={cn("flex", style.couleur)}>
-                  <Icon icon={style.icon} size={28} />
-                </span>
-                <span aria-hidden="true" className="text-[15px] leading-6 font-semibold tracking-[-0.01em] text-discret/70">
-                  {NUMERO(i)}
-                </span>
-              </div>
-              <h3 className="mt-auto mb-0 pt-10 text-xl leading-7 font-semibold tracking-[-0.01em] text-encre max-sm:pt-6 max-sm:text-lg max-sm:leading-[26px]">{probleme.titre}</h3>
-              <p className="mt-2 mb-0 max-w-[560px] text-[15px] leading-6 text-pretty text-ardoise">{probleme.texte}</p>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-
-/** Une ligne des illustrations de « La solution » (LIGNE-MINI) : icône, texte coupé, élément de fin. */
-function LigneMini({ debut, texte, fin }: { debut: ReactNode; texte: string; fin: ReactNode }) {
-  return (
-    <div className="flex min-h-12 items-center gap-3 text-sm leading-[22px] text-texte [&+&]:border-t [&+&]:border-bordure-carte">
-      {debut}
-      <span className="min-w-0 flex-1 truncate font-medium">{texte}</span>
-      {fin}
-    </div>
-  );
-}
-
-const icone = (icon: IconSvgElement, couleur: string) => (
-  <span className={cn("flex flex-none", couleur)}>
-    <Icon icon={icon} size={20} />
-  </span>
-);
-const discret = (texte: string) => <span className="text-[13px] text-discret">{texte}</span>;
-
-const PILE_AVATARS = (
-  <AvatarGroup>
-    <Avatar initials="RH" size={32} tone="violet" />
-    <Avatar initials="FA" size={32} tone="bleu" />
-    <Avatar initials="SD" size={32} tone="ambre" />
-  </AvatarGroup>
-);
-
-/** Les quatre cartes de « La solution » (§5) : texte, tuile en volume et une illustration (inventée, non lue). */
-const SOLUTIONS: { icon: IconSvgElement; teinte: TeinteTuile & TeinteCarte; titre: string; texte: string; illustration: ReactNode }[] = [
-  {
-    icon: Video01Icon,
-    teinte: "bleu",
-    titre: "Des formations courtes",
-    texte: "Des vidéos découpées en leçons, des ressources à télécharger et une progression toujours visible.",
-    illustration: (
-      <>
-        <LigneMini debut={icone(CheckmarkCircle02Icon, "text-bleu")} texte="Trier et filtrer" fin={discret("08:12")} />
-        <LigneMini debut={icone(PlayCircleIcon, "text-bleu")} texte="Les tableaux croisés dynamiques" fin={discret("12:40")} />
-        <LigneMini debut={icone(PlayCircleIcon, "text-discret")} texte="Les graphiques avancés" fin={discret("10:05")} />
-      </>
-    ),
-  },
-  {
-    icon: AssignmentsIcon,
-    teinte: "orange",
-    titre: "De la pratique",
-    texte: "Des quiz et des exercices corrigés par un formateur pour vérifier que vous savez faire.",
-    illustration: (
-      <>
-        <LigneMini debut={icone(Quiz01Icon, "text-business-texte")} texte="Quiz du module 3" fin={<Tag tone="reussi">Réussi</Tag>} />
-        <LigneMini debut={icone(AssignmentsIcon, "text-business-texte")} texte="Exercice pratique" fin={<Tag tone="valide">Validé</Tag>} />
-        <LigneMini debut={icone(AssignmentsIcon, "text-discret")} texte="Exercice : nettoyer une enquête" fin={<Tag tone="aCorriger">À rendre</Tag>} />
-      </>
-    ),
-  },
-  {
-    icon: TeachingIcon,
-    teinte: "violet",
-    titre: "Un accompagnement",
-    texte: "Des sessions live, une messagerie avec votre formateur et une communauté qui s’entraide.",
-    illustration: (
-      <>
-        <LigneMini debut={<Avatar initials="MA" size={32} />} texte="Dr Mireille Adjovi" fin={discret("Votre formatrice")} />
-        <LigneMini debut={icone(Video01Icon, "text-premium-texte")} texte="Session live · samedi · 15 h 00" fin={PILE_AVATARS} />
-        <LigneMini debut={icone(BubbleChatIcon, "text-premium-texte")} texte="Espace Académique" fin={discret("24 réponses")} />
-      </>
-    ),
-  },
-  {
-    icon: Certificate01Icon,
-    teinte: "vert",
-    titre: "Des certificats vérifiables",
-    texte: "Chaque certificat porte un QR Code : un recruteur peut vérifier son authenticité en un instant.",
-    illustration: null,
-  },
-];
-
-/** L'illustration de la carte « Des certificats vérifiables » : un certificat et son QR Code. */
-function CertificatIllustre() {
-  return (
-    <div className="flex items-center gap-4 py-3 max-sm:gap-3">
-      {/* La pile laisse la place au texte sur les plus petits écrans. */}
-      <span className="flex flex-none max-[400px]:hidden">
-        <TuileParcours parcours="academique" className="size-[52px] -rotate-6" />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-xs leading-[18px] tracking-[0.04em] text-discret uppercase">Certificat de réussite</span>
-        <span className="text-base leading-6 font-semibold text-encre">Maîtriser Microsoft Excel</span>
-        <span className="text-[13px] leading-5 text-discret">ET-2026-EXC-4821</span>
-      </span>
-      <span className="flex size-[60px] flex-none items-center justify-center rounded-champ bg-[#EAF7EF] text-[#15803D] max-sm:size-12">
-        <Icon icon={QrCodeIcon} size={36} />
-      </span>
-    </div>
-  );
-}
-
-/** « La solution » (§5) : quatre cartes douces sur deux colonnes, illustrées (l'« About » de Gradia). */
-export function SectionSolution() {
-  return (
-    <section aria-labelledby="titre-solution" className={SECTION_NUE}>
-      <EnTeteSection
-        pastille="La solution"
-        ton="violet"
-        titre="Un seul endroit pour apprendre, pratiquer et être accompagné"
-        idTitre="titre-solution"
-        chapeau="Étudium n’est pas une simple bibliothèque de vidéos. Chaque formation combine cours, exercices corrigés, accompagnement et certification."
-        centre
-      />
-      <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(320px,calc((100%-20px)/2))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
-        {SOLUTIONS.map((solution, i) => (
-          <div key={solution.titre} {...apparition(i % 2)} className={cn(CARTE_DOUCE, TEINTES_CARTE[solution.teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
-            <TuilePosee icon={solution.icon} teinte={solution.teinte} className="size-12 -rotate-6" />
-            <h3 className="mt-[22px] mb-0 text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:mt-4 max-sm:text-xl max-sm:leading-7">{solution.titre}</h3>
-            <p className="mt-2 mb-0 max-w-[480px] text-[15px] leading-6 text-pretty text-ardoise">{solution.texte}</p>
-            <div aria-hidden="true" className="mt-[26px] flex flex-1 items-end max-sm:mt-5">
-              <div className="box-border w-full rounded-[18px] bg-panneau/85 px-4 py-1 shadow-[0_10px_26px_-18px_rgba(11,24,201,0.4)] ring-1 ring-bordure-carte max-sm:px-3">
-                {solution.illustration ?? <CertificatIllustre />}
-              </div>
+            <div className="relative h-[300px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-sm:h-[210px] max-sm:rounded-[18px]">
+              <Photo fichier={PHOTOS_MOMENTS[i].fichier} position={PHOTOS_MOMENTS[i].position} sizes="(max-width: 640px) 100vw, 420px" />
+              <span className="verre verre-clair absolute top-3 left-3 rounded-full px-3.5 py-2 text-[12.5px] leading-4 font-semibold tracking-[0.04em] text-nuit uppercase max-sm:text-[11px]">
+                {moment.quand}
+              </span>
             </div>
-          </div>
+            <div className="flex flex-col gap-2.5 px-3 pt-5 pb-3 max-sm:px-2 max-sm:pt-4 max-sm:pb-2">
+              <h3 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.025em] text-nuit max-sm:text-xl max-sm:leading-[26px]">{moment.titre}</h3>
+              <p className={cn("m-0 text-[15px] leading-6 text-pretty max-sm:text-sm max-sm:leading-[22px]", i === 1 ? "text-[#2B3050]" : "text-ardoise")}>{moment.texte}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
   );
 }
-
-/** La tuile et le dégradé de chaque étape : l'inscription, la formule, l'apprentissage, le certificat. */
-const STYLE_ETAPES: { icon: IconSvgElement; teinte: TeinteTuile & TeinteCarte }[] = [
-  { icon: UserAdd01Icon, teinte: "bleu" },
-  { icon: Wallet01Icon, teinte: "violet" },
-  { icon: PlayCircleIcon, teinte: "orange" },
-  { icon: Certificate01Icon, teinte: "vert" },
-];
 
 /**
- * « Comment ça marche » (§7) : quatre étapes en cartes larges qui s'empilent en défilant (les « Steps » de Gradia) :
- * chacune s'arrête un peu plus bas que la précédente.
+ * L'espace étudiant sur un téléphone, dessiné (« Comment ça marche ») : une formation en cours sur photo, sous un panneau en
+ * verre, et la barre du bas en verre, comme sur iPhone. Inventé, donc jamais lu et sans lien ni bouton.
  */
-export function SectionEtapes() {
+function TelephoneIllustre() {
   return (
-    <section aria-labelledby="titre-etapes" className={SECTION_NUE}>
-      <EnTeteSection pastille="Comment ça marche" ton="bleu" titre="Quatre étapes, de l’inscription au certificat" idTitre="titre-etapes" centre />
-      <ol className="mx-auto mt-12 flex max-w-[720px] list-none flex-col gap-5 p-0 max-sm:mt-8 max-sm:gap-3">
-        {ETAPES.map((etape, i) => (
-          <li
-            key={etape.titre}
-            data-apparition=""
-            style={{ "--rang": i } as CSSProperties}
-            className={cn(
-              CARTE_DOUCE,
-              TEINTES_CARTE[STYLE_ETAPES[i].teinte],
-              "sticky top-[calc(104px+var(--rang)*18px)] flex-row items-start gap-5 p-7 max-sm:top-[calc(84px+var(--rang)*14px)] max-sm:gap-4 max-sm:p-5",
-            )}
-          >
-            <TuilePosee icon={STYLE_ETAPES[i].icon} teinte={STYLE_ETAPES[i].teinte} className="size-12 -rotate-6 max-sm:size-11" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="m-0 text-xl leading-7 font-semibold tracking-[-0.01em] text-encre max-sm:text-lg max-sm:leading-[26px]">{etape.titre}</h3>
-                <span aria-hidden="true" className="text-[15px] leading-6 font-semibold text-discret/70">
-                  {NUMERO(i)}
-                </span>
-              </div>
-              <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-ardoise">{etape.texte}</p>
-            </div>
-          </li>
+    <div aria-hidden="true" data-illustration="telephone" className="mx-auto w-[300px] rounded-[50px] bg-nuit-carte p-2.5 shadow-[0_30px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/12">
+      <div className="relative flex h-[600px] flex-col gap-3 overflow-hidden rounded-[40px] bg-[#EEF0F6] px-3.5 pt-11">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-9 items-center justify-center rounded-full bg-surligneur text-sm font-bold text-nuit">A</span>
+          <span className="flex flex-1 flex-col">
+            <span className="text-[15px] leading-5 font-bold text-nuit">Bonjour, Aïcha</span>
+            <span className="text-[11px] leading-4 text-discret">Continuez votre apprentissage.</span>
+          </span>
+          <span className="flex size-9 items-center justify-center rounded-full bg-panneau text-nuit">
+            <Icon icon={Notification01Icon} size={17} />
+          </span>
+        </div>
+        <div className="relative h-[210px] flex-none overflow-hidden rounded-[22px] bg-[#C9CEDF]">
+          <Photo fichier="etudiante-telephone.jpg" position="50% 24%" sizes="280px" />
+          <div className="verre verre-sombre absolute inset-x-2 bottom-2 flex flex-col gap-2 rounded-[16px] p-3">
+            <span className="text-[10.5px] text-white/85">Formation en cours</span>
+            <span className="flex items-center gap-2">
+              <span className="flex-1 text-sm leading-[18px] font-semibold text-white">Maîtriser Microsoft Excel</span>
+              <span className="flex size-8 items-center justify-center rounded-full bg-surligneur text-nuit">
+                <Icon icon={PlayIcon} size={14} />
+              </span>
+            </span>
+            <span className="block h-1.5 overflow-hidden rounded-full bg-white/25">
+              <span className="block h-full w-[68%] rounded-full bg-surligneur" />
+            </span>
+            <span className="text-[10.5px] text-white/85">68 % terminé · Leçon 9 sur 14</span>
+          </div>
+        </div>
+        <div className="flex gap-1.5">
+          <span className="rounded-full bg-nuit px-3 py-1.5 text-[11px] font-semibold text-white">En cours</span>
+          <span className="rounded-full bg-panneau px-3 py-1.5 text-[11px] text-ardoise">À venir</span>
+          <span className="rounded-full bg-panneau px-3 py-1.5 text-[11px] text-ardoise">Terminées</span>
+        </div>
+        {[
+          { titre: "Créer des visuels avec Canva", detail: "32 % terminé", fond: "bg-digital-vif", icone: AiIdeaIcon },
+          { titre: "Rédiger son mémoire pas à pas", detail: "Session live samedi à 15 h", fond: "bg-bleu", icone: Mortarboard01Icon },
+        ].map((ligne) => (
+          <div key={ligne.titre} className="flex items-center gap-2.5 rounded-[16px] bg-panneau p-2.5">
+            <span className={cn("flex size-10 items-center justify-center rounded-[12px] text-white", ligne.fond)}>
+              <Icon icon={ligne.icone} size={19} />
+            </span>
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="text-[12.5px] leading-4 font-semibold text-nuit">{ligne.titre}</span>
+              <span className="text-[10.5px] text-discret">{ligne.detail}</span>
+            </span>
+          </div>
         ))}
-      </ol>
-    </section>
+        <div className="verre verre-clair absolute inset-x-3 bottom-3.5 flex items-center justify-between rounded-full p-1.5">
+          <span className="flex h-10 items-center gap-1.5 rounded-full bg-nuit px-3.5 text-[11.5px] font-semibold text-white">
+            <Icon icon={Home01Icon} size={16} />
+            Accueil
+          </span>
+          {[Mortarboard01Icon, UserGroupIcon, UserIcon].map((icone, i) => (
+            <span key={i} className="flex size-10 items-center justify-center text-nuit">
+              <Icon icon={icone} size={18} />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
-const TUILES_ATOUTS: { icon: IconSvgElement; teinte: TeinteTuile }[] = [
-  { icon: Video01Icon, teinte: "bleu" },
-  { icon: AssignmentsIcon, teinte: "orange" },
-  { icon: BubbleChatIcon, teinte: "violet" },
-  { icon: Target02Icon, teinte: "vert" },
-];
-
-/** « Vous n'apprenez jamais seul » (§10) : quatre atouts en cartes douces, la première en dégradé. */
-export function SectionAccompagnement() {
+/** Quatre étapes, de l'inscription au certificat (NdLanding §7), sur fond nuit, à côté de l'espace étudiant dessiné. */
+export function SectionEtapes() {
   return (
-    <section aria-labelledby="titre-accompagnement" className={SECTION_NUE}>
-      <EnTeteSection
-        pastille="Accompagnement"
-        ton="vert"
-        titre="Vous n’apprenez jamais seul"
-        idTitre="titre-accompagnement"
-        chapeau="Un formateur suit votre progression, corrige vos exercices et répond à vos questions."
-        centre
-      />
-      <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(220px,calc((100%-60px)/4))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
-        {ATOUTS.map((atout, i) => (
-          <div key={atout.titre} {...apparition(i)} className={cn(CARTE_DOUCE, TEINTES_CARTE[i === 0 ? "bleu" : "aucune"], "p-6 max-sm:p-5")}>
-            <TuilePosee icon={TUILES_ATOUTS[i].icon} teinte={TUILES_ATOUTS[i].teinte} className="size-11 -rotate-6" />
-            <h3 className="mt-[22px] mb-0 text-[17px] leading-6 font-semibold text-encre max-sm:mt-4 max-sm:text-base">{atout.titre}</h3>
-            <p className="mt-1.5 mb-0 text-sm leading-[22px] text-pretty text-ardoise">{atout.texte}</p>
-          </div>
-        ))}
+    <section aria-labelledby="titre-etapes" className={cn(SECTION_NUIT, "flex flex-wrap items-center gap-12")}>
+      <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
+        <EnTeteSection surtitre="Comment ça marche" titre="Quatre étapes, de l’inscription au certificat" idTitre="titre-etapes" sombre />
+        <ol className="m-0 flex list-none flex-col p-0">
+          {ETAPES.map((etape, i) => (
+            <li key={etape.titre} {...apparition(i)} className="flex gap-[18px] border-t border-white/12 py-5 max-sm:gap-3.5 max-sm:py-4">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "flex size-11 flex-none items-center justify-center rounded-full text-base font-bold max-sm:size-9 max-sm:text-sm",
+                  i === 0 ? "bg-surligneur text-nuit" : "bg-white/10 text-white",
+                )}
+              >
+                {i + 1}
+              </span>
+              <span className="flex flex-col gap-1">
+                <span className="text-[19px] leading-[26px] font-semibold text-white max-sm:text-base max-sm:leading-[22px]">{etape.titre}</span>
+                <span className="text-[15px] leading-[23px] text-pretty text-white/72 max-sm:text-[13.5px] max-sm:leading-5">{etape.texte}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div {...apparition(2)} className="flex min-w-0 flex-[1_1_340px] justify-center max-sm:hidden">
+        <TelephoneIllustre />
       </div>
     </section>
   );

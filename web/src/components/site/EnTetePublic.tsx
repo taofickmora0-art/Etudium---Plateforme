@@ -40,7 +40,7 @@ const PILULE = {
  * défile (demande du 15 octobre 2026), sur le fond de la page. Il tient toujours sur une ligne : sous 1 280 px, logo,
  * « Se connecter » (et l'inscription dès 640 px) et un bouton « Menu » qui déplie les liens et l'inscription.
  */
-export function EnTetePublic({ flottant = false }: { flottant?: boolean }) {
+export function EnTetePublic({ flottant = false, verre = false }: { flottant?: boolean; /** La page d'accueil : la pilule en verre façon iPhone. */ verre?: boolean }) {
   const pathname = usePathname() ?? "";
   const connecte = useConnecte();
   // Le menu est ouvert sur une page : l'en-tête reste monté d'une page à l'autre du catalogue (même mise en page),
@@ -66,13 +66,17 @@ export function EnTetePublic({ flottant = false }: { flottant?: boolean }) {
 
   return (
     <header
-      data-variante={flottant ? "flottant" : undefined}
+      data-variante={flottant ? (verre ? "verre" : "flottant") : undefined}
       className={
         flottant
           ? // La page d'accueil (style Gradia, 1er décembre 2026) : une pilule blanche qui flotte au-dessus de la page.
             // Compacte et centrée quand les liens tiennent (1 280 px), sur toute la largeur en dessous.
             cn(
-              "sticky top-3 z-40 mx-auto my-3 flex w-full flex-wrap items-center justify-between gap-2 border border-white/90 bg-white/80 py-1.5 pr-1.5 pl-4 shadow-[0_14px_36px_-22px_rgba(11,24,201,0.5)] backdrop-blur-md xl:w-fit xl:gap-6 max-sm:top-2 max-sm:my-2 max-sm:pl-3",
+              "sticky top-3 z-40 mx-auto my-3 flex w-full flex-wrap items-center justify-between gap-2 py-1.5 pr-1.5 pl-4 xl:w-fit xl:gap-6 max-sm:top-2 max-sm:my-2 max-sm:pl-3",
+              // Le verre de la page d'accueil (2 décembre 2026) : il floute les photos qui passent dessous en défilant.
+              verre
+                ? "verre verre-clair"
+                : "border border-white/90 bg-white/80 shadow-[0_14px_36px_-22px_rgba(11,24,201,0.5)] backdrop-blur-md",
               ouvert ? "rounded-[24px]" : "rounded-full",
             )
           : "sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-page py-5 pr-1 max-sm:gap-2 max-sm:py-3 max-sm:pr-0"

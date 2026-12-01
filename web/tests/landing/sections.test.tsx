@@ -1,43 +1,58 @@
 // @vitest-environment jsdom
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AppelFinalLanding } from "@/components/landing/AppelFinalLanding";
+import { AppelCampus } from "@/components/landing/AppelCampus";
+import { apparition } from "@/components/landing/BlocsLanding";
 import { HeroLanding } from "@/components/landing/HeroLanding";
 import { SectionCommunaute } from "@/components/landing/SectionCommunaute";
 import { SectionFaq } from "@/components/landing/SectionFaq";
 import { SectionFormules } from "@/components/landing/SectionFormules";
-import { SectionAccompagnement, SectionEtapes, SectionMoments, SectionProblemes, SectionSolution } from "@/components/landing/SectionsPresentation";
+import { SectionParcours } from "@/components/landing/SectionParcours";
+import { BandeEnBref, SectionEtapes, SectionMoments } from "@/components/landing/SectionsPresentation";
+
+// La page d'accueil au style « Étudium Campus » (2 décembre 2026) : de vraies photos d'étudiants africains, du verre
+// façon iPhone posé dessus, un surligneur jaune sur quelques mots clés.
 
 function toutesLesSections() {
   return render(
     <>
       <HeroLanding />
+      <BandeEnBref />
       <SectionMoments />
-      <SectionProblemes />
-      <SectionSolution />
+      <SectionParcours />
       <SectionEtapes />
       <SectionFormules formules={[]} />
-      <SectionAccompagnement />
       <SectionCommunaute />
       <SectionFaq />
+      <AppelCampus />
     </>,
   );
 }
 
 const masque = (texte: string) => screen.getByText(texte).closest('[aria-hidden="true"]');
 
-describe("Sections à texte fixe de la landing (NdLanding)", () => {
-  it("un seul titre de niveau 1 : la phrase du hero", () => {
+/** Le fichier d'une photo affichée par next/image (`/_next/image?url=%2Fimages%2F…` ou l'adresse directe). */
+function fichierDe(img: HTMLImageElement) {
+  const src = img.getAttribute("src") ?? "";
+  const url = src.startsWith("/_next/image") ? new URLSearchParams(src.split("?")[1]).get("url") ?? "" : src;
+  return decodeURIComponent(url);
+}
+
+describe("La page d'accueil « Étudium Campus »", () => {
+  it("un seul titre de niveau 1 : la phrase du hero, « pendant et après » au surligneur", () => {
     toutesLesSections();
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
     expect(h1[0]).toHaveTextContent("L’écosystème des étudiants, pendant et après leurs études.");
+    expect(h1[0].querySelector(".surligneur")).toHaveTextContent("pendant et après");
   });
 
-  it("chaque section est reliée à son titre", () => {
+  it("chaque section est reliée à son titre, dans l'ordre de la page", () => {
     const { container } = toutesLesSections();
     const sections = [...container.querySelectorAll("section")];
-    expect(sections).toHaveLength(9);
+    expect(sections).toHaveLength(8);
     for (const section of sections) {
       const id = section.getAttribute("aria-labelledby");
       expect(id, section.outerHTML.slice(0, 80)).toBeTruthy();
@@ -45,17 +60,45 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
     }
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Ce qu’Étudium vous apporte, à chaque étape",
-      "Le diplôme ne suffit plus. Les outils et les compétences font la différence.",
-      "Un seul endroit pour apprendre, pratiquer et être accompagné",
+      "Choisissez la direction qui vous ressemble",
       "Quatre étapes, de l’inscription au certificat",
       "Un abonnement de 3 mois à 1 an, sans prélèvement automatique",
       "Vous n’apprenez jamais seul",
-      "Une communauté par parcours",
       "Tout ce qu’il faut savoir avant de commencer",
+      "Votre parcours commence aujourd’hui.",
     ]);
   });
 
-  it("le positionnement : pendant, en parallèle et après les études, dans cet ordre", () => {
+  it("toutes les photos viennent du dossier de la page d'accueil, existent et sont décoratives", () => {
+    const { container } = toutesLesSections();
+    const photos = [...container.querySelectorAll("img")];
+    expect(photos.length).toBeGreaterThanOrEqual(12);
+    for (const img of photos) {
+      const fichier = fichierDe(img);
+      expect(fichier, fichier).toMatch(/^\/images\/accueil\/[a-z-]+\.jpg$/);
+      expect(existsSync(join(process.cwd(), "public", fichier)), fichier).toBe(true);
+      expect(img).toHaveAttribute("alt", "");
+    }
+  });
+
+  it("le hero : l'inscription, le catalogue, et trois photos aux étiquettes en verre (en parallèle, pendant, après)", () => {
+    const { container } = render(<HeroLanding />);
+    expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
+    expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
+    const photos = container.querySelector('[data-photos="hero"]') as HTMLElement;
+    expect(photos.querySelectorAll("img")).toHaveLength(3);
+    expect([...photos.querySelectorAll(".verre")].map((e) => e.textContent)).toEqual(["En parallèle de vos études", "Pendant", "Après"]);
+    // La première photo, en haut de page, est chargée tout de suite.
+    expect(photos.querySelector("img")).toHaveAttribute("loading", "eager");
+  });
+
+  it("en bref : quatre faits vrais, sans chiffres inventés", () => {
+    render(<BandeEnBref />);
+    const liste = screen.getByRole("list", { name: "Étudium en bref" });
+    expect(within(liste).getAllByRole("listitem").map((li) => li.firstChild?.textContent)).toEqual(["3 parcours", "Gratuit", "Mobile Money", "QR Code"]);
+  });
+
+  it("le positionnement : pendant, en parallèle et après les études, dans cet ordre, chaque carte sur une photo", () => {
     toutesLesSections();
     const moments = screen.getByRole("heading", { level: 2, name: "Ce qu’Étudium vous apporte, à chaque étape" }).closest("section") as HTMLElement;
     expect(within(moments).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
@@ -63,24 +106,22 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
       "Développer vos propres revenus",
       "Préparer votre avenir professionnel",
     ]);
-    for (const quand of ["Pendant vos études", "En parallèle de vos études", "Après vos études"]) expect(within(moments).getByText(quand)).toBeInTheDocument();
-    // Chaque carte a sa tuile en volume, décorative.
-    const tuiles = moments.querySelectorAll("[data-tuile]");
-    expect(tuiles).toHaveLength(3);
-    for (const tuile of tuiles) expect(tuile.closest('[aria-hidden="true"]')).not.toBeNull();
+    for (const quand of ["Pendant vos études", "En parallèle de vos études", "Après vos études"]) expect(within(moments).getByText(quand)).toHaveClass("verre");
+    expect(moments.querySelectorAll("article img")).toHaveLength(3);
+    expect(within(moments).getByRole("link", { name: "Voir le catalogue" })).toHaveAttribute("href", "/formations");
   });
 
   it("les ancres de l'en-tête et du pied de page existent", () => {
     const { container } = toutesLesSections();
-    for (const id of ["formules", "communaute", "faq"]) expect(container.querySelector(`#${id}`), id).not.toBeNull();
+    for (const id of ["parcours", "formules", "communaute", "faq"]) expect(container.querySelector(`#${id}`), id).not.toBeNull();
   });
 
-  it("formules sans prix (Q10) : « Prix annoncés au lancement » dans chaque carte, pas de « Voir le détail »", () => {
+  it("formules sans prix (Q10) : « Prix annoncés au lancement » dans chaque carte, la recommandée en évidence", () => {
     toutesLesSections();
     expect(screen.getAllByText("Prix annoncés au lancement")).toHaveLength(3);
     expect(screen.getByText("Recommandée")).toBeInTheDocument();
-    expect(screen.queryByText("Voir le détail")).toBeNull();
     expect(screen.queryByText(/\[PRIX\]|FCFA/)).toBeNull();
+    for (const point of ["Toutes les formations et tous les parcours", "Les certificats vérifiables"]) expect(screen.getAllByText(point)).toHaveLength(3);
   });
 
   it("ni témoignages ni chiffres inventés (Q11)", () => {
@@ -98,61 +139,44 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
     expect(within(faq).getByText(/Il donne accès aux formations gratuites/)).toBeInTheDocument();
   });
 
-  it("les illustrations inventées ne sont pas lues et ne contiennent ni lien ni bouton", () => {
+  it("les illustrations inventées (téléphone, conversation, certificat) ne sont pas lues et ne contiennent ni lien ni bouton", () => {
     toutesLesSections();
-    for (const texte of ["Koffi D.", "Dr Mireille Adjovi", "ET-2026-EXC-4821"]) {
+    for (const texte of ["Bonjour, Aïcha", "Koffi D.", "ET-2026-EXC-4821"]) {
       const illustration = masque(texte);
       expect(illustration, texte).not.toBeNull();
       expect(illustration?.querySelector("a, button, [tabindex]"), texte).toBeNull();
     }
   });
 
-  it("le hero clair (essai du 1er décembre 2026) : un décor de tuiles et d'étincelles, jamais lu ni cliquable", () => {
-    const { container } = render(<HeroLanding />);
-    const decor = container.querySelectorAll('[data-decor="hero"]');
-    expect(decor).toHaveLength(1);
-    expect(decor[0]).toHaveAttribute("aria-hidden", "true");
-    expect(decor[0].querySelector("a, button, [tabindex]")).toBeNull();
-    expect(decor[0].querySelectorAll("[data-tuile]")).toHaveLength(4);
-    // L'ancienne illustration (une formation, un certificat, une session) a disparu : plus de fausse carte à lire.
-    expect(screen.queryByText("Maîtriser Microsoft Excel")).toBeNull();
-    expect(screen.queryByText("Certificat obtenu")).toBeNull();
+  it("les étapes en liste numérotée, numéros non lus", () => {
+    render(<SectionEtapes />);
+    const liste = screen.getByRole("list");
+    expect(liste.tagName).toBe("OL");
+    expect(within(liste).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(liste).getByText("1")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("l'appel final, en carte claire : le titre, l'inscription, le catalogue ; son décor n'est pas lu", () => {
-    const { container } = render(<AppelFinalLanding />);
-    expect(screen.getByRole("heading", { level: 2, name: "Commencez gratuitement dès aujourd’hui" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
-    expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
-    const decor = container.querySelector('[data-decor="appel"]');
-    expect(decor).toHaveAttribute("aria-hidden", "true");
-    expect(decor?.querySelector("a, button, [tabindex]")).toBeNull();
-  });
-
-  it("les boutons et les puces du hero", () => {
-    render(<HeroLanding />);
-    expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
-    expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
-    for (const nom of ["Réussite académique", "Compétences digitales", "Entrepreneuriat"]) {
-      expect(screen.getByRole("link", { name: nom })).toHaveAttribute("href", "#parcours");
-    }
-  });
-
-  it("« Voir la communauté » mène à l'Accueil, qui est la communauté", () => {
+  it("la communauté : « Voir la communauté » mène à l'Accueil ; la bibliothèque et la vérification des certificats ; les quatre atouts", () => {
     render(<SectionCommunaute />);
     expect(screen.getByRole("link", { name: "Voir la communauté" })).toHaveAttribute("href", "/accueil");
+    expect(screen.getByRole("link", { name: "Voir la bibliothèque" })).toHaveAttribute("href", "/bibliotheque");
+    expect(screen.getByRole("link", { name: "Vérifier un certificat" })).toHaveAttribute("href", "/verifier");
+    for (const titre of ["Une communauté par parcours", "Les lives et leurs replays", "Une bibliothèque numérique", "Des certificats vérifiables"]) {
+      expect(screen.getByRole("heading", { level: 3, name: titre })).toBeInTheDocument();
+    }
+    for (const atout of ["Sessions live", "Exercices corrigés", "Messagerie", "Suivi de progression"]) expect(screen.getByText(atout)).toBeInTheDocument();
   });
 
-  it("problèmes et étapes en listes numérotées, numéros non lus", () => {
-    render(
-      <>
-        <SectionProblemes />
-        <SectionEtapes />
-      </>,
-    );
-    const listes = screen.getAllByRole("list");
-    expect(listes.map((l) => l.tagName)).toEqual(["OL", "OL"]);
-    expect(within(listes[0]).getAllByRole("listitem")).toHaveLength(4);
-    expect(screen.getAllByText("01")[0]).toHaveAttribute("aria-hidden", "true");
+  it("l'appel final : une photo, et dessus un panneau en verre avec le titre, l'inscription et le catalogue", () => {
+    const { container } = render(<AppelCampus />);
+    const titre = screen.getByRole("heading", { level: 2, name: "Votre parcours commence aujourd’hui." });
+    expect(titre.closest(".verre")).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
+    expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+  });
+
+  it("une section chargée en différé peut être déjà apparue quand React la reprend : l'écart est voulu", () => {
+    expect(apparition(2)).toMatchObject({ "data-apparition": "", suppressHydrationWarning: true });
   });
 });
