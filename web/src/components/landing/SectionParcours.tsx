@@ -1,28 +1,32 @@
 import Link from "next/link";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { AiIdeaIcon, ArrowRight02Icon, Mortarboard01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
 import { ListeCochee } from "@/components/catalogue/BlocsFiche";
-import { CourseIllustration } from "@/components/ui/CourseIllustration";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import type { CouleurParcours } from "@/lib/contenus/libelles";
 import { PARCOURS_LANCEMENT, POINTS_PARCOURS } from "@/lib/landing/textes";
-import { CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
+import { TuileVolume, type TeinteTuile } from "./Decor";
 
-/** Dégradé de la carte, couleur d'accent (surtitre, coches, survol du lien) selon la couleur du parcours. */
-const COULEURS: Record<CouleurParcours, { teinte: TeinteCarte; accent: string; survol: string }> = {
-  academique: { teinte: "bleu", accent: "text-bleu", survol: "hover:text-bleu" },
-  digital: { teinte: "violet", accent: "text-premium-texte", survol: "hover:text-premium-texte" },
-  business: { teinte: "orange", accent: "text-business-texte", survol: "hover:text-business-texte" },
+/**
+ * Dégradé de la carte, tuile en volume, couleur d'accent (surtitre, coches, survol du lien) selon la couleur du parcours.
+ * Une icône qui parle (demande du 1er décembre 2026) : la toque des études, l'ampoule du digital, la fusée de
+ * l'entrepreneuriat, plutôt que la même pile de formes recolorée.
+ */
+const COULEURS: Record<CouleurParcours, { teinte: TeinteCarte & TeinteTuile; icone: IconSvgElement; accent: string; survol: string }> = {
+  academique: { teinte: "bleu", icone: Mortarboard01Icon, accent: "text-bleu", survol: "hover:text-bleu" },
+  digital: { teinte: "violet", icone: AiIdeaIcon, accent: "text-premium-texte", survol: "hover:text-premium-texte" },
+  business: { teinte: "orange", icone: Rocket01Icon, accent: "text-business-texte", survol: "hover:text-business-texte" },
 };
 
 /** Carte d'un parcours (CARTE-PARCOURS) : nom, description, six points et lien vers ses formations. */
-function CarteParcours({ parcours }: { parcours: (typeof PARCOURS_LANCEMENT)[number] }) {
-  const { teinte, accent, survol } = COULEURS[parcours.couleur] ?? COULEURS.academique;
+function CarteParcours({ parcours, rang }: { parcours: (typeof PARCOURS_LANCEMENT)[number]; rang: number }) {
+  const { teinte, icone, accent, survol } = COULEURS[parcours.couleur] ?? COULEURS.academique;
   const points = POINTS_PARCOURS[parcours.slug] ?? [];
   return (
-    <div className={cn(CARTE_DOUCE, TEINTES_CARTE[teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
-      <span className="flex size-[92px] items-center justify-center rounded-panneau bg-panneau shadow-[0_14px_30px_-18px_rgba(11,24,201,0.45)] max-sm:size-[72px] max-sm:rounded-[22px] max-sm:[&_svg]:size-12">
-        <CourseIllustration parcours={parcours.couleur} size={62} />
+    <div {...apparition(rang)} className={cn(CARTE_DOUCE, TEINTES_CARTE[teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
+      <span aria-hidden="true" className="flex">
+        <TuileVolume icon={icone} teinte={teinte} className="size-[76px] -rotate-6 max-sm:size-16" />
       </span>
       <span className={cn("mt-[26px] text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase max-sm:mt-4", accent)}>Parcours</span>
       <h3 className="mt-1 mb-0 min-h-16 text-[26px] leading-8 font-semibold tracking-[-0.02em] text-encre max-sm:min-h-0 max-sm:text-[22px] max-sm:leading-7">
@@ -67,8 +71,8 @@ export function SectionParcours() {
         centre
       />
       <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(290px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
-        {PARCOURS_LANCEMENT.map((p) => (
-          <CarteParcours key={p.slug} parcours={p} />
+        {PARCOURS_LANCEMENT.map((p, i) => (
+          <CarteParcours key={p.slug} parcours={p} rang={i} />
         ))}
       </div>
     </section>

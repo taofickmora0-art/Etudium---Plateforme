@@ -1,7 +1,7 @@
 import { Accordion } from "@/components/ui/Accordion";
 import { cn } from "@/lib/cn";
 import { QUESTIONS_FREQUENTES } from "@/lib/site/faq";
-import { CARTE_DOUCE, EnTeteSection, SECTION_NUE } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE } from "./BlocsLanding";
 
 /** Les 7 questions fréquentes dans leur boîte blanche (§14), la première dépliée : landing et page Aide. */
 export function BoiteQuestions({ className }: { className?: string }) {
@@ -17,7 +17,9 @@ export function SectionFaq() {
   return (
     <section id="faq" aria-labelledby="titre-faq" className={SECTION_NUE}>
       <EnTeteSection pastille="Questions fréquentes" ton="blanc" titre="Tout ce qu’il faut savoir avant de commencer" idTitre="titre-faq" centre />
-      <BoiteQuestions className="mx-auto mt-12 w-full max-w-[860px] max-sm:mt-8" />
+      <div {...apparition(1)} className="mx-auto mt-12 w-full max-w-[860px] max-sm:mt-8">
+        <BoiteQuestions />
+      </div>
     </section>
   );
 }

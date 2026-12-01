@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 // Briques communes aux sections de la landing (NdLanding, annexe 1.12 §0.2), passées au style clair de Gradia le
@@ -6,8 +6,14 @@ import { cn } from "@/lib/cn";
 
 /** Section sur fond blanc (SECTION-BLANCHE). */
 export const SECTION_BLANCHE = "box-border min-w-0 rounded-panneau bg-panneau p-[clamp(28px,5vw,64px)] max-sm:px-5 max-sm:py-7";
-/** Section posée sur le fond de la page (SECTION-NUE). */
-export const SECTION_NUE = "box-border min-w-0 rounded-panneau px-[clamp(4px,2.5vw,36px)] py-[clamp(28px,4.5vw,56px)]";
+/** Section posée sur le fond de la page (SECTION-NUE) ; un peu moins haute depuis le 1er décembre 2026. */
+export const SECTION_NUE = "box-border min-w-0 rounded-panneau px-[clamp(4px,2.5vw,36px)] py-[clamp(24px,3.6vw,44px)]";
+
+/**
+ * Un élément qui apparaît en glissant quand il entre à l'écran (composant Apparitions) ; `rang` le décale un peu après
+ * ses voisins de rangée.
+ */
+export const apparition = (rang = 0) => ({ "data-apparition": "", style: { "--delai": rang } as CSSProperties });
 
 /**
  * Carte douce (style Gradia) : blanche, bord blanc, ombre bleutée très diffuse ; `TEINTES_CARTE` y ajoute un dégradé
@@ -83,7 +89,7 @@ export function EnTeteSection({
   blanc?: boolean;
 }) {
   return (
-    <div className={cn("flex max-w-[800px] min-w-0 flex-col gap-4 max-sm:gap-3", centre && "mx-auto items-center text-center")}>
+    <div {...apparition()} className={cn("flex max-w-[800px] min-w-0 flex-col gap-4 max-sm:gap-3", centre && "mx-auto items-center text-center")}>
       <Pastille ton={ton} className={cn(centre && "self-center")}>
         {pastille}
       </Pastille>

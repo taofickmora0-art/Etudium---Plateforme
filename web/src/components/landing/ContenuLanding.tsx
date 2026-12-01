@@ -3,6 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { lireFormules } from "@/lib/abonnement/data";
 import { listCatalogue } from "@/lib/catalogue/data";
 import { AppelFinalLanding } from "./AppelFinalLanding";
+import { Apparitions, SCRIPT_APPARITIONS } from "./Apparitions";
 import { HeroLanding } from "./HeroLanding";
 import { SectionCommunaute } from "./SectionCommunaute";
 import { SectionFaq } from "./SectionFaq";
@@ -44,6 +45,9 @@ export async function FormulesDepuisBase() {
 export function ContenuLanding({ formations, formules }: { formations: ReactNode; formules: ReactNode }) {
   return (
     <>
+      {/* Les animations d'entrée : les éléments sont cachés dès le premier affichage, puis apparaissent (1er décembre 2026). */}
+      <script dangerouslySetInnerHTML={{ __html: SCRIPT_APPARITIONS }} />
+      <Apparitions />
       <HeroLanding />
       <SectionMoments />
       <SectionProblemes />

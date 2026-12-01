@@ -158,6 +158,44 @@ body {
   background-image: repeating-linear-gradient(135deg, rgba(11, 24, 201, 0.045) 0 1px, transparent 1px 12px);
 }
 
+/*
+ * Les animations d'entrée de la page d'accueil (demande du 1er décembre 2026) : un élément `data-apparition` glisse vers
+ * le haut en apparaissant quand il reçoit `data-visible` (composant Apparitions), avec un léger décalage `--delai`
+ * entre les cartes d'une même rangée. Filet de secours : tout s'affiche au bout de 3 s si le composant ne démarre pas.
+ * Rien ne bouge pour qui réduit les animations.
+ */
+.apparitions [data-apparition] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--delai, 0) * 90ms);
+}
+.apparitions [data-apparition]:not([data-visible]) {
+  opacity: 0;
+  translate: 0 28px;
+}
+.apparitions [data-apparition="fondu"]:not([data-visible]) {
+  translate: none;
+}
+.apparitions:not([data-apparitions-pretes]) [data-apparition]:not([data-visible]) {
+  animation: apparition-secours 0s 3s forwards;
+}
+@keyframes apparition-secours {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apparitions [data-apparition] {
+    transition: none;
+  }
+  .apparitions [data-apparition]:not([data-visible]) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 /* Contour de focus clavier sur fond bleu (bandeaux, pied de page) : 2 px blanc, décalé de 2 px. */
 @utility focus-blanc {
   &:focus-visible {

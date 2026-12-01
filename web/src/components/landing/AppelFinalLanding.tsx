@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Certificate01Icon, Mortarboard01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
-import { CARTE_DOUCE, TEINTES_CARTE } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, TEINTES_CARTE } from "./BlocsLanding";
 import { BoutonCompteHero } from "./BoutonCompteHero";
 import { Etincelle, TuileVolume } from "./Decor";
 
@@ -10,7 +10,7 @@ import { Etincelle, TuileVolume } from "./Decor";
  */
 export function AppelFinalLanding() {
   return (
-    <section aria-labelledby="titre-appel" className={`${CARTE_DOUCE} ${TEINTES_CARTE.bleu} isolate overflow-hidden`}>
+    <section aria-labelledby="titre-appel" {...apparition()} className={`${CARTE_DOUCE} ${TEINTES_CARTE.bleu} isolate overflow-hidden`}>
       <div data-decor="appel" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute top-1/2 left-1/2 h-[80%] w-[min(760px,110%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(157,166,255,0.32),transparent)] blur-2xl" />
         <TuileVolume icon={Mortarboard01Icon} teinte="bleu" flotte className="absolute top-[18%] left-[7%] size-[72px] -rotate-12 max-lg:top-6 max-lg:left-6 max-lg:size-14" />

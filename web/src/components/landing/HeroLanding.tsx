@@ -1,7 +1,8 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AiIdeaIcon, Certificate01Icon, Mortarboard01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/cn";
-import { Pastille } from "./BlocsLanding";
+import { apparition, Pastille } from "./BlocsLanding";
 import { BoutonCompteHero } from "./BoutonCompteHero";
 import { Etincelle, TuileVolume } from "./Decor";
 
@@ -19,7 +20,7 @@ const PUCES_PARCOURS = [
  */
 function DecorHero() {
   return (
-    <div data-decor="hero" aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div data-decor="hero" aria-hidden="true" data-apparition="fondu" style={{ "--delai": 3 } as CSSProperties} className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Le halo bleu et violet derrière le titre. */}
       <div className="absolute top-[8%] left-1/2 h-[70%] w-[min(900px,120%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(157,166,255,0.38),rgba(196,181,253,0.18)_55%,transparent)] blur-2xl" />
       <TuileVolume
@@ -69,20 +70,23 @@ export function HeroLanding() {
     >
       <DecorHero />
       <div className="relative mx-auto flex max-w-[900px] flex-col items-center px-6 pt-[clamp(64px,9vw,120px)] pb-[clamp(40px,6vw,72px)] text-center max-xl:pt-32 max-sm:px-5 max-sm:pt-28 max-sm:pb-9">
-        <Pastille ton="bleu" className="self-center">
-          Formation · Pratique · Accompagnement
-        </Pastille>
+        <div {...apparition(0)}>
+          <Pastille ton="bleu" className="self-center">
+            Formation · Pratique · Accompagnement
+          </Pastille>
+        </div>
         <h1
+          {...apparition(1)}
           id="titre-accueil"
           className="m-0 mt-6 max-w-[840px] text-[clamp(40px,5.2vw,72px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-titre max-sm:mt-5 max-sm:text-[34px] max-sm:leading-[1.08]"
         >
           L’écosystème des étudiants, pendant et après leurs études.
         </h1>
-        <p className="m-0 mt-6 max-w-[620px] text-lg leading-[29px] text-pretty text-ardoise max-sm:mt-4 max-sm:text-base max-sm:leading-[26px]">
+        <p {...apparition(2)} className="m-0 mt-6 max-w-[620px] text-lg leading-[29px] text-pretty text-ardoise max-sm:mt-4 max-sm:text-base max-sm:leading-[26px]">
           Les compétences pratiques, académiques et digitales pour réussir votre parcours universitaire, développer vos propres revenus et
           préparer votre avenir professionnel.
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3 max-sm:mt-7 max-sm:w-full max-sm:flex-col">
+        <div {...apparition(3)} className="mt-9 flex flex-wrap justify-center gap-3 max-sm:mt-7 max-sm:w-full max-sm:flex-col">
           <BoutonCompteHero />
           <Link
             href="/formations"
@@ -91,14 +95,14 @@ export function HeroLanding() {
             Découvrir les formations
           </Link>
         </div>
-        <p className="m-0 mt-5 text-sm leading-[22px] text-discret">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
+        <p {...apparition(4)} className="m-0 mt-5 text-sm leading-[22px] text-discret">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
       </div>
       {/*
         La phrase sur sa ligne, les trois parcours toujours ensemble en dessous (capture du 1er décembre 2026 : sur tablette,
         « Entrepreneuriat » tombait seul à la ligne). Une rangée de pilules dès 640 px ; au téléphone, trois petites cartes
         égales, le nom sur deux lignes au besoin.
       */}
-      <div className="relative flex flex-col items-center gap-3.5 px-6 pb-6 max-sm:gap-3 max-sm:px-4 max-sm:pb-5">
+      <div {...apparition(5)} className="relative flex flex-col items-center gap-3.5 px-6 pb-6 max-sm:gap-3 max-sm:px-4 max-sm:pb-5">
         <span className="text-center text-sm leading-[22px] text-discret">Trois parcours au lancement</span>
         <div className="grid w-full max-w-[360px] grid-cols-3 gap-2 sm:flex sm:w-auto sm:max-w-none sm:justify-center sm:gap-3">
           {PUCES_PARCOURS.map((puce) => (

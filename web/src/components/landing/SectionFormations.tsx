@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { CarteCatalogue } from "@/lib/catalogue/types";
 import { formationsPourBienCommencer } from "@/lib/landing/selection";
-import { EnTeteSection, SECTION_NUE } from "./BlocsLanding";
+import { apparition, EnTeteSection, SECTION_NUE } from "./BlocsLanding";
 
 /**
  * « Pour bien commencer » (NdLanding §8) : quatre formations publiées (règle de `formationsPourBienCommencer`) et le
@@ -19,7 +19,7 @@ export function SectionFormations({ cartes }: { cartes: CarteCatalogue[] }) {
   return (
     <section aria-labelledby="titre-formations" className={SECTION_NUE}>
       <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" centre />
-      <div className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
+      <div {...apparition(1)} className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
         {choix.map((carte) => (
           <CarteFormation key={carte.id} carte={carte} titleAs="h3" />
         ))}

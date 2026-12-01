@@ -4,7 +4,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MetaDot } from "@/components/ui/Progress";
-import { CARTE_DOUCE, EnTeteSection, TEINTES_CARTE } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, EnTeteSection, TEINTES_CARTE } from "./BlocsLanding";
 
 /** Une publication de la communauté (§11) : inventée, donc illustration non lue, sans lien ni bouton. */
 function PublicationIllustree() {
@@ -65,7 +65,7 @@ export function SectionCommunaute() {
             </Link>
           </Button>
         </div>
-        <div className="min-w-0 flex-[1_1_500px]">
+        <div {...apparition(2)} className="min-w-0 flex-[1_1_500px]">
           <PublicationIllustree />
         </div>
       </div>

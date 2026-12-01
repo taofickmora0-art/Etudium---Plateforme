@@ -14,10 +14,10 @@ export function CadrePublic({ children, clair = false }: { children: ReactNode; 
     return (
       <div className="trame-diagonale box-border flex min-h-dvh flex-col bg-page px-2 pb-2 sm:px-5 sm:pb-5">
         <EnTetePublic flottant />
-        <main id="contenu" className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-[clamp(40px,7vw,96px)] pt-2">
+        <main id="contenu" className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-[clamp(28px,4.5vw,56px)] pt-2">
           {children}
         </main>
-        <div className="mx-auto mt-[clamp(40px,7vw,96px)] w-full max-w-[1240px]">
+        <div className="mx-auto mt-[clamp(28px,4.5vw,56px)] w-full max-w-[1240px]">
           <PiedDePagePublic clair />
         </div>
       </div>

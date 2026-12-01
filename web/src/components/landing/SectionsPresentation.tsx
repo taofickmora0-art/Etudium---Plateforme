@@ -26,7 +26,7 @@ import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
-import { CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
 import { TuileVolume, type TeinteTuile } from "./Decor";
 
 // Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10) et le positionnement (1er décembre 2026), au style
@@ -62,6 +62,7 @@ export function SectionMoments() {
         {MOMENTS.map((moment, i) => (
           <div
             key={moment.quand}
+            {...apparition(i)}
             className={cn(
               "relative box-border flex min-w-0 flex-col rounded-bloc border border-white p-[clamp(22px,2.6vw,32px)] pt-[clamp(30px,3.4vw,40px)] shadow-[0_18px_40px_-24px_rgba(11,24,201,0.35)] max-sm:p-5 max-sm:pt-7",
               STYLE_MOMENTS[i].fond,
@@ -108,6 +109,7 @@ export function SectionProblemes() {
           return (
             <li
               key={probleme.titre}
+              {...apparition(i % 2)}
               className={cn(CARTE_DOUCE, TEINTES_CARTE[style.teinte], "min-h-[220px] p-[clamp(22px,2.4vw,30px)] max-sm:min-h-0 max-sm:p-5", style.large && "lg:col-span-2")}
             >
               <div className="flex items-start justify-between gap-3">
@@ -237,8 +239,8 @@ export function SectionSolution() {
         centre
       />
       <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(320px,calc((100%-20px)/2))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
-        {SOLUTIONS.map((solution) => (
-          <div key={solution.titre} className={cn(CARTE_DOUCE, TEINTES_CARTE[solution.teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
+        {SOLUTIONS.map((solution, i) => (
+          <div key={solution.titre} {...apparition(i % 2)} className={cn(CARTE_DOUCE, TEINTES_CARTE[solution.teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
             <TuilePosee icon={solution.icon} teinte={solution.teinte} className="size-12 -rotate-6" />
             <h3 className="mt-[22px] mb-0 text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:mt-4 max-sm:text-xl max-sm:leading-7">{solution.titre}</h3>
             <p className="mt-2 mb-0 max-w-[480px] text-[15px] leading-6 text-pretty text-ardoise">{solution.texte}</p>
@@ -274,6 +276,7 @@ export function SectionEtapes() {
         {ETAPES.map((etape, i) => (
           <li
             key={etape.titre}
+            data-apparition=""
             style={{ "--rang": i } as CSSProperties}
             className={cn(
               CARTE_DOUCE,
@@ -319,7 +322,7 @@ export function SectionAccompagnement() {
       />
       <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(220px,calc((100%-60px)/4))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
         {ATOUTS.map((atout, i) => (
-          <div key={atout.titre} className={cn(CARTE_DOUCE, TEINTES_CARTE[i === 0 ? "bleu" : "aucune"], "p-6 max-sm:p-5")}>
+          <div key={atout.titre} {...apparition(i)} className={cn(CARTE_DOUCE, TEINTES_CARTE[i === 0 ? "bleu" : "aucune"], "p-6 max-sm:p-5")}>
             <TuilePosee icon={TUILES_ATOUTS[i].icon} teinte={TUILES_ATOUTS[i].teinte} className="size-11 -rotate-6" />
             <h3 className="mt-[22px] mb-0 text-[17px] leading-6 font-semibold text-encre max-sm:mt-4 max-sm:text-base">{atout.titre}</h3>
             <p className="mt-1.5 mb-0 text-sm leading-[22px] text-pretty text-ardoise">{atout.texte}</p>

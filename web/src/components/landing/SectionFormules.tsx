@@ -5,7 +5,7 @@ import { dureeAbonnement, montantFcfa } from "@/lib/abonnement/regles";
 import type { Formule } from "@/lib/abonnement/types";
 import { cn } from "@/lib/cn";
 import { FORMULES, PRIX_A_VENIR } from "@/lib/landing/textes";
-import { CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE } from "./BlocsLanding";
+import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE } from "./BlocsLanding";
 
 /** « Choisir » : le visiteur crée son compte, puis arrive sur la souscription de cet abonnement. */
 const choisir = (code: string) => `/inscription?next=${encodeURIComponent(`/abonnement/souscrire?formule=${code}`)}`;
@@ -27,7 +27,7 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
         centre
       />
       <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(270px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
-        {FORMULES.map((formule) => {
+        {FORMULES.map((formule, rang) => {
           const code = formule.nom.toLowerCase();
           const enBase = formules.find((f) => f.code === code);
           if (enBase && !enBase.active) return null;
@@ -37,6 +37,7 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
             <div
               key={formule.nom}
               data-formule={code}
+              {...apparition(rang)}
               className={cn(
                 CARTE_DOUCE,
                 "p-7 max-sm:p-5",
