@@ -1,133 +1,106 @@
-import type { ReactNode } from "react";
-import { Certificate01Icon, CheckmarkCircle02Icon, Video01Icon } from "@hugeicons/core-free-icons";
-import { LienContourBlanc, MOTIF_BLEU } from "@/components/catalogue/BlocsFiche";
-import { Avatar, AvatarGroup } from "@/components/ui/Avatar";
-import { CourseIllustration } from "@/components/ui/CourseIllustration";
-import { IconTile } from "@/components/ui/IconTile";
-import { ProgressBar, ProgressMeta } from "@/components/ui/Progress";
-import { BoutonCompteHero } from "./BoutonCompteHero";
-import { Tag } from "@/components/ui/Tag";
+import Link from "next/link";
+import { AiIdeaIcon, Certificate01Icon, Mortarboard01Icon, Rocket01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/cn";
 import { Pastille } from "./BlocsLanding";
+import { BoutonCompteHero } from "./BoutonCompteHero";
+import { Etincelle, TuileVolume } from "./Decor";
 
-const OMBRE_FLOTTANTE = "shadow-[0_22px_56px_rgba(4,10,80,0.3)]";
-
-/** Les trois parcours du lancement (bande du hero) : texte fixe, comme « Trois parcours au lancement » (Q3). */
+/** Les trois parcours du lancement (bande du bas du hero) : texte fixe, comme « Trois parcours au lancement » (Q3). */
 const PUCES_PARCOURS = [
-  { nom: "Réussite académique", couleur: "bg-bleu-moyen" },
-  { nom: "Compétences digitales", couleur: "bg-digital-clair" },
-  { nom: "Entrepreneuriat", couleur: "bg-business-clair" },
+  { nom: "Réussite académique", couleur: "bg-bleu" },
+  { nom: "Compétences digitales", couleur: "bg-digital-vif" },
+  { nom: "Entrepreneuriat", couleur: "bg-business-vif" },
 ];
 
-/** Une ligne de la liste de l'illustration : tuile, titre et sous-titre. */
-function LigneIllustration({ tuile, titre, sousTitre, fin }: { tuile: ReactNode; titre: string; sousTitre: ReactNode; fin?: ReactNode }) {
+/**
+ * Le décor du hero : quatre tuiles en volume (les études, le digital, l'entrepreneuriat, le certificat) et des
+ * étincelles, autour du texte à partir de 1 280 px. En dessous (tablette, téléphone), deux tuiles au-dessus du titre,
+ * le reste masqué : rien ne chevauche le texte. Jamais lu.
+ */
+function DecorHero() {
   return (
-    <div className="flex min-h-12 items-center gap-3.5 px-1 py-3.5">
-      {tuile}
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-[15px] leading-[22px] font-medium text-encre">{titre}</span>
-        <span className="text-[13px] leading-5 text-discret">{sousTitre}</span>
-      </span>
-      {fin}
+    <div data-decor="hero" aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Le halo bleu et violet derrière le titre. */}
+      <div className="absolute top-[8%] left-1/2 h-[70%] w-[min(900px,120%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(157,166,255,0.38),rgba(196,181,253,0.18)_55%,transparent)] blur-2xl" />
+      <TuileVolume
+        icon={Mortarboard01Icon}
+        teinte="bleu"
+        flotte
+        className="absolute top-[13%] left-[6%] size-[88px] -rotate-12 2xl:left-[9%] max-xl:top-7 max-xl:left-8 max-xl:size-16 max-sm:top-6 max-sm:left-5 max-sm:size-14"
+      />
+      <TuileVolume
+        icon={Rocket01Icon}
+        teinte="orange"
+        flotte
+        delai={1.6}
+        className="absolute bottom-[30%] left-[5%] size-[76px] rotate-[9deg] 2xl:left-[7%] max-xl:hidden"
+      />
+      <TuileVolume
+        icon={AiIdeaIcon}
+        teinte="violet"
+        flotte
+        delai={0.8}
+        className="absolute top-[12%] right-[6%] size-[80px] rotate-12 2xl:right-[9%] max-xl:top-8 max-xl:right-8 max-xl:size-[60px] max-sm:top-7 max-sm:right-5 max-sm:size-[52px]"
+      />
+      <TuileVolume
+        icon={Certificate01Icon}
+        teinte="vert"
+        flotte
+        delai={2.4}
+        className="absolute right-[5%] bottom-[31%] size-[84px] -rotate-[8deg] 2xl:right-[7%] max-xl:hidden"
+      />
+      <Etincelle className="absolute top-[32%] left-[13%] size-7 text-bleu-moyen 2xl:left-[16%] max-xl:top-24 max-xl:left-[20%] max-xl:size-5 max-sm:left-[22%] max-sm:size-4" />
+      <Etincelle className="absolute bottom-[24%] left-[18%] size-4 text-digital-clair max-xl:hidden" />
+      <Etincelle className="absolute top-[40%] right-[15%] size-6 text-business-clair 2xl:right-[19%] max-xl:top-20 max-xl:right-[22%] max-xl:size-5 max-sm:right-[24%] max-sm:size-4" />
+      <Etincelle className="absolute right-[14%] bottom-[22%] size-4 text-bleu-moyen max-xl:hidden" />
     </div>
   );
 }
 
 /**
- * Illustration du hero (annexe §3.2) : une formation en cours, un certificat obtenu, un exercice validé et une session
- * live. Données inventées : décorative (non lue, sans lien), masquée sur téléphone où elle n'aurait pas la place.
+ * Hero de la landing, version claire (essai du 1er décembre 2026, d'après gradia.framer.website, aux couleurs et à la
+ * police d'Étudium) : la promesse au centre, entourée de tuiles en volume ; l'inscription ; les trois parcours.
  */
-function IllustrationHero() {
-  return (
-    <div aria-hidden="true" className="mx-auto flex w-full max-w-[480px] flex-col pt-3 pb-2 text-texte">
-      <div className={cn("box-border flex w-[82%] -rotate-3 flex-col rounded-carte border border-bordure-carte bg-panneau px-[19px] pt-[22px] pb-[17px]", OMBRE_FLOTTANTE)}>
-        <div className="flex items-start justify-between gap-2">
-          <span className="ml-1">
-            <CourseIllustration parcours="academique" size={48} />
-          </span>
-          <Tag tone="academique">Académique</Tag>
-        </div>
-        <span className="mt-[21px] truncate text-base leading-6 font-semibold text-encre">Maîtriser Microsoft Excel</span>
-        <span className="mt-[11px] text-xs leading-5 text-discret">Module 3 - Les tableaux croisés dynamiques</span>
-        <ProgressBar value={68} className="mt-[17px] -ml-px" />
-        <ProgressMeta value={68} timeLabel="2 h restantes" className="mt-2 flex-nowrap" />
-      </div>
-      <div className={cn("relative -mt-3.5 flex rotate-2 items-center gap-3 self-end rounded-carte bg-panneau py-2.5 pr-[18px] pl-2.5", OMBRE_FLOTTANTE)}>
-        <IconTile icon={Certificate01Icon} size={44} tone="reussite" />
-        <span className="flex min-w-0 flex-col">
-          <span className="text-sm leading-[22px] font-semibold text-encre">Certificat obtenu</span>
-          <span className="text-[13px] leading-5 text-discret">Microsoft Word · vérifiable par QR Code</span>
-        </span>
-      </div>
-      <div className={cn("box-border mt-[18px] mr-2.5 flex w-[86%] rotate-[1.5deg] flex-col self-end rounded-carte bg-panneau px-4 py-1", OMBRE_FLOTTANTE)}>
-        <LigneIllustration tuile={<IconTile icon={CheckmarkCircle02Icon} size={44} tone="neutre" />} titre="Exercice validé" sousTitre="Corrigé par votre formatrice" />
-        <div className="h-px bg-bordure-carte" />
-        <LigneIllustration
-          tuile={<IconTile icon={Video01Icon} size={44} tone="information" />}
-          titre="Session live"
-          sousTitre={
-            <>
-              <span className="block">Excel avancé : analyse de données</span>
-              <span className="block">Samedi · 15 h 00 · en ligne</span>
-            </>
-          }
-          fin={
-            <AvatarGroup>
-              <Avatar initials="RH" size={32} tone="violet" />
-              <Avatar initials="FA" size={32} tone="bleu" />
-              <Avatar initials="SD" size={32} tone="ambre" />
-            </AvatarGroup>
-          }
-        />
-      </div>
-    </div>
-  );
-}
-
-/** Hero de la landing (NdLanding §3) : la promesse, l'inscription, l'illustration et les trois parcours. */
 export function HeroLanding() {
   return (
     <section
       aria-labelledby="titre-accueil"
-      className={cn(
-        "box-border min-w-0 rounded-panneau px-[clamp(28px,5vw,72px)] pt-[clamp(28px,5vw,72px)] pb-[clamp(24px,3vw,40px)] max-sm:px-5 max-sm:pt-7 max-sm:pb-6",
-        MOTIF_BLEU,
-      )}
+      className="relative isolate box-border min-w-0 overflow-hidden rounded-panneau border border-white bg-[linear-gradient(180deg,#F7F8FF_0%,#FFFFFF_70%)] shadow-[0_24px_60px_-40px_rgba(11,24,201,0.45)]"
     >
-      <div className="flex flex-wrap items-center gap-14">
-        <div className="min-w-0 flex-[999_1_420px]">
-          <div className="flex flex-col gap-[22px] max-sm:gap-4">
-            <Pastille ton="surBleu">Formation · Pratique · Accompagnement</Pastille>
-            <h1
-              id="titre-accueil"
-              className="m-0 max-w-[760px] text-[clamp(38px,4.9vw,68px)] leading-[1.04] font-medium tracking-[-0.035em] text-balance text-white max-sm:text-[34px] max-sm:leading-[1.08]"
-            >
-              L’écosystème des étudiants, pendant et après leurs études.
-            </h1>
-            <p className="m-0 max-w-[620px] text-lg leading-[29px] text-pretty text-bleu-pale max-sm:text-base max-sm:leading-[26px]">
-              Les compétences pratiques, académiques et digitales pour réussir votre parcours universitaire, développer vos propres revenus et
-              préparer votre avenir professionnel.
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-3">
-              <BoutonCompteHero />
-              <LienContourBlanc href="/formations" hauteur="min-h-[52px] px-[22px] py-3 text-base">
-                Découvrir les formations
-              </LienContourBlanc>
-            </div>
-            <p className="m-0 text-sm leading-[22px] text-bleu-bord">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
-          </div>
+      <div aria-hidden="true" className="trame-diagonale absolute inset-0 -z-10 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
+      <DecorHero />
+      <div className="relative mx-auto flex max-w-[900px] flex-col items-center px-6 pt-[clamp(64px,9vw,120px)] pb-[clamp(40px,6vw,72px)] text-center max-xl:pt-32 max-sm:px-5 max-sm:pt-28 max-sm:pb-9">
+        <Pastille ton="bleu" className="self-center">
+          Formation · Pratique · Accompagnement
+        </Pastille>
+        <h1
+          id="titre-accueil"
+          className="m-0 mt-6 max-w-[840px] text-[clamp(40px,5.2vw,72px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-titre max-sm:mt-5 max-sm:text-[34px] max-sm:leading-[1.08]"
+        >
+          L’écosystème des étudiants, pendant et après leurs études.
+        </h1>
+        <p className="m-0 mt-6 max-w-[620px] text-lg leading-[29px] text-pretty text-ardoise max-sm:mt-4 max-sm:text-base max-sm:leading-[26px]">
+          Les compétences pratiques, académiques et digitales pour réussir votre parcours universitaire, développer vos propres revenus et
+          préparer votre avenir professionnel.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3 max-sm:mt-7 max-sm:w-full max-sm:flex-col">
+          <BoutonCompteHero />
+          <Link
+            href="/formations"
+            className="focus-etudium inline-flex min-h-[52px] items-center justify-center rounded-[14px] border border-bordure bg-panneau px-[22px] py-3 text-center text-base leading-tight font-semibold text-encre no-underline transition-colors hover:bg-bleu-clair max-sm:w-full"
+          >
+            Découvrir les formations
+          </Link>
         </div>
-        <div className="min-w-0 flex-[1_1_440px] max-sm:hidden">
-          <IllustrationHero />
-        </div>
+        <p className="m-0 mt-5 text-sm leading-[22px] text-discret">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
       </div>
-      <div className="mt-[clamp(32px,4vw,56px)] flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/20 pt-6">
-        <span className="mr-2 text-sm leading-[22px] text-bleu-bord">Trois parcours au lancement</span>
+      <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-3 border-t border-bordure-carte px-6 py-6 max-sm:px-5 max-sm:py-5">
+        <span className="mr-1 w-full text-center text-sm leading-[22px] text-discret sm:w-auto">Trois parcours au lancement</span>
         {PUCES_PARCOURS.map((puce) => (
           <a
             key={puce.nom}
             href="#parcours"
-            className="focus-blanc inline-flex min-h-10 items-center gap-[9px] rounded-full bg-white/12 py-2 pr-4 pl-3 text-sm leading-5 font-medium text-white no-underline transition-colors hover:bg-white/20 max-sm:min-h-9"
+            className="focus-etudium inline-flex min-h-10 items-center gap-[9px] rounded-full border border-bordure-carte bg-panneau py-2 pr-4 pl-3 text-sm leading-5 font-medium text-encre no-underline shadow-pastille transition-colors hover:bg-bleu-clair max-sm:min-h-9"
           >
             <span aria-hidden="true" className={cn("size-2.5 flex-none rounded-full", puce.couleur)} />
             {puce.nom}

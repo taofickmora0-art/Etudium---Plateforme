@@ -63,6 +63,10 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
       "Préparer votre avenir professionnel",
     ]);
     for (const quand of ["Pendant vos études", "En parallèle de vos études", "Après vos études"]) expect(within(moments).getByText(quand)).toBeInTheDocument();
+    // Chaque carte a sa tuile en volume, décorative.
+    const tuiles = moments.querySelectorAll("[data-tuile]");
+    expect(tuiles).toHaveLength(3);
+    for (const tuile of tuiles) expect(tuile.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   it("les ancres de l'en-tête et du pied de page existent", () => {
@@ -95,11 +99,23 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
 
   it("les illustrations inventées ne sont pas lues et ne contiennent ni lien ni bouton", () => {
     toutesLesSections();
-    for (const texte of ["68 % terminé", "Koffi D.", "Dr Mireille Adjovi", "ET-2026-EXC-4821", "Certificat obtenu"]) {
+    for (const texte of ["Koffi D.", "Dr Mireille Adjovi", "ET-2026-EXC-4821"]) {
       const illustration = masque(texte);
       expect(illustration, texte).not.toBeNull();
       expect(illustration?.querySelector("a, button, [tabindex]"), texte).toBeNull();
     }
+  });
+
+  it("le hero clair (essai du 1er décembre 2026) : un décor de tuiles et d'étincelles, jamais lu ni cliquable", () => {
+    const { container } = render(<HeroLanding />);
+    const decor = container.querySelectorAll('[data-decor="hero"]');
+    expect(decor).toHaveLength(1);
+    expect(decor[0]).toHaveAttribute("aria-hidden", "true");
+    expect(decor[0].querySelector("a, button, [tabindex]")).toBeNull();
+    expect(decor[0].querySelectorAll("[data-tuile]")).toHaveLength(4);
+    // L'ancienne illustration (une formation, un certificat, une session) a disparu : plus de fausse carte à lire.
+    expect(screen.queryByText("Maîtriser Microsoft Excel")).toBeNull();
+    expect(screen.queryByText("Certificat obtenu")).toBeNull();
   });
 
   it("les boutons et les puces du hero", () => {

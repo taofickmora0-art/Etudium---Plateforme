@@ -87,6 +87,17 @@
 
   --animate-apparition: apparition 180ms ease-out;
   --animate-fondu: fondu 150ms ease-out;
+  /* Les tuiles en volume de la landing montent et descendent doucement (essai du 1er décembre 2026). */
+  --animate-flotter: flotter 7s ease-in-out infinite;
+  @keyframes flotter {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
   @keyframes fondu {
     from {
       opacity: 0;
@@ -140,6 +151,11 @@ body {
 @utility trame-points {
   background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
+}
+
+/* Fines rayures en diagonale du hero clair de la landing (essai du 1er décembre 2026). */
+@utility trame-diagonale {
+  background-image: repeating-linear-gradient(135deg, rgba(11, 24, 201, 0.045) 0 1px, transparent 1px 12px);
 }
 
 /* Contour de focus clavier sur fond bleu (bandeaux, pied de page) : 2 px blanc, décalé de 2 px. */

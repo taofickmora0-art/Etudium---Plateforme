@@ -21,6 +21,7 @@ import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
 import { EnTeteSection, SECTION_BLANCHE, SECTION_NUE } from "./BlocsLanding";
+import { TuileVolume, type TeinteTuile } from "./Decor";
 
 // Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10), et le positionnement (1er décembre 2026).
 
@@ -42,31 +43,39 @@ function Tuile({ icon, taille, ton }: { icon: IconSvgElement; taille: 44 | 48; t
 
 const NUMERO = (n: number) => String(n + 1).padStart(2, "0");
 
-/** L'icône et la couleur de chaque moment : les études (bleu), les revenus (violet), le travail (vert). */
-const STYLE_MOMENTS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; accent: string }[] = [
-  { icon: Mortarboard01Icon, ton: "bleu", accent: "text-bleu" },
-  { icon: Rocket01Icon, ton: "digital", accent: "text-premium-texte" },
-  { icon: Briefcase01Icon, ton: "reussite", accent: "text-reussite-texte" },
+/** La tuile, le fond et l'accent de chaque moment : les études (bleu), les revenus (violet), le travail (vert). */
+const STYLE_MOMENTS: { icon: IconSvgElement; teinte: TeinteTuile; fond: string; accent: string }[] = [
+  { icon: Mortarboard01Icon, teinte: "bleu", fond: "bg-bleu-clair", accent: "text-bleu" },
+  { icon: Rocket01Icon, teinte: "violet", fond: "bg-digital-fond", accent: "text-premium-texte" },
+  { icon: Briefcase01Icon, teinte: "vert", fond: "bg-[#EEF9F2]", accent: "text-reussite-texte" },
 ];
 
 /**
  * Le positionnement, juste sous le hero : ce qu'Étudium apporte pendant les études, en parallèle, puis après. Trois
- * cartes blanches sur le fond de la page, comme « La solution ».
+ * cartes pastel, chacune avec sa tuile en volume qui déborde du coin (essai du 1er décembre 2026).
  */
 export function SectionMoments() {
   return (
     <section aria-labelledby="titre-moments" className={SECTION_NUE}>
       <EnTeteSection pastille="Pendant et après vos études" ton="blanc" titre="Ce qu’Étudium vous apporte, à chaque étape" idTitre="titre-moments" centre />
-      <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(270px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
+      <div className="mt-16 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(270px,calc((100%-40px)/3))),1fr))] gap-x-5 gap-y-12 max-sm:mt-12 max-sm:gap-y-10">
         {MOMENTS.map((moment, i) => (
-          <div key={moment.quand} className="box-border flex min-w-0 flex-col rounded-bloc bg-panneau p-[clamp(22px,2.6vw,32px)] max-sm:p-5">
-            <Tuile icon={STYLE_MOMENTS[i].icon} taille={48} ton={STYLE_MOMENTS[i].ton} />
-            <span className={cn("mt-[22px] text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase max-sm:mt-4", STYLE_MOMENTS[i].accent)}>{moment.quand}</span>
+          <div
+            key={moment.quand}
+            className={cn(
+              "relative box-border flex min-w-0 flex-col rounded-bloc border border-white p-[clamp(22px,2.6vw,32px)] pt-[clamp(30px,3.4vw,40px)] shadow-[0_18px_40px_-24px_rgba(11,24,201,0.35)] max-sm:p-5 max-sm:pt-7",
+              STYLE_MOMENTS[i].fond,
+            )}
+          >
+            <span aria-hidden="true" className="absolute -top-8 right-6 max-sm:-top-7 max-sm:right-5">
+              <TuileVolume icon={STYLE_MOMENTS[i].icon} teinte={STYLE_MOMENTS[i].teinte} className="size-[76px] rotate-[10deg] max-sm:size-16" />
+            </span>
+            <span className={cn("pr-20 text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase", STYLE_MOMENTS[i].accent)}>{moment.quand}</span>
             {/* Deux lignes réservées : les textes des trois cartes partent à la même hauteur. */}
             <h3 className="mt-1 mb-0 min-h-[60px] text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:min-h-0 max-sm:text-xl max-sm:leading-7">
               {moment.titre}
             </h3>
-            <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-discret">{moment.texte}</p>
+            <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-ardoise">{moment.texte}</p>
           </div>
         ))}
       </div>

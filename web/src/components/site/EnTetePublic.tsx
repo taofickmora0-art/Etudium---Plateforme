@@ -27,8 +27,8 @@ const INSCRIPTION =
 
 /**
  * En-tête des pages publiques (NdLanding, NdCataloguePublic, NdFormationPublic), collé en haut de l'écran quand la page
- * défile (demande du 15 octobre 2026), sur le fond de la page. Au téléphone (aucune maquette), il tient sur une ligne :
- * logo, « Se connecter » et un bouton « Menu » qui déplie les liens et l'inscription.
+ * défile (demande du 15 octobre 2026), sur le fond de la page. Il tient toujours sur une ligne : sous 1 280 px, logo,
+ * « Se connecter » (et l'inscription dès 640 px) et un bouton « Menu » qui déplie les liens et l'inscription.
  */
 export function EnTetePublic() {
   const pathname = usePathname() ?? "";
@@ -64,7 +64,8 @@ export function EnTetePublic() {
         >
           <LogoComplet hauteur={30} />
         </Link>
-        <nav aria-label="Site Étudium" className="flex flex-wrap items-center gap-3 max-sm:hidden">
+        {/* Les cinq liens ne tiennent à côté des boutons qu'à partir de 1 280 px ; en dessous, ils sont dans le menu. */}
+        <nav aria-label="Site Étudium" className="flex flex-wrap items-center gap-3 max-xl:hidden">
           {LIENS_PUBLICS.map((lien) => (
             <Link key={lien.href} href={lien.href} aria-current={actif(lien.href) ? "page" : undefined} className={cn(LIEN, actif(lien.href) && "bg-coque")}>
               {lien.label}
@@ -104,14 +105,14 @@ export function EnTetePublic() {
           aria-expanded={ouvert}
           aria-controls={ouvert ? idMenu : undefined}
           onClick={() => setOuvertSur((o) => (o === pathname ? null : pathname))}
-          className="size-10 rounded-[14px] sm:hidden"
+          className="size-10 rounded-[14px] max-sm:size-10 sm:size-[49px] xl:hidden"
         />
       </div>
       {ouvert && (
         <nav
           id={idMenu}
           aria-label="Menu du site"
-          className="flex max-h-[calc(100dvh-5rem)] basis-full flex-col gap-1 overflow-y-auto rounded-carte bg-panneau p-2 shadow-[0_18px_44px_rgba(11,24,201,0.12)] sm:hidden"
+          className="flex max-h-[calc(100dvh-5rem)] basis-full flex-col gap-1 overflow-y-auto rounded-carte bg-panneau p-2 shadow-[0_18px_44px_rgba(11,24,201,0.12)] xl:hidden"
         >
           {LIENS_PUBLICS.map((lien) => (
             <Link

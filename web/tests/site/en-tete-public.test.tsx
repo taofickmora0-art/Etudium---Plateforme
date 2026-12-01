@@ -23,6 +23,13 @@ describe("En-tête public (NdLanding §2)", () => {
     ]);
   });
 
+  it("sur une ligne à toute largeur : les liens au-delà de 1 280 px, le bouton Menu en dessous (capture du 1er décembre 2026)", () => {
+    render(<EnTetePublic />);
+    // Entre le téléphone et l'ordinateur, les cinq liens ne tiennent pas à côté des boutons : ils passent dans le menu.
+    expect(screen.getByRole("navigation", { name: "Site Étudium" })).toHaveClass("max-xl:hidden");
+    expect(screen.getByRole("button", { name: "Menu" })).toHaveClass("xl:hidden");
+  });
+
   it("le bouton principal dit « Créer mon compte gratuit » (spec §9)", () => {
     render(<EnTetePublic />);
     expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
