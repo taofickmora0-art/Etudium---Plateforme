@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { AppelFinalLanding } from "@/components/landing/AppelFinalLanding";
 import { HeroLanding } from "@/components/landing/HeroLanding";
 import { SectionCommunaute } from "@/components/landing/SectionCommunaute";
 import { SectionFaq } from "@/components/landing/SectionFaq";
@@ -116,6 +117,16 @@ describe("Sections à texte fixe de la landing (NdLanding)", () => {
     // L'ancienne illustration (une formation, un certificat, une session) a disparu : plus de fausse carte à lire.
     expect(screen.queryByText("Maîtriser Microsoft Excel")).toBeNull();
     expect(screen.queryByText("Certificat obtenu")).toBeNull();
+  });
+
+  it("l'appel final, en carte claire : le titre, l'inscription, le catalogue ; son décor n'est pas lu", () => {
+    const { container } = render(<AppelFinalLanding />);
+    expect(screen.getByRole("heading", { level: 2, name: "Commencez gratuitement dès aujourd’hui" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Créer mon compte gratuit" })).toHaveAttribute("href", "/inscription");
+    expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
+    const decor = container.querySelector('[data-decor="appel"]');
+    expect(decor).toHaveAttribute("aria-hidden", "true");
+    expect(decor?.querySelector("a, button, [tabindex]")).toBeNull();
   });
 
   it("les boutons et les puces du hero", () => {

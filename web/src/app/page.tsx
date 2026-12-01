@@ -18,7 +18,7 @@ export const metadata: Metadata = {
  */
 export default function Racine() {
   return (
-    <CadrePublic>
+    <CadrePublic clair>
       <ContenuLanding
         formations={
           <Suspense fallback={<FormationsEnAttente />}>

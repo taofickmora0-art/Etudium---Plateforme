@@ -121,6 +121,26 @@ describe("Pied de page public (NdLanding §16)", () => {
     expect(screen.queryByRole("link", { name: "Contact" })).toBeNull();
     expect(screen.getByText("L’écosystème des étudiants et des jeunes diplômés, pendant et après leurs études.")).toBeInTheDocument();
   });
+
+  it("sur la page d'accueil, une carte claire (style Gradia, 1er décembre 2026) ; ailleurs, le bleu nuit d'origine", () => {
+    const { unmount } = render(<PiedDePagePublic clair />);
+    expect(screen.getByRole("contentinfo")).toHaveAttribute("data-variante", "clair");
+    expect(within(screen.getByRole("navigation", { name: "Plateforme" })).getAllByRole("link")).toHaveLength(3);
+    unmount();
+    render(<PiedDePagePublic />);
+    expect(screen.getByRole("contentinfo")).not.toHaveAttribute("data-variante");
+  });
+});
+
+describe("En-tête flottant de la page d'accueil (style Gradia, 1er décembre 2026)", () => {
+  it("une pilule blanche qui flotte au-dessus de la page ; ailleurs, l'en-tête d'origine ; les mêmes liens", () => {
+    const { unmount } = render(<EnTetePublic flottant />);
+    expect(screen.getByRole("banner")).toHaveAttribute("data-variante", "flottant");
+    expect(within(screen.getByRole("navigation", { name: "Site Étudium" })).getAllByRole("link")).toHaveLength(5);
+    unmount();
+    render(<EnTetePublic />);
+    expect(screen.getByRole("banner")).not.toHaveAttribute("data-variante");
+  });
 });
 
 describe("En-tête public, compte connecté (demande du 3 novembre 2026)", () => {

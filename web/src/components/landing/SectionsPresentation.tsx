@@ -1,10 +1,14 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
+  AiIdeaIcon,
   AssignmentsIcon,
+  BookOpen01Icon,
   Briefcase01Icon,
   BubbleChatIcon,
   Certificate01Icon,
   CheckmarkCircle02Icon,
+  ComputerIcon,
+  MoneyBag02Icon,
   Mortarboard01Icon,
   PlayCircleIcon,
   QrCodeIcon,
@@ -12,7 +16,9 @@ import {
   Rocket01Icon,
   Target02Icon,
   TeachingIcon,
+  UserAdd01Icon,
   Video01Icon,
+  Wallet01Icon,
 } from "@hugeicons/core-free-icons";
 import { Avatar, AvatarGroup } from "@/components/ui/Avatar";
 import { CourseIllustration } from "@/components/ui/CourseIllustration";
@@ -20,28 +26,22 @@ import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
-import { EnTeteSection, SECTION_BLANCHE, SECTION_NUE } from "./BlocsLanding";
+import { CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
 import { TuileVolume, type TeinteTuile } from "./Decor";
 
-// Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10), et le positionnement (1er décembre 2026).
+// Sections à texte fixe de la landing (NdLanding §4, §5, §7, §10) et le positionnement (1er décembre 2026), au style
+// clair de Gradia (essai du 1er décembre 2026) : en-têtes centrés, cartes douces, tuiles en volume.
 
-const TONS_TUILE = {
-  bleu: "bg-bleu-pale text-bleu",
-  business: "bg-[#FFEDD9] text-business-texte",
-  digital: "bg-premium-fond text-premium-texte",
-  reussite: "bg-reussite-fond text-reussite-texte",
-} as const;
+const NUMERO = (n: number) => String(n + 1).padStart(2, "0");
 
-/** Tuile d'icône (TUILE) : 48 px (cartes « La solution ») ou 44 px (atouts), aux couleurs des parcours. */
-function Tuile({ icon, taille, ton }: { icon: IconSvgElement; taille: 44 | 48; ton: keyof typeof TONS_TUILE }) {
+/** Une tuile en volume, posée (sans flotter), toujours décorative. */
+function TuilePosee({ icon, teinte, className }: { icon: IconSvgElement; teinte: TeinteTuile; className: string }) {
   return (
-    <span className={cn("flex flex-none items-center justify-center", taille === 48 ? "size-12 rounded-bouton" : "size-11 rounded-[13px]", TONS_TUILE[ton])}>
-      <Icon icon={icon} size={taille === 48 ? 22 : 20} />
+    <span aria-hidden="true" className="flex flex-none">
+      <TuileVolume icon={icon} teinte={teinte} className={className} />
     </span>
   );
 }
-
-const NUMERO = (n: number) => String(n + 1).padStart(2, "0");
 
 /** La tuile, le fond et l'accent de chaque moment : les études (bleu), les revenus (violet), le travail (vert). */
 const STYLE_MOMENTS: { icon: IconSvgElement; teinte: TeinteTuile; fond: string; accent: string }[] = [
@@ -52,7 +52,7 @@ const STYLE_MOMENTS: { icon: IconSvgElement; teinte: TeinteTuile; fond: string; 
 
 /**
  * Le positionnement, juste sous le hero : ce qu'Étudium apporte pendant les études, en parallèle, puis après. Trois
- * cartes pastel, chacune avec sa tuile en volume qui déborde du coin (essai du 1er décembre 2026).
+ * cartes pastel, chacune avec sa tuile en volume qui déborde du coin (les « Services » de Gradia).
  */
 export function SectionMoments() {
   return (
@@ -83,33 +83,47 @@ export function SectionMoments() {
   );
 }
 
-/** « Vous vous reconnaissez ? » (§4) : quatre difficultés, en liste numérotée. */
+/** L'icône, la couleur et la place de chaque difficulté : deux grandes cartes en dégradé, deux petites (bento). */
+const STYLE_PROBLEMES: { icon: IconSvgElement; couleur: string; teinte: TeinteCarte; large: boolean }[] = [
+  { icon: BookOpen01Icon, couleur: "text-bleu", teinte: "bleu", large: true },
+  { icon: ComputerIcon, couleur: "text-premium-texte", teinte: "aucune", large: false },
+  { icon: AiIdeaIcon, couleur: "text-business-texte", teinte: "aucune", large: false },
+  { icon: MoneyBag02Icon, couleur: "text-reussite-texte", teinte: "orange", large: true },
+];
+
+/** « Vous vous reconnaissez ? » (§4) : quatre difficultés, en grille de cartes (les « Features » de Gradia). */
 export function SectionProblemes() {
   return (
-    <section aria-labelledby="titre-problemes" className={SECTION_BLANCHE}>
-      <div className="flex flex-wrap items-start gap-16 max-sm:gap-6">
-        <div className="min-w-0 flex-[1_1_420px]">
-          <EnTeteSection
-            pastille="Vous vous reconnaissez ?"
-            ton="bleu"
-            titre="Le diplôme ne suffit plus. Les outils et les compétences font la différence."
-            idTitre="titre-problemes"
-          />
-        </div>
-        <ol className="min-w-0 flex-[999_1_420px] list-none border-b border-separateur p-0">
-          {PROBLEMES.map((probleme, i) => (
-            <li key={probleme.titre} className="flex gap-[clamp(16px,2.4vw,28px)] border-t border-separateur py-[26px] max-sm:py-5">
-              <span aria-hidden="true" className="w-[58px] flex-none text-[38px] leading-10 font-medium tracking-[-0.04em] text-bleu max-sm:w-10 max-sm:text-[28px] max-sm:leading-8">
-                {NUMERO(i)}
-              </span>
-              <div className="min-w-0">
-                <h3 className="mt-1 mb-0 text-xl leading-7 font-semibold tracking-[-0.01em] text-encre max-sm:mt-0.5 max-sm:text-lg max-sm:leading-[26px]">{probleme.titre}</h3>
-                <p className="mt-2 mb-0 max-w-[560px] text-[15px] leading-6 text-pretty text-discret">{probleme.texte}</p>
+    <section aria-labelledby="titre-problemes" className={SECTION_NUE}>
+      <EnTeteSection
+        pastille="Vous vous reconnaissez ?"
+        ton="orange"
+        titre="Le diplôme ne suffit plus. Les outils et les compétences font la différence."
+        idTitre="titre-problemes"
+        centre
+      />
+      <ol className="mt-12 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 max-sm:mt-8 max-sm:gap-3">
+        {PROBLEMES.map((probleme, i) => {
+          const style = STYLE_PROBLEMES[i];
+          return (
+            <li
+              key={probleme.titre}
+              className={cn(CARTE_DOUCE, TEINTES_CARTE[style.teinte], "min-h-[220px] p-[clamp(22px,2.4vw,30px)] max-sm:min-h-0 max-sm:p-5", style.large && "lg:col-span-2")}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className={cn("flex", style.couleur)}>
+                  <Icon icon={style.icon} size={28} />
+                </span>
+                <span aria-hidden="true" className="text-[15px] leading-6 font-semibold tracking-[-0.01em] text-discret/70">
+                  {NUMERO(i)}
+                </span>
               </div>
+              <h3 className="mt-auto mb-0 pt-10 text-xl leading-7 font-semibold tracking-[-0.01em] text-encre max-sm:pt-6 max-sm:text-lg max-sm:leading-[26px]">{probleme.titre}</h3>
+              <p className="mt-2 mb-0 max-w-[560px] text-[15px] leading-6 text-pretty text-ardoise">{probleme.texte}</p>
             </li>
-          ))}
-        </ol>
-      </div>
+          );
+        })}
+      </ol>
     </section>
   );
 }
@@ -140,14 +154,13 @@ const PILE_AVATARS = (
   </AvatarGroup>
 );
 
-/** Les quatre cartes de « La solution » (§5) : texte, tuile et une illustration (inventée, non lue). */
-const SOLUTIONS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; titre: string; texte: string; teinte: string; illustration: ReactNode }[] = [
+/** Les quatre cartes de « La solution » (§5) : texte, tuile en volume et une illustration (inventée, non lue). */
+const SOLUTIONS: { icon: IconSvgElement; teinte: TeinteTuile & TeinteCarte; titre: string; texte: string; illustration: ReactNode }[] = [
   {
     icon: Video01Icon,
-    ton: "bleu",
+    teinte: "bleu",
     titre: "Des formations courtes",
     texte: "Des vidéos découpées en leçons, des ressources à télécharger et une progression toujours visible.",
-    teinte: "bg-bleu-clair",
     illustration: (
       <>
         <LigneMini debut={icone(CheckmarkCircle02Icon, "text-bleu")} texte="Trier et filtrer" fin={discret("08:12")} />
@@ -158,10 +171,9 @@ const SOLUTIONS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; titre: st
   },
   {
     icon: AssignmentsIcon,
-    ton: "business",
+    teinte: "orange",
     titre: "De la pratique",
     texte: "Des quiz et des exercices corrigés par un formateur pour vérifier que vous savez faire.",
-    teinte: "bg-[#FFF3E6]",
     illustration: (
       <>
         <LigneMini debut={icone(Quiz01Icon, "text-business-texte")} texte="Quiz du module 3" fin={<Tag tone="reussi">Réussi</Tag>} />
@@ -172,10 +184,9 @@ const SOLUTIONS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; titre: st
   },
   {
     icon: TeachingIcon,
-    ton: "digital",
+    teinte: "violet",
     titre: "Un accompagnement",
     texte: "Des sessions live, une messagerie avec votre formateur et une communauté qui s’entraide.",
-    teinte: "bg-[#F3F0FE]",
     illustration: (
       <>
         <LigneMini debut={<Avatar initials="MA" size={32} />} texte="Dr Mireille Adjovi" fin={discret("Votre formatrice")} />
@@ -186,10 +197,9 @@ const SOLUTIONS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; titre: st
   },
   {
     icon: Certificate01Icon,
-    ton: "reussite",
+    teinte: "vert",
     titre: "Des certificats vérifiables",
     texte: "Chaque certificat porte un QR Code : un recruteur peut vérifier son authenticité en un instant.",
-    teinte: "bg-[#EAF7EF]",
     illustration: null,
   },
 ];
@@ -197,7 +207,7 @@ const SOLUTIONS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE; titre: st
 /** L'illustration de la carte « Des certificats vérifiables » : un certificat et son QR Code. */
 function CertificatIllustre() {
   return (
-    <div className="flex items-center gap-4 rounded-[14px] bg-panneau p-[18px] max-sm:gap-3 max-sm:p-3.5">
+    <div className="flex items-center gap-4 py-3 max-sm:gap-3">
       {/* La pile laisse la place au texte sur les plus petits écrans. */}
       <span className="flex flex-none max-[400px]:hidden">
         <CourseIllustration parcours="academique" size={52} />
@@ -214,27 +224,27 @@ function CertificatIllustre() {
   );
 }
 
-/** « La solution » (§5) : quatre cartes sur deux colonnes, illustrées. */
+/** « La solution » (§5) : quatre cartes douces sur deux colonnes, illustrées (l'« About » de Gradia). */
 export function SectionSolution() {
   return (
     <section aria-labelledby="titre-solution" className={SECTION_NUE}>
       <EnTeteSection
         pastille="La solution"
-        ton="blanc"
+        ton="violet"
         titre="Un seul endroit pour apprendre, pratiquer et être accompagné"
         idTitre="titre-solution"
         chapeau="Étudium n’est pas une simple bibliothèque de vidéos. Chaque formation combine cours, exercices corrigés, accompagnement et certification."
         centre
       />
-      <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(320px,calc((100%-20px)/2))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
+      <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(320px,calc((100%-20px)/2))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
         {SOLUTIONS.map((solution) => (
-          <div key={solution.titre} className="box-border flex min-w-0 flex-col rounded-bloc bg-panneau p-[clamp(22px,2.6vw,32px)] max-sm:p-5">
-            <Tuile icon={solution.icon} taille={48} ton={solution.ton} />
+          <div key={solution.titre} className={cn(CARTE_DOUCE, TEINTES_CARTE[solution.teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
+            <TuilePosee icon={solution.icon} teinte={solution.teinte} className="size-12 -rotate-6" />
             <h3 className="mt-[22px] mb-0 text-[22px] leading-[30px] font-semibold tracking-[-0.015em] text-encre max-sm:mt-4 max-sm:text-xl max-sm:leading-7">{solution.titre}</h3>
-            <p className="mt-2 mb-0 max-w-[480px] text-[15px] leading-6 text-pretty text-discret">{solution.texte}</p>
+            <p className="mt-2 mb-0 max-w-[480px] text-[15px] leading-6 text-pretty text-ardoise">{solution.texte}</p>
             <div aria-hidden="true" className="mt-[26px] flex flex-1 items-end max-sm:mt-5">
-              <div className={cn("box-border w-full rounded-[20px] p-3.5 max-sm:p-2.5", solution.teinte)}>
-                {solution.illustration ? <div className="rounded-[14px] bg-panneau px-4 py-1 max-sm:px-3">{solution.illustration}</div> : <CertificatIllustre />}
+              <div className="box-border w-full rounded-[18px] bg-panneau/85 px-4 py-1 shadow-[0_10px_26px_-18px_rgba(11,24,201,0.4)] ring-1 ring-bordure-carte max-sm:px-3">
+                {solution.illustration ?? <CertificatIllustre />}
               </div>
             </div>
           </div>
@@ -244,19 +254,43 @@ export function SectionSolution() {
   );
 }
 
-/** « Comment ça marche » (§7) : quatre étapes numérotées sur fond bleu nuit. */
+/** La tuile et le dégradé de chaque étape : l'inscription, la formule, l'apprentissage, le certificat. */
+const STYLE_ETAPES: { icon: IconSvgElement; teinte: TeinteTuile & TeinteCarte }[] = [
+  { icon: UserAdd01Icon, teinte: "bleu" },
+  { icon: Wallet01Icon, teinte: "violet" },
+  { icon: PlayCircleIcon, teinte: "orange" },
+  { icon: Certificate01Icon, teinte: "vert" },
+];
+
+/**
+ * « Comment ça marche » (§7) : quatre étapes en cartes larges qui s'empilent en défilant (les « Steps » de Gradia) :
+ * chacune s'arrête un peu plus bas que la précédente.
+ */
 export function SectionEtapes() {
   return (
-    <section aria-labelledby="titre-etapes" className="box-border min-w-0 rounded-panneau bg-bleu-nuit trame-points p-[clamp(28px,5vw,64px)] text-white max-sm:px-5 max-sm:py-7">
-      <EnTeteSection pastille="Comment ça marche" ton="surBleu" titre="Quatre étapes, de l’inscription au certificat" idTitre="titre-etapes" blanc />
-      <ol className="mt-11 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,max(210px,calc((100%-72px)/4))),1fr))] gap-6 p-0 max-sm:mt-7 max-sm:gap-5">
+    <section aria-labelledby="titre-etapes" className={SECTION_NUE}>
+      <EnTeteSection pastille="Comment ça marche" ton="bleu" titre="Quatre étapes, de l’inscription au certificat" idTitre="titre-etapes" centre />
+      <ol className="mx-auto mt-12 flex max-w-[720px] list-none flex-col gap-5 p-0 max-sm:mt-8 max-sm:gap-3">
         {ETAPES.map((etape, i) => (
-          <li key={etape.titre} className="flex min-w-0 flex-col border-t border-white/24 pt-6 max-sm:pt-4">
-            <span aria-hidden="true" className="text-[60px] leading-[60px] font-medium tracking-[-0.05em] text-bleu-moyen max-sm:text-[40px] max-sm:leading-10">
-              {NUMERO(i)}
-            </span>
-            <h3 className="mt-6 mb-0 text-[19px] leading-[27px] font-semibold text-white max-sm:mt-3 max-sm:text-lg max-sm:leading-[26px]">{etape.titre}</h3>
-            <p className="mt-2 mb-0 pr-3 text-[15px] leading-6 text-pretty text-bleu-bord">{etape.texte}</p>
+          <li
+            key={etape.titre}
+            style={{ "--rang": i } as CSSProperties}
+            className={cn(
+              CARTE_DOUCE,
+              TEINTES_CARTE[STYLE_ETAPES[i].teinte],
+              "sticky top-[calc(104px+var(--rang)*18px)] flex-row items-start gap-5 p-7 max-sm:top-[calc(84px+var(--rang)*14px)] max-sm:gap-4 max-sm:p-5",
+            )}
+          >
+            <TuilePosee icon={STYLE_ETAPES[i].icon} teinte={STYLE_ETAPES[i].teinte} className="size-12 -rotate-6 max-sm:size-11" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="m-0 text-xl leading-7 font-semibold tracking-[-0.01em] text-encre max-sm:text-lg max-sm:leading-[26px]">{etape.titre}</h3>
+                <span aria-hidden="true" className="text-[15px] leading-6 font-semibold text-discret/70">
+                  {NUMERO(i)}
+                </span>
+              </div>
+              <p className="mt-2 mb-0 text-[15px] leading-6 text-pretty text-ardoise">{etape.texte}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -264,38 +298,33 @@ export function SectionEtapes() {
   );
 }
 
-const TUILES_ATOUTS: { icon: IconSvgElement; ton: keyof typeof TONS_TUILE }[] = [
-  { icon: Video01Icon, ton: "bleu" },
-  { icon: AssignmentsIcon, ton: "business" },
-  { icon: BubbleChatIcon, ton: "digital" },
-  { icon: Target02Icon, ton: "reussite" },
+const TUILES_ATOUTS: { icon: IconSvgElement; teinte: TeinteTuile }[] = [
+  { icon: Video01Icon, teinte: "bleu" },
+  { icon: AssignmentsIcon, teinte: "orange" },
+  { icon: BubbleChatIcon, teinte: "violet" },
+  { icon: Target02Icon, teinte: "vert" },
 ];
 
-/** « Vous n’apprenez jamais seul » (§10) : le texte à gauche, quatre atouts dans une boîte bleu clair. */
+/** « Vous n'apprenez jamais seul » (§10) : quatre atouts en cartes douces, la première en dégradé. */
 export function SectionAccompagnement() {
   return (
-    <section aria-labelledby="titre-accompagnement" className={SECTION_BLANCHE}>
-      <div className="flex flex-wrap items-center gap-16 max-sm:gap-6">
-        <div className="min-w-0 flex-[1_1_400px]">
-          <EnTeteSection
-            pastille="Accompagnement"
-            ton="bleu"
-            titre="Vous n’apprenez jamais seul"
-            idTitre="titre-accompagnement"
-            chapeau="Un formateur suit votre progression, corrige vos exercices et répond à vos questions."
-          />
-        </div>
-        <div className="min-w-0 flex-[999_1_420px] rounded-panneau bg-bleu-clair p-3.5 max-sm:p-2.5">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(220px,calc((100%-14px)/2))),1fr))] gap-3.5 max-sm:gap-2.5">
-            {ATOUTS.map((atout, i) => (
-              <div key={atout.titre} className="box-border flex min-w-0 flex-col rounded-menu bg-panneau p-[22px] max-sm:p-[18px]">
-                <Tuile icon={TUILES_ATOUTS[i].icon} taille={44} ton={TUILES_ATOUTS[i].ton} />
-                <h3 className="mt-[18px] mb-0 text-[17px] leading-6 font-semibold text-encre max-sm:mt-3.5 max-sm:text-base">{atout.titre}</h3>
-                <p className="mt-1.5 mb-0 text-sm leading-[22px] text-pretty text-discret">{atout.texte}</p>
-              </div>
-            ))}
+    <section aria-labelledby="titre-accompagnement" className={SECTION_NUE}>
+      <EnTeteSection
+        pastille="Accompagnement"
+        ton="vert"
+        titre="Vous n’apprenez jamais seul"
+        idTitre="titre-accompagnement"
+        chapeau="Un formateur suit votre progression, corrige vos exercices et répond à vos questions."
+        centre
+      />
+      <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(220px,calc((100%-60px)/4))),1fr))] gap-5 max-sm:mt-8 max-sm:gap-3">
+        {ATOUTS.map((atout, i) => (
+          <div key={atout.titre} className={cn(CARTE_DOUCE, TEINTES_CARTE[i === 0 ? "bleu" : "aucune"], "p-6 max-sm:p-5")}>
+            <TuilePosee icon={TUILES_ATOUTS[i].icon} teinte={TUILES_ATOUTS[i].teinte} className="size-11 -rotate-6" />
+            <h3 className="mt-[22px] mb-0 text-[17px] leading-6 font-semibold text-encre max-sm:mt-4 max-sm:text-base">{atout.titre}</h3>
+            <p className="mt-1.5 mb-0 text-sm leading-[22px] text-pretty text-ardoise">{atout.texte}</p>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );

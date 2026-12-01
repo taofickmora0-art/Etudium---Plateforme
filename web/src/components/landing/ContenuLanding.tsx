@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { unstable_rethrow } from "next/navigation";
-import { BandeAppelAction } from "@/components/catalogue/BlocsFiche";
 import { lireFormules } from "@/lib/abonnement/data";
 import { listCatalogue } from "@/lib/catalogue/data";
+import { AppelFinalLanding } from "./AppelFinalLanding";
 import { HeroLanding } from "./HeroLanding";
 import { SectionCommunaute } from "./SectionCommunaute";
 import { SectionFaq } from "./SectionFaq";
@@ -55,7 +55,7 @@ export function ContenuLanding({ formations, formules }: { formations: ReactNode
       <SectionAccompagnement />
       <SectionCommunaute />
       <SectionFaq />
-      <BandeAppelAction />
+      <AppelFinalLanding />
     </>
   );
 }

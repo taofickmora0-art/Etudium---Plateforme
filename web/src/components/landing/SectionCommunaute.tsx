@@ -4,13 +4,13 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MetaDot } from "@/components/ui/Progress";
-import { EnTeteSection } from "./BlocsLanding";
+import { CARTE_DOUCE, EnTeteSection, TEINTES_CARTE } from "./BlocsLanding";
 
 /** Une publication de la communauté (§11) : inventée, donc illustration non lue, sans lien ni bouton. */
 function PublicationIllustree() {
   return (
     <div aria-hidden="true" className="relative mx-auto max-w-[520px] px-[18px] pt-3.5 pb-[26px] max-sm:px-1.5 max-sm:pb-5">
-      <div className="absolute top-[34px] right-1 bottom-1.5 left-[34px] rotate-3 rounded-carte bg-panneau opacity-60" />
+      <div className="absolute top-[34px] right-1 bottom-1.5 left-[34px] rotate-3 rounded-carte bg-panneau opacity-70 shadow-[0_18px_40px_-26px_rgba(109,40,217,0.45)]" />
       <div className="relative box-border flex min-w-0 -rotate-[1.5deg] flex-col rounded-carte bg-panneau px-6 pt-6 pb-[18px] shadow-[0_18px_44px_rgba(11,24,201,0.16)] max-sm:px-5 max-sm:pt-5">
         <div className="flex items-center gap-3">
           <Avatar initials="KD" size={44} />
@@ -47,13 +47,13 @@ export function SectionCommunaute() {
     <section
       id="communaute"
       aria-labelledby="titre-communaute"
-      className="box-border min-w-0 rounded-panneau bg-bleu-clair p-[clamp(28px,5vw,64px)] max-sm:px-5 max-sm:py-7"
+      className={`${CARTE_DOUCE} ${TEINTES_CARTE.violet} p-[clamp(28px,5vw,64px)] max-sm:px-5 max-sm:py-7`}
     >
       <div className="flex flex-wrap items-center gap-14 max-sm:gap-8">
         <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-[26px] max-sm:gap-5">
           <EnTeteSection
             pastille="Communauté"
-            ton="blanc"
+            ton="violet"
             titre="Une communauté par parcours"
             idTitre="titre-communaute"
             chapeau="Posez vos questions, partagez vos réussites et entraidez-vous. Un espace général ouvert à tous, et un espace privé pour chaque parcours."

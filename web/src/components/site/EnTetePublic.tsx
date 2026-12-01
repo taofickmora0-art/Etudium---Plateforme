@@ -26,11 +26,21 @@ const INSCRIPTION =
   "focus-etudium inline-flex items-center justify-center gap-2 rounded-[14px] bg-bleu px-[18px] text-base font-medium text-white no-underline transition-colors hover:bg-bleu-survol";
 
 /**
+ * La pilule de la page d'accueil (style Gradia, 1er décembre 2026) : logo sans encadré, liens en petites pilules,
+ * boutons arrondis, tout à 40 px de haut.
+ */
+const PILULE = {
+  lien: "h-10 rounded-full px-3.5 text-[15px] text-ardoise hover:bg-bleu-clair hover:text-encre",
+  lienActif: "bg-bleu-clair text-bleu",
+  bouton: "h-10 rounded-full px-5 text-[15px] font-semibold shadow-[0_10px_20px_-10px_rgba(11,24,201,0.7)]",
+};
+
+/**
  * En-tête des pages publiques (NdLanding, NdCataloguePublic, NdFormationPublic), collé en haut de l'écran quand la page
  * défile (demande du 15 octobre 2026), sur le fond de la page. Il tient toujours sur une ligne : sous 1 280 px, logo,
  * « Se connecter » (et l'inscription dès 640 px) et un bouton « Menu » qui déplie les liens et l'inscription.
  */
-export function EnTetePublic() {
+export function EnTetePublic({ flottant = false }: { flottant?: boolean }) {
   const pathname = usePathname() ?? "";
   const connecte = useConnecte();
   // Le menu est ouvert sur une page : l'en-tête reste monté d'une page à l'autre du catalogue (même mise en page),
@@ -55,32 +65,52 @@ export function EnTetePublic() {
   const actif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-page py-5 pr-1 max-sm:gap-2 max-sm:py-3 max-sm:pr-0">
-      <div className="flex min-w-0 flex-wrap items-center gap-3">
+    <header
+      data-variante={flottant ? "flottant" : undefined}
+      className={
+        flottant
+          ? // La page d'accueil (style Gradia, 1er décembre 2026) : une pilule blanche qui flotte au-dessus de la page.
+            // Compacte et centrée quand les liens tiennent (1 280 px), sur toute la largeur en dessous.
+            cn(
+              "sticky top-3 z-40 mx-auto my-3 flex w-full flex-wrap items-center justify-between gap-2 border border-white/90 bg-white/80 py-1.5 pr-1.5 pl-4 shadow-[0_14px_36px_-22px_rgba(11,24,201,0.5)] backdrop-blur-md xl:w-fit xl:gap-6 max-sm:top-2 max-sm:my-2 max-sm:pl-3",
+              ouvert ? "rounded-[24px]" : "rounded-full",
+            )
+          : "sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-page py-5 pr-1 max-sm:gap-2 max-sm:py-3 max-sm:pr-0"
+      }
+    >
+      <div className={cn("flex min-w-0 flex-wrap items-center", flottant ? "gap-6" : "gap-3")}>
         <Link
           href="/"
           aria-label="Étudium, accueil"
-          className="focus-etudium flex h-[49px] items-center rounded-[14px] bg-coque px-3.5 no-underline max-sm:h-10 max-sm:px-3 max-sm:[&_svg]:h-6 max-sm:[&_svg]:w-auto"
+          className={cn(
+            "focus-etudium flex items-center no-underline max-sm:[&_svg]:h-6 max-sm:[&_svg]:w-auto",
+            flottant ? "h-10 rounded-full" : "h-[49px] rounded-[14px] bg-coque px-3.5 max-sm:h-10 max-sm:px-3",
+          )}
         >
-          <LogoComplet hauteur={30} />
+          <LogoComplet hauteur={flottant ? 26 : 30} />
         </Link>
         {/* Les cinq liens ne tiennent à côté des boutons qu'à partir de 1 280 px ; en dessous, ils sont dans le menu. */}
-        <nav aria-label="Site Étudium" className="flex flex-wrap items-center gap-3 max-xl:hidden">
+        <nav aria-label="Site Étudium" className={cn("flex flex-wrap items-center max-xl:hidden", flottant ? "gap-1" : "gap-3")}>
           {LIENS_PUBLICS.map((lien) => (
-            <Link key={lien.href} href={lien.href} aria-current={actif(lien.href) ? "page" : undefined} className={cn(LIEN, actif(lien.href) && "bg-coque")}>
+            <Link
+              key={lien.href}
+              href={lien.href}
+              aria-current={actif(lien.href) ? "page" : undefined}
+              className={cn(LIEN, flottant && PILULE.lien, actif(lien.href) && (flottant ? PILULE.lienActif : "bg-coque"))}
+            >
               {lien.label}
             </Link>
           ))}
         </nav>
       </div>
-      <div className="flex flex-wrap items-center gap-3 max-sm:flex-nowrap max-sm:gap-2">
+      <div className={cn("flex flex-wrap items-center max-sm:flex-nowrap", flottant ? "gap-1.5" : "gap-3 max-sm:gap-2")}>
         {connecte ? (
           // Compte connecté : un seul bouton vers son espace (demande du 3 novembre 2026).
           // Sur téléphone, un libellé court pour tenir sur la ligne du logo (capture du 3 novembre 2026).
           <Link
             href="/accueil"
             aria-label="Accéder à l’espace membre"
-            className={cn(INSCRIPTION, "h-[49px] leading-none whitespace-nowrap max-sm:h-10 max-sm:px-3 max-sm:text-sm")}
+            className={cn(INSCRIPTION, "h-[49px] leading-none whitespace-nowrap max-sm:h-10 max-sm:px-3 max-sm:text-sm", flottant && cn(PILULE.bouton, "max-sm:px-4"))}
           >
             <span className="max-sm:hidden">Accéder à l’espace membre</span>
             <span className="sm:hidden">Espace membre</span>
@@ -89,11 +119,16 @@ export function EnTetePublic() {
           <>
             <Link
               href="/connexion"
-              className="focus-etudium flex h-[49px] items-center gap-2 rounded-[14px] bg-coque px-4 text-base font-medium whitespace-nowrap text-texte no-underline transition-colors hover:bg-coque-survol max-sm:h-10 max-sm:px-3 max-sm:text-[15px]"
+              className={cn(
+                "focus-etudium flex items-center gap-2 font-medium whitespace-nowrap no-underline transition-colors",
+                flottant
+                  ? "h-10 rounded-full px-4 text-[15px] text-encre hover:bg-bleu-clair max-sm:px-3"
+                  : "h-[49px] rounded-[14px] bg-coque px-4 text-base text-texte hover:bg-coque-survol max-sm:h-10 max-sm:px-3 max-sm:text-[15px]",
+              )}
             >
               Se connecter
             </Link>
-            <Link href="/inscription" className={cn(INSCRIPTION, "h-[49px] leading-none whitespace-nowrap max-sm:hidden")}>
+            <Link href="/inscription" className={cn(INSCRIPTION, "h-[49px] leading-none whitespace-nowrap max-sm:hidden", flottant && PILULE.bouton)}>
               Créer mon compte gratuit
             </Link>
           </>
@@ -105,14 +140,17 @@ export function EnTetePublic() {
           aria-expanded={ouvert}
           aria-controls={ouvert ? idMenu : undefined}
           onClick={() => setOuvertSur((o) => (o === pathname ? null : pathname))}
-          className="size-10 rounded-[14px] max-sm:size-10 sm:size-[49px] xl:hidden"
+          className={cn("size-10 xl:hidden", flottant ? "rounded-full" : "rounded-[14px] sm:size-[49px]")}
         />
       </div>
       {ouvert && (
         <nav
           id={idMenu}
           aria-label="Menu du site"
-          className="flex max-h-[calc(100dvh-5rem)] basis-full flex-col gap-1 overflow-y-auto rounded-carte bg-panneau p-2 shadow-[0_18px_44px_rgba(11,24,201,0.12)] xl:hidden"
+          className={cn(
+            "flex max-h-[calc(100dvh-5rem)] basis-full flex-col gap-1 overflow-y-auto rounded-carte bg-panneau p-2 xl:hidden",
+            flottant ? "mt-1 mr-0 -ml-2 border-t border-bordure-carte pt-3 max-sm:-ml-1.5" : "shadow-[0_18px_44px_rgba(11,24,201,0.12)]",
+          )}
         >
           {LIENS_PUBLICS.map((lien) => (
             <Link
@@ -128,7 +166,7 @@ export function EnTetePublic() {
           <Link
             href={connecte ? "/accueil" : "/inscription"}
             onClick={fermer}
-            className={cn(INSCRIPTION, "mt-1 min-h-12 py-3 text-center text-[15px] leading-tight")}
+            className={cn(INSCRIPTION, "mt-1 min-h-12 py-3 text-center text-[15px] leading-tight", flottant && "rounded-full font-semibold")}
           >
             {connecte ? "Accéder à l’espace membre" : "Créer mon compte gratuit"}
           </Link>

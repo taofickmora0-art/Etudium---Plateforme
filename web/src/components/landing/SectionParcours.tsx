@@ -6,22 +6,22 @@ import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import type { CouleurParcours } from "@/lib/contenus/libelles";
 import { PARCOURS_LANCEMENT, POINTS_PARCOURS } from "@/lib/landing/textes";
-import { EnTeteSection, SECTION_BLANCHE } from "./BlocsLanding";
+import { CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
 
-/** Fond de la carte, couleur d'accent (surtitre, coches, survol du lien) selon la couleur du parcours. */
-const COULEURS: Record<CouleurParcours, { fond: string; accent: string; survol: string }> = {
-  academique: { fond: "bg-bleu-clair", accent: "text-bleu", survol: "hover:text-bleu" },
-  digital: { fond: "bg-[#F3F0FE]", accent: "text-premium-texte", survol: "hover:text-premium-texte" },
-  business: { fond: "bg-[#FFF3E6]", accent: "text-business-texte", survol: "hover:text-business-texte" },
+/** Dégradé de la carte, couleur d'accent (surtitre, coches, survol du lien) selon la couleur du parcours. */
+const COULEURS: Record<CouleurParcours, { teinte: TeinteCarte; accent: string; survol: string }> = {
+  academique: { teinte: "bleu", accent: "text-bleu", survol: "hover:text-bleu" },
+  digital: { teinte: "violet", accent: "text-premium-texte", survol: "hover:text-premium-texte" },
+  business: { teinte: "orange", accent: "text-business-texte", survol: "hover:text-business-texte" },
 };
 
 /** Carte d'un parcours (CARTE-PARCOURS) : nom, description, six points et lien vers ses formations. */
 function CarteParcours({ parcours }: { parcours: (typeof PARCOURS_LANCEMENT)[number] }) {
-  const { fond, accent, survol } = COULEURS[parcours.couleur] ?? COULEURS.academique;
+  const { teinte, accent, survol } = COULEURS[parcours.couleur] ?? COULEURS.academique;
   const points = POINTS_PARCOURS[parcours.slug] ?? [];
   return (
-    <div className={cn("box-border flex min-w-0 flex-col rounded-bloc p-[clamp(22px,2.6vw,32px)] max-sm:p-5", fond)}>
-      <span className="flex size-[92px] items-center justify-center rounded-panneau bg-panneau max-sm:size-[72px] max-sm:rounded-[22px] max-sm:[&_svg]:size-12">
+    <div className={cn(CARTE_DOUCE, TEINTES_CARTE[teinte], "p-[clamp(22px,2.6vw,32px)] max-sm:p-5")}>
+      <span className="flex size-[92px] items-center justify-center rounded-panneau bg-panneau shadow-[0_14px_30px_-18px_rgba(11,24,201,0.45)] max-sm:size-[72px] max-sm:rounded-[22px] max-sm:[&_svg]:size-12">
         <CourseIllustration parcours={parcours.couleur} size={62} />
       </span>
       <span className={cn("mt-[26px] text-[13px] leading-5 font-semibold tracking-[0.04em] uppercase max-sm:mt-4", accent)}>Parcours</span>
@@ -40,7 +40,7 @@ function CarteParcours({ parcours }: { parcours: (typeof PARCOURS_LANCEMENT)[num
       <Link
         href={`/formations?parcours=${parcours.slug}`}
         className={cn(
-          "focus-etudium mt-[26px] box-border flex min-h-12 items-center justify-between gap-2 rounded-bouton bg-panneau px-4 py-2.5 text-[15px] leading-[22px] font-semibold text-encre no-underline transition-colors max-sm:mt-5",
+          "focus-etudium mt-[26px] box-border flex min-h-12 items-center justify-between gap-2 rounded-bouton bg-panneau px-4 py-2.5 text-[15px] leading-[22px] font-semibold text-encre no-underline shadow-[0_10px_24px_-16px_rgba(11,24,201,0.5)] ring-1 ring-bordure-carte transition-colors max-sm:mt-5",
           survol,
         )}
       >
@@ -57,15 +57,16 @@ function CarteParcours({ parcours }: { parcours: (typeof PARCOURS_LANCEMENT)[num
 /** Les trois parcours du lancement (NdLanding §6), cible de « Parcours » dans l'en-tête et des puces du hero. */
 export function SectionParcours() {
   return (
-    <section id="parcours" aria-labelledby="titre-parcours" className={SECTION_BLANCHE}>
+    <section id="parcours" aria-labelledby="titre-parcours" className={SECTION_NUE}>
       <EnTeteSection
         pastille="Trois parcours au lancement"
         ton="bleu"
         titre="Choisissez la direction qui vous ressemble"
         idTitre="titre-parcours"
         chapeau="Chaque parcours regroupe des formations qui se complètent. D’autres parcours arriveront."
+        centre
       />
-      <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(290px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
+      <div className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(290px,calc((100%-40px)/3))),1fr))] gap-5 max-sm:mt-6 max-sm:gap-3">
         {PARCOURS_LANCEMENT.map((p) => (
           <CarteParcours key={p.slug} parcours={p} />
         ))}

@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { CarteCatalogue } from "@/lib/catalogue/types";
 import { formationsPourBienCommencer } from "@/lib/landing/selection";
-import { EnTeteSection, SECTION_BLANCHE } from "./BlocsLanding";
+import { EnTeteSection, SECTION_NUE } from "./BlocsLanding";
 
 /**
  * « Pour bien commencer » (NdLanding §8) : quatre formations publiées (règle de `formationsPourBienCommencer`) et le
@@ -17,13 +17,14 @@ export function SectionFormations({ cartes }: { cartes: CarteCatalogue[] }) {
   const choix = formationsPourBienCommencer(cartes);
   if (choix.length === 0) return null;
   return (
-    <section aria-labelledby="titre-formations" className={SECTION_BLANCHE}>
-      <EnTeteFormations />
-      <div className={`mt-9 max-sm:mt-6 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
+    <section aria-labelledby="titre-formations" className={SECTION_NUE}>
+      <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" centre />
+      <div className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
         {choix.map((carte) => (
           <CarteFormation key={carte.id} carte={carte} titleAs="h3" />
         ))}
       </div>
+      <LienCatalogue />
     </section>
   );
 }
@@ -34,9 +35,9 @@ export function SectionFormations({ cartes }: { cartes: CarteCatalogue[] }) {
  */
 export function FormationsEnAttente() {
   return (
-    <section aria-labelledby="titre-formations" aria-busy="true" className={SECTION_BLANCHE}>
-      <EnTeteFormations />
-      <div className={`mt-9 max-sm:mt-6 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
+    <section aria-labelledby="titre-formations" aria-busy="true" className={SECTION_NUE}>
+      <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" centre />
+      <div className={`mt-12 max-sm:mt-8 max-sm:gap-3 ${GRILLE_QUATRE_OU_DEUX}`}>
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
@@ -57,12 +58,16 @@ export function FormationsEnAttente() {
   );
 }
 
-/** Titre de la section et « Voir tout le catalogue ». */
-function EnTeteFormations() {
+/** « Voir tout le catalogue », centré sous les cartes (style Gradia). */
+function LienCatalogue() {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <EnTeteSection pastille="Formations" ton="bleu" titre="Pour bien commencer" idTitre="titre-formations" />
-      <Button asChild variant="gris" size="lg" className="max-sm:h-auto max-sm:min-h-11 max-sm:py-2.5 max-sm:text-[15px] max-sm:whitespace-normal">
+    <div className="mt-10 flex justify-center max-sm:mt-7">
+      <Button
+        asChild
+        variant="contour"
+        size="lg"
+        className="shadow-[0_10px_24px_-16px_rgba(11,24,201,0.5)] max-sm:h-auto max-sm:min-h-11 max-sm:py-2.5 max-sm:text-[15px] max-sm:whitespace-normal"
+      >
         <Link href="/formations">
           <span>Voir tout le catalogue</span>
           <Icon icon={ArrowRight02Icon} size={20} />

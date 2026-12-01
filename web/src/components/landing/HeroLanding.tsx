@@ -65,9 +65,8 @@ export function HeroLanding() {
   return (
     <section
       aria-labelledby="titre-accueil"
-      className="relative isolate box-border min-w-0 overflow-hidden rounded-panneau border border-white bg-[linear-gradient(180deg,#F7F8FF_0%,#FFFFFF_70%)] shadow-[0_24px_60px_-40px_rgba(11,24,201,0.45)]"
+      className="relative isolate box-border min-w-0 overflow-hidden rounded-panneau"
     >
-      <div aria-hidden="true" className="trame-diagonale absolute inset-0 -z-10 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
       <DecorHero />
       <div className="relative mx-auto flex max-w-[900px] flex-col items-center px-6 pt-[clamp(64px,9vw,120px)] pb-[clamp(40px,6vw,72px)] text-center max-xl:pt-32 max-sm:px-5 max-sm:pt-28 max-sm:pb-9">
         <Pastille ton="bleu" className="self-center">
@@ -94,7 +93,7 @@ export function HeroLanding() {
         </div>
         <p className="m-0 mt-5 text-sm leading-[22px] text-discret">Compte gratuit, sans engagement. Paiement par Mobile Money quand vous êtes prêt.</p>
       </div>
-      <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-3 border-t border-bordure-carte px-6 py-6 max-sm:px-5 max-sm:py-5">
+      <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-3 px-6 pb-6 max-sm:px-5 max-sm:pb-5">
         <span className="mr-1 w-full text-center text-sm leading-[22px] text-discret sm:w-auto">Trois parcours au lancement</span>
         {PUCES_PARCOURS.map((puce) => (
           <a
