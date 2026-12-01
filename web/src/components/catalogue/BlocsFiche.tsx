@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
 import { Clock01Icon, AssignmentsIcon, PlayCircleIcon, Quiz01Icon, SmartPhone01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Avatar } from "@/components/ui/Avatar";
 import { AppelFinalLanding } from "@/components/landing/AppelFinalLanding";
@@ -93,38 +91,10 @@ export function AvisVides({ variante, phrase = true }: { variante: "public" | "c
   );
 }
 
-export const MOTIF_BLEU = "bg-bleu trame-points text-white";
-
 /**
  * L'appel final des pages publiques (fiches) : la même carte claire que la page d'accueil depuis le 1er décembre 2026
  * (titre, inscription, catalogue, tuiles en volume), au lieu de la bande bleue.
  */
 export function BandeAppelAction() {
   return <AppelFinalLanding />;
-}
-
-export function LienContourBlanc({ href, hauteur, children }: { href: string; hauteur: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "focus-blanc box-border inline-flex items-center justify-center gap-2 rounded-[14px] border border-white/45 bg-transparent text-center leading-tight font-semibold text-white no-underline transition-colors hover:bg-white/14",
-        hauteur,
-      )}
-    >
-      {children}
-    </Link>
-  );
-}
-
-/** Bouton blanc sur fond bleu (BTN-BLANC) : le texte passe à la ligne plutôt que de déborder sur un petit écran. */
-export function LienBlanc({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="focus-blanc inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[14px] bg-white px-[22px] py-3 text-center text-base leading-tight font-semibold text-bleu no-underline transition-colors hover:bg-bleu-clair"
-    >
-      {children}
-    </Link>
-  );
 }

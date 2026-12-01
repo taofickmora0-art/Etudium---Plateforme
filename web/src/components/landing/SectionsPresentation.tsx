@@ -21,9 +21,9 @@ import {
   Wallet01Icon,
 } from "@hugeicons/core-free-icons";
 import { Avatar, AvatarGroup } from "@/components/ui/Avatar";
-import { CourseIllustration } from "@/components/ui/CourseIllustration";
 import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Tag";
+import { TuileParcours } from "@/components/ui/TuilesParcours";
 import { cn } from "@/lib/cn";
 import { ATOUTS, ETAPES, MOMENTS, PROBLEMES } from "@/lib/landing/textes";
 import { apparition, CARTE_DOUCE, EnTeteSection, SECTION_NUE, TEINTES_CARTE, type TeinteCarte } from "./BlocsLanding";
@@ -212,7 +212,7 @@ function CertificatIllustre() {
     <div className="flex items-center gap-4 py-3 max-sm:gap-3">
       {/* La pile laisse la place au texte sur les plus petits écrans. */}
       <span className="flex flex-none max-[400px]:hidden">
-        <CourseIllustration parcours="academique" size={52} />
+        <TuileParcours parcours="academique" className="size-[52px] -rotate-6" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-xs leading-[18px] tracking-[0.04em] text-discret uppercase">Certificat de réussite</span>

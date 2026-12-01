@@ -60,9 +60,3 @@ export function Apparitions() {
   }, []);
   return null;
 }
-
-/**
- * Posée tout en haut de la page d'accueil, avant le contenu : cache les éléments à animer dès le premier affichage
- * (sinon ils se montreraient, puis disparaîtraient le temps que la page démarre).
- */
-export const SCRIPT_APPARITIONS = "document.documentElement.classList.add('apparitions')";
