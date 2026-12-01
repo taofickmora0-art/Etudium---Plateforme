@@ -1,3 +1,4 @@
+import { PANNEAU_DOUX } from "@/components/ui/Doux";
 import { Calendar03Icon } from "@hugeicons/core-free-icons";
 import { CarteFormation } from "@/components/catalogue/CarteFormation";
 import { CARTE_FICHE, EnTeteFiche, TitreSection } from "@/components/catalogue/StructureFiche";
@@ -90,5 +91,5 @@ export function ProfilFormateur({ formateur, peutEcrire, variante, etats, mainte
     </div>
   );
   if (variante === "connecte") return contenu;
-  return <div className="box-border rounded-panneau bg-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4">{contenu}</div>;
+  return <div className={`box-border rounded-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4 ${PANNEAU_DOUX}`}>{contenu}</div>;
 }

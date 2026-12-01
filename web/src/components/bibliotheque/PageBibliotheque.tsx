@@ -1,5 +1,6 @@
 "use client";
 
+import { PANNEAU_DOUX } from "@/components/ui/Doux";
 import { BookOpen01Icon, Notebook01Icon } from "@hugeicons/core-free-icons";
 import { Pastille } from "@/components/landing/BlocsLanding";
 import { CARTE_DOUCE, TEINTES_CARTE } from "@/components/ui/Doux";
@@ -186,7 +187,7 @@ export function PageBibliotheque({ variante, catalogue, filtresInitiaux, lecture
     return (
       <>
         <HerosBibliotheque />
-        <section aria-label="Livres" className="box-border flex-1 rounded-panneau bg-panneau p-[clamp(24px,4vw,40px)] max-sm:p-4">
+        <section aria-label="Livres" className={`box-border flex-1 rounded-panneau p-[clamp(24px,4vw,40px)] max-sm:p-4 ${PANNEAU_DOUX}`}>
           {outils}
           {outils && <div aria-hidden="true" className="mt-7 mb-6 h-px bg-bordure-carte max-sm:mt-5 max-sm:mb-4" />}
           {resultats}

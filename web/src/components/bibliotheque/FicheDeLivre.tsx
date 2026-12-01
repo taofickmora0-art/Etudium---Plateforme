@@ -1,3 +1,4 @@
+import { PANNEAU_DOUX } from "@/components/ui/Doux";
 import { useId, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight01Icon, ArrowRight02Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
@@ -209,5 +210,5 @@ export function FicheDeLivre({ fiche, variante }: { fiche: FicheLivre; variante:
     </div>
   );
   if (connecte) return contenu;
-  return <section className="box-border rounded-panneau bg-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4">{contenu}</section>;
+  return <section className={`box-border rounded-panneau p-[clamp(20px,4vw,40px)] max-sm:p-4 ${PANNEAU_DOUX}`}>{contenu}</section>;
 }
