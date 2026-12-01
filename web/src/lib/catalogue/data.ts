@@ -20,6 +20,15 @@ const COLONNES_CARTE =
 /** Les formations du catalogue : publiées, et annoncées « à venir » (0082). */
 const AU_CATALOGUE = ["publiee", "a_venir"];
 
+/**
+ * Lit les formations du catalogue. Sans la 0082, la base ne connaît pas « a_venir » (22P02) : on relit les seules
+ * formations publiées, et le catalogue s'affiche comme avant la migration.
+ */
+async function auCatalogue<R extends { error: { code?: string } | null }>(lire: (statuts: string[]) => PromiseLike<R>): Promise<R> {
+  const reponse = await lire(AU_CATALOGUE);
+  return reponse.error?.code === "22P02" ? lire(["publiee"]) : reponse;
+}
+
 // Colonnes des migrations récentes : note et nombre d'avis (0010), couverture (0012). Une colonne absente (42703)
 // fait relire sans elle : le catalogue s'affiche avant que les migrations soient appliquées.
 const COLONNES_FACULTATIVES = [", note_moyenne, nb_avis, couverture", ", note_moyenne, nb_avis", ""];
@@ -75,7 +84,7 @@ export async function listCatalogue(): Promise<CarteCatalogue[]> {
   const supabase = await createClient();
   const lignes = (await lireAvecRepli(VARIANTES_CARTES, (variante) => {
     const [notes, lecons = ""] = variante.split("|");
-    return supabase.from("formations").select(`${COLONNES_CARTE}${notes}, modules(lecons(duree_secondes${lecons}))`).in("statut", AU_CATALOGUE);
+    return auCatalogue((statuts) => supabase.from("formations").select(`${COLONNES_CARTE}${notes}, modules(lecons(duree_secondes${lecons}))`).in("statut", statuts));
   })) as Ligne[] | null;
   return (lignes ?? []).map((f) => versCarte(f, liste(f.modules).flatMap((m) => liste(m.lecons)), liste(f.modules).length));
 }
@@ -186,7 +195,9 @@ function versFiche(f: Ligne): FicheFormation {
 export const getFiche = cache(async (slug: string): Promise<FicheFormation | null> => {
   if (demoModeActive() || !ADRESSE.test(slug)) return null;
   const supabase = await createClient();
-  const f = (await avecFiche((variante) => supabase.from("formations").select(colonnesFiche(variante)).in("statut", AU_CATALOGUE).eq("slug", slug).maybeSingle())) as Ligne | null;
+  const f = (await avecFiche((variante) =>
+    auCatalogue((statuts) => supabase.from("formations").select(colonnesFiche(variante)).in("statut", statuts).eq("slug", slug).maybeSingle()),
+  )) as Ligne | null;
   return f ? versFiche(f) : null;
 });
 

@@ -93,6 +93,22 @@ describe("Lecture du catalogue", () => {
     expect(appel.filtres).toContainEqual(["eq", "slug", "maitriser-microsoft-excel"]);
   });
 
+  it("sans la 0082 (« a_venir » inconnu de la base, 22P02), le catalogue et la fiche relisent les seules formations publiées", async () => {
+    // Le code peut partir en ligne avant la migration : rien ne casse, les formations « À venir » attendent la 0082.
+    const demandeAVenir = (filtres: [string, ...unknown[]][]) => filtres.some(([op, , valeur]) => op === "in" && Array.isArray(valeur) && valeur.includes("a_venir"));
+    const sansLa0082 = (donnees: unknown) => (appel: { filtres: [string, ...unknown[]][] }) =>
+      demandeAVenir(appel.filtres)
+        ? { data: null, error: { code: "22P02", message: 'invalid input value for enum statut_formation: "a_venir"' } }
+        : { data: donnees, error: null };
+    faux.repondre("formations.select", sansLa0082([LIGNE]));
+    expect((await listCatalogue()).map((c) => c.slug)).toEqual(["maitriser-microsoft-excel"]);
+    expect(faux.de("formations", "select").at(-1)?.filtres).toContainEqual(["in", "statut", ["publiee"]]);
+    faux.vider();
+    faux.repondre("formations.select", sansLa0082({ ...LIGNE, modules: [] }));
+    expect((await getFiche("maitriser-microsoft-excel"))?.slug).toBe("maitriser-microsoft-excel");
+    expect(faux.de("formations", "select").at(-1)?.filtres).toContainEqual(["in", "statut", ["publiee"]]);
+  });
+
   it("une adresse qui ne peut pas être celle d'une formation ne trouve rien, sans requête", async () => {
     expect(await getFiche("Node.js")).toBeNull();
     expect(await getFiche("../admin")).toBeNull();
