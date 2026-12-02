@@ -73,10 +73,10 @@ export function EnTetePublic({ flottant = false, verre = false }: { flottant?: b
             // Compacte et centrée quand les liens tiennent (1 280 px), sur toute la largeur en dessous.
             cn(
               "sticky top-3 z-40 mx-auto my-3 flex w-full flex-wrap items-center justify-between gap-2 py-1.5 pr-1.5 pl-4 xl:w-fit xl:gap-6 max-sm:top-2 max-sm:my-2 max-sm:pl-3",
-              // Le verre de la page d'accueil (2 décembre 2026) : il floute ce qui passe dessous en défilant ; un voile plus
-              // épais que celui des photos, pour que ses liens restent lisibles au-dessus des titres.
+              // Le verre de la page d'accueil (2 décembre 2026) : transparent, on voit la page défiler dessous ; un flou un peu
+              // plus fort que sur les photos, pour que ses liens ne se mêlent pas aux titres qui passent.
               verre
-                ? "verre verre-clair bg-white/72"
+                ? "verre verre-clair backdrop-blur-[24px] backdrop-brightness-110 backdrop-saturate-200"
                 : "border border-white/90 bg-white/80 shadow-[0_14px_36px_-22px_rgba(11,24,201,0.5)] backdrop-blur-md",
               ouvert ? "rounded-[24px]" : "rounded-full",
             )
@@ -101,7 +101,8 @@ export function EnTetePublic({ flottant = false, verre = false }: { flottant?: b
               key={lien.href}
               href={lien.href}
               aria-current={actif(lien.href) ? "page" : undefined}
-              className={cn(LIEN, flottant && PILULE.lien, actif(lien.href) && (flottant ? PILULE.lienActif : "bg-coque"))}
+              // Sur le verre transparent de la page d'accueil, les liens en bleu nuit restent lisibles au-dessus des photos.
+              className={cn(LIEN, flottant && PILULE.lien, verre && "text-nuit", actif(lien.href) && (flottant ? PILULE.lienActif : "bg-coque"))}
             >
               {lien.label}
             </Link>

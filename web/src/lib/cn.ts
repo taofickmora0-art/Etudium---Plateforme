@@ -12,6 +12,8 @@ const COULEURS = [
   "erreur-fond", "erreur-texte", "erreur-vif", "erreur-survol", "premium-fond", "premium-texte",
   "business-fond", "business-texte", "business-vif", "business-clair", "business-nuit",
   "digital-fond", "digital-clair", "digital-vif", "digital-fonce", "digital-nuit", "etoile",
+  // La page d'accueil « Étudium Campus » (2 décembre 2026).
+  "nuit", "nuit-carte",
 ];
 
 const twMerge = extendTailwindMerge({

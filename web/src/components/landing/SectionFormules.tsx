@@ -1,20 +1,34 @@
 import Link from "next/link";
-import { Tick02Icon } from "@hugeicons/core-free-icons";
-import { Icon } from "@/components/ui/Icon";
+import { ListeCochee } from "@/components/catalogue/BlocsFiche";
 import { dureeAbonnement, montantFcfa } from "@/lib/abonnement/regles";
 import type { Formule } from "@/lib/abonnement/types";
 import { cn } from "@/lib/cn";
 import { FORMULES, PRIX_A_VENIR } from "@/lib/landing/textes";
-import { apparition, CARTE_CAMPUS, EnTeteSection, SECTION_NUE } from "./BlocsLanding";
+import { apparition, EnTeteSection, SECTION_NUE } from "./BlocsLanding";
 
 /** « Choisir » : le visiteur crée son compte, puis arrive sur la souscription de cet abonnement. */
 const choisir = (code: string) => `/inscription?next=${encodeURIComponent(`/abonnement/souscrire?formule=${code}`)}`;
 
 /**
+ * Le fond d'une carte : blanche, un dégradé pastel au bleu Étudium qui part de deux coins, et un bord en dégradé bleu
+ * puis violet (demande du 2 décembre 2026 : garder les cartes claires et leur bord dégradé, aux couleurs de la marque,
+ * et plus marqué). La formule recommandée a un dégradé et un bord plus soutenus.
+ */
+function fondCarte(enAvant: boolean) {
+  const pastel = enAvant
+    ? "radial-gradient(120% 90% at 0% 0%, #D6DCFF 0%, rgba(255,255,255,0) 62%) padding-box, radial-gradient(90% 70% at 100% 100%, #E3E7FF 0%, rgba(255,255,255,0) 60%) padding-box"
+    : "radial-gradient(120% 90% at 0% 0%, #E4E8FF 0%, rgba(255,255,255,0) 60%) padding-box, radial-gradient(90% 70% at 100% 100%, #EEF0FF 0%, rgba(255,255,255,0) 60%) padding-box";
+  const bord = enAvant
+    ? "linear-gradient(140deg, #0B18C9 0%, #4356F5 38%, #8B5CF6 72%, #C4B5FD 100%) border-box"
+    : "linear-gradient(140deg, #7180FF 0%, #C2C8FF 48%, #A78BFA 100%) border-box";
+  return `${pastel}, linear-gradient(#ffffff, #ffffff) padding-box, ${bord}`;
+}
+
+/**
  * Formules (NdLanding §9), cible de « Tarifs » : les trois abonnements, leur contenu et leur prix fixé au back-office
  * (lot 2). Sans prix fixé (ou sans lecture possible), « Prix annoncés au lancement » prend la place (et la hauteur) du
- * prix. Une formule désactivée par l'équipe n'est pas proposée. Style « Étudium Campus » : des cartes blanches, la
- * formule recommandée au bleu Étudium.
+ * prix. Une formule désactivée par l'équipe n'est pas proposée. Des cartes claires au bord dégradé bleu ; la formule
+ * recommandée ressort par un bord plus soutenu, une ombre bleue et son bouton bleu.
  */
 export function SectionFormules({ formules }: { formules: Formule[] }) {
   return (
@@ -37,46 +51,58 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
           if (enBase && !enBase.active) return null;
           const enAvant = formule.recommandee;
           const prix = enBase?.prix ?? null;
+          const { style, ...animation } = apparition(rang);
           return (
             <div
               key={formule.nom}
               data-formule={code}
-              {...apparition(rang)}
-              className={cn(CARTE_CAMPUS, "flex flex-col p-7 max-sm:p-5", enAvant ? "bg-bleu text-white" : "text-nuit")}
+              {...animation}
+              style={{ ...style, background: fondCarte(enAvant) }}
+              className={cn(
+                "relative box-border flex min-w-0 flex-col rounded-[24px] p-7 max-sm:p-5",
+                enAvant
+                  ? "border-[2.5px] border-transparent shadow-[0_1px_2px_rgba(20,20,30,0.04),0_30px_60px_-28px_rgba(11,24,201,0.6)]"
+                  : "border-2 border-transparent shadow-[0_1px_2px_rgba(20,20,30,0.04),0_24px_46px_-30px_rgba(11,24,201,0.4)]",
+              )}
             >
               <div className="flex min-h-7 items-center justify-between gap-2">
-                <h3 className={cn("m-0 text-xl leading-7 font-bold", enAvant ? "text-white" : "text-nuit")}>{formule.nom}</h3>
-                {enAvant && <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs leading-[18px] font-bold text-bleu">Recommandée</span>}
+                <h3 className="m-0 text-xl leading-7 font-semibold text-encre">{formule.nom}</h3>
+                {enAvant && (
+                  <span className="inline-flex items-center rounded-full bg-bleu px-3 py-1 text-xs leading-[18px] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(11,24,201,0.7)]">
+                    Recommandée
+                  </span>
+                )}
               </div>
-              <p className={cn("mt-1.5 mb-0 text-sm leading-[22px]", enAvant ? "text-white/75" : "text-discret")}>{formule.description}</p>
+              <p className="mt-1.5 mb-0 min-h-11 text-sm leading-[22px] text-discret max-sm:min-h-0">{formule.description}</p>
               <div className="mt-[18px] flex min-h-12 items-center max-sm:mt-3 max-sm:min-h-0">
                 {prix === null ? (
-                  <span className={cn("text-base leading-6 font-semibold", enAvant ? "text-white" : "text-nuit")}>{PRIX_A_VENIR}</span>
+                  <span className="text-base leading-6 font-medium text-titre">{PRIX_A_VENIR}</span>
                 ) : (
                   <p className="m-0 flex flex-wrap items-baseline gap-x-2">
-                    <span className={cn("text-[44px] leading-[48px] font-bold tracking-[-0.03em] max-sm:text-[34px] max-sm:leading-10", enAvant ? "text-white" : "text-nuit")}>
+                    <span className="text-[44px] leading-[48px] font-semibold tracking-[-0.03em] text-titre max-sm:text-[34px] max-sm:leading-10">
                       {montantFcfa(prix)}
                     </span>
-                    <span className={cn("text-sm leading-[22px]", enAvant ? "text-white/75" : "text-discret")}>{`pour ${dureeAbonnement(enBase?.dureeMois ?? 3)}`}</span>
+                    <span className="text-sm leading-[22px] text-discret">{`pour ${dureeAbonnement(enBase?.dureeMois ?? 3)}`}</span>
                   </p>
                 )}
               </div>
-              <div aria-hidden="true" className={cn("my-6 h-px max-sm:my-4", enAvant ? "bg-white/14" : "bg-[#E3E6F0]")} />
-              <ul className="m-0 flex flex-1 list-none flex-col gap-2.5 p-0">
-                {formule.points.map((point) => (
-                  <li key={point} className={cn("flex items-start gap-2.5 text-sm leading-[22px]", enAvant ? "text-white/90" : "text-texte")}>
-                    <span aria-hidden="true" className={cn("mt-px flex size-5 flex-none items-center justify-center rounded-full", enAvant ? "bg-white/20 text-white" : "bg-bleu-clair text-bleu")}>
-                      <Icon icon={Tick02Icon} size={13} />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <div aria-hidden="true" className={cn("my-6 h-px max-sm:my-4", enAvant ? "bg-bleu-bord" : "bg-bordure-carte")} />
+              <div className="flex-1">
+                <ListeCochee
+                  elements={formule.points}
+                  couleur="text-bleu"
+                  couleurTexte="text-texte"
+                  taille="text-sm"
+                  colonnes="grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-2.5"
+                />
+              </div>
               <Link
                 href={choisir(code)}
                 className={cn(
-                  "mt-7 flex min-h-[50px] items-center justify-center rounded-full text-[15px] font-semibold no-underline transition-colors max-sm:mt-5",
-                  enAvant ? "focus-blanc bg-white text-bleu hover:bg-bleu-clair" : "focus-etudium border border-[#DDE1EE] bg-panneau text-nuit hover:bg-bleu-clair",
+                  "focus-etudium mt-7 flex min-h-[52px] items-center justify-center rounded-[14px] text-base font-semibold no-underline transition-colors max-sm:mt-5",
+                  enAvant
+                    ? "bg-bleu text-white shadow-[0_14px_28px_-12px_rgba(11,24,201,0.7)] hover:bg-bleu-survol"
+                    : "border border-bleu-bord bg-panneau text-encre hover:bg-bleu-clair",
                 )}
               >
                 {`Choisir ${formule.nom}`}
