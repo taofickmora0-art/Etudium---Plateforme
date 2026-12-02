@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Mortarboard01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/Icon";
 import { apparition, Surtitre } from "./BlocsLanding";
 import { BoutonCompteHero } from "./BoutonCompteHero";
 import { Photo } from "./Photo";
@@ -11,10 +13,38 @@ export const BOUTON_SECONDAIRE =
 function EtiquetteVerre({ children, className }: { children: string; className?: string }) {
   return (
     <span
+      data-etiquette=""
       className={`verre verre-clair absolute top-3 left-3 rounded-full px-3.5 py-2 text-[12.5px] leading-4 font-semibold tracking-[0.04em] text-nuit uppercase max-sm:top-2 max-sm:left-2 max-sm:px-2.5 max-sm:py-1.5 max-sm:text-[10.5px] ${className ?? ""}`}
     >
       {children}
     </span>
+  );
+}
+
+/**
+ * Une formation en cours, dans une carte en verre posée sur le ciel de la grande photo : on voit le verre dès l'arrivée
+ * sur la page (demande du 2 décembre 2026). Inventée, donc jamais lue ; cachée sur téléphone, où elle couvrirait les
+ * visages.
+ */
+function CarteVerreFormation() {
+  return (
+    <div aria-hidden="true" data-illustration="formation" className="verre verre-clair absolute top-3 right-3 flex w-[244px] flex-col gap-2 rounded-[20px] px-3 py-2.5 max-lg:hidden">
+      <div className="flex items-center gap-2.5">
+        <span className="flex size-8 flex-none items-center justify-center rounded-[10px] bg-bleu text-white">
+          <Icon icon={Mortarboard01Icon} size={16} />
+        </span>
+        <span className="flex min-w-0 flex-col">
+          <span className="text-[13px] leading-4 font-semibold text-nuit">Maîtriser Microsoft Excel</span>
+          <span className="text-[11px] leading-4 text-nuit/80">Leçon 9 sur 14</span>
+        </span>
+      </div>
+      <span className="flex items-center gap-2">
+        <span className="block h-1.5 flex-1 overflow-hidden rounded-full bg-nuit/12">
+          <span className="block h-full w-[68%] rounded-full bg-bleu" />
+        </span>
+        <span className="text-[11px] leading-4 font-semibold text-nuit">68 %</span>
+      </span>
+    </div>
   );
 }
 
@@ -67,6 +97,7 @@ export function HeroLanding() {
         <div className="relative col-span-2 overflow-hidden rounded-[26px] bg-[#C9CEDF] max-sm:rounded-[22px]">
           <Photo fichier="amis-cotonou.jpg" position="30% 78%" sizes="(max-width: 1024px) 100vw, 640px" prioritaire />
           <EtiquetteVerre>En parallèle de vos études</EtiquetteVerre>
+          <CarteVerreFormation />
         </div>
         <div className="relative overflow-hidden rounded-[22px] bg-[#C9CEDF] max-sm:rounded-[18px]">
           <Photo fichier="amphi-cours.jpg" position="50% 55%" sizes="(max-width: 1024px) 50vw, 320px" />

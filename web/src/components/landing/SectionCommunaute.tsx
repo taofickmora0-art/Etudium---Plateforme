@@ -5,8 +5,11 @@ import {
   BubbleChatIcon,
   Certificate01Icon,
   ChartLineData01Icon,
+  LaptopIcon,
+  Mortarboard01Icon,
   PencilEdit02Icon,
   PlayIcon,
+  Rocket01Icon,
   Video01Icon,
 } from "@hugeicons/core-free-icons";
 import { Icon, type IconSvgElement } from "@/components/ui/Icon";
@@ -39,7 +42,7 @@ function ConversationIllustree() {
         { initiales: "KD", fond: "bg-[#C7CCFF]", texte: "Quelqu’un a un modèle de page de garde pour le mémoire ?", nom: "Koffi D." },
         { initiales: "AM", fond: "bg-[#FDD9BF]", texte: "Oui, il est dans les ressources de la leçon 2.", nom: "Awa M." },
       ].map((bulle) => (
-        <div key={bulle.initiales} className="verre verre-clair flex max-w-[330px] items-start gap-2.5 self-start rounded-[20px_20px_20px_6px] py-2.5 pr-3.5 pl-2.5">
+        <div key={bulle.initiales} className="verre verre-clair flex items-start gap-2.5 self-start rounded-[20px_20px_20px_6px] py-2.5 pr-3.5 pl-2.5">
           <span className={cn("flex size-8 flex-none items-center justify-center rounded-full text-[11px] font-bold text-nuit", bulle.fond)}>{bulle.initiales}</span>
           <span className="flex flex-col">
             <span className="text-[11.5px] leading-4 font-semibold text-ardoise-fonce">{bulle.nom}</span>
@@ -47,7 +50,7 @@ function ConversationIllustree() {
           </span>
         </div>
       ))}
-      <div className="flex items-center gap-2.5 self-end rounded-[20px_20px_6px_20px] bg-bleu py-2 pr-3.5 pl-2 text-white">
+      <div className="relative flex items-center gap-2.5 self-start rounded-[20px_20px_20px_6px] bg-bleu py-2 pr-3.5 pl-2 text-white">
         <span className="flex size-8 items-center justify-center rounded-full bg-white text-bleu">
           <Icon icon={PlayIcon} size={13} />
         </span>
@@ -62,12 +65,56 @@ function ConversationIllustree() {
   );
 }
 
+/** Les livres dessinés de la bibliothèque : de vraies couvertures, aux couleurs des parcours (demande du 2 décembre 2026). */
+const LIVRES = [
+  { titre: "Réussir son mémoire", genre: "Guide", icone: Mortarboard01Icon, couverture: "bg-bleu text-white", hauteur: "h-[136px]" },
+  { titre: "Excel pas à pas", genre: "Manuel", icone: ChartLineData01Icon, couverture: "bg-bleu-pale text-bleu", hauteur: "h-[150px]" },
+  { titre: "Vivre du freelance", genre: "Guide", icone: LaptopIcon, couverture: "bg-digital-fonce text-white", hauteur: "h-[130px]" },
+  { titre: "Créer son entreprise", genre: "Livre", icone: Rocket01Icon, couverture: "bg-business-vif text-nuit", hauteur: "h-[144px]" },
+];
+
+/**
+ * Une étagère de quatre livres, dessinés pour qu'on les reconnaisse : la tranche, l'épaisseur des pages, le genre, le
+ * titre et une icône sur la couverture. Décorative, jamais lue.
+ */
+function EtagereIllustree() {
+  return (
+    <div aria-hidden="true" data-illustration="bibliotheque" className="relative mt-3 flex items-end gap-3.5 px-1 pb-2.5 max-sm:gap-2">
+      {LIVRES.map((livre) => (
+        <span key={livre.titre} className={cn("relative block w-[100px] flex-none max-sm:w-[calc((100%-24px)/4)] max-sm:flex-1", livre.hauteur)}>
+          {/* L'épaisseur des pages, derrière la couverture. */}
+          <span className="absolute top-1 -right-1 bottom-0 left-2 rounded-[2px_6px_6px_2px] bg-[#E9ECF4] shadow-[inset_-2px_0_0_#D6DBE7]" />
+          <span
+            className={cn(
+              "absolute inset-0 flex flex-col overflow-hidden rounded-[3px_8px_8px_3px] py-2.5 pr-2 pl-[15px] shadow-[0_12px_20px_-10px_rgba(10,14,51,0.5)] max-sm:pl-3",
+              livre.couverture,
+            )}
+          >
+            {/* La tranche (le dos du livre) et son pli. */}
+            <span className="absolute inset-y-0 left-0 w-[7px] bg-black/20 max-sm:w-[5px]" />
+            <span className="absolute inset-y-0 left-[7px] w-px bg-white/35 max-sm:left-[5px]" />
+            <span className="text-[8.5px] leading-3 font-semibold tracking-[0.08em] uppercase opacity-75">{livre.genre}</span>
+            <span className="mt-1 text-[11.5px] leading-[14px] font-bold break-words hyphens-auto max-sm:text-[10px] max-sm:leading-3">{livre.titre}</span>
+            <span className="mt-auto flex items-center justify-between gap-1">
+              <Icon icon={livre.icone} size={18} />
+              <span className="text-[7.5px] font-semibold tracking-[0.04em] uppercase opacity-70 max-sm:hidden">Étudium</span>
+            </span>
+          </span>
+        </span>
+      ))}
+      {/* L'étagère. */}
+      <span className="absolute inset-x-0 bottom-0 h-2.5 rounded-full bg-[#E3E6F0] shadow-[inset_0_-2px_0_#D2D8E6]" />
+    </div>
+  );
+}
+
 /** Les icônes des quatre atouts de l'accompagnement (§10), dans l'ordre des textes. */
 const ICONES_ATOUTS: IconSvgElement[] = [Video01Icon, PencilEdit02Icon, BubbleChatIcon, ChartLineData01Icon];
 
 /**
  * Vous n'apprenez jamais seul (NdLanding §10 et §11), cible de « Communauté » dans l'en-tête : la communauté par parcours
- * sur une photo d'étudiantes en discussion, les lives et leurs replays, la bibliothèque, les certificats, puis les quatre
+ * (une étudiante qui écrit sur son téléphone), les lives et leurs replays (une étudiante en session devant son
+ * ordinateur), la bibliothèque, les certificats, puis les quatre
  * atouts de l'accompagnement sur une bande nuit. « Voir la communauté » mène à l'Accueil, qui est la communauté.
  */
 export function SectionCommunaute() {
@@ -87,32 +134,45 @@ export function SectionCommunaute() {
         />
       </div>
 
+      {/*
+        La communauté et les lives se vivent en ligne (demande du 2 décembre 2026) : une étudiante qui écrit sur son téléphone,
+        une autre en session devant son ordinateur. La photo en haut de la carte, le texte dessous : rien ne cache le
+        téléphone ni l'ordinateur, sur ordinateur comme sur téléphone.
+      */}
       <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-5 max-lg:grid-cols-1 max-sm:gap-3">
-        <div {...apparition(0)} className="relative flex min-h-[480px] flex-col justify-between gap-6 overflow-hidden rounded-[28px] bg-[#C9CEDF] p-4 max-sm:min-h-[420px] max-sm:justify-end max-sm:rounded-[24px] max-sm:p-2.5">
-          <Photo fichier="etudiantes-discussion.jpg" position="50% 35%" sizes="(max-width: 1024px) 100vw, 720px" />
-          <div className="verre verre-sombre flex max-w-[350px] flex-col gap-2.5 rounded-[22px] p-[18px] max-sm:rounded-[18px] max-sm:p-4">
-            <h3 className="m-0 text-[21px] leading-[27px] font-bold tracking-[-0.02em] text-white max-sm:text-lg max-sm:leading-6">Une communauté par parcours</h3>
-            <p className="m-0 text-sm leading-[21px] text-pretty text-white/88 max-sm:text-[13px] max-sm:leading-5">
+        <div {...apparition(0)} className={cn(CARTE_CAMPUS, "flex flex-col p-3")}>
+          <div className="relative h-[320px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-sm:h-[250px] max-sm:rounded-[18px]">
+            <Photo fichier="communaute-telephone.jpg" position="50% 45%" sizes="(max-width: 1024px) 100vw, 740px" />
+            <div className="absolute top-3 left-3 max-w-[300px] max-sm:hidden">
+              <ConversationIllustree />
+            </div>
+          </div>
+          <div className="flex flex-col gap-2.5 px-3 pt-5 pb-3 max-sm:px-2 max-sm:pt-4 max-sm:pb-2">
+            <h3 className="m-0 text-[22px] leading-7 font-bold tracking-[-0.02em] text-nuit max-sm:text-lg max-sm:leading-6">Une communauté par parcours</h3>
+            <p className="m-0 text-[15px] leading-[23px] text-pretty text-ardoise max-sm:text-sm max-sm:leading-[22px]">
               Posez vos questions, partagez vos réussites et entraidez-vous. Un espace général ouvert à tous, et un espace privé pour chaque parcours.
             </p>
-            <LienCarte href="/accueil" sombre>
-              Voir la communauté
-            </LienCarte>
-          </div>
-          {/* Sur téléphone, les bulles cacheraient les visages : la photo et le panneau suffisent. */}
-          <div className="self-end max-sm:hidden">
-            <ConversationIllustree />
+            <LienCarte href="/accueil">Voir la communauté</LienCarte>
           </div>
         </div>
 
-        <div {...apparition(1)} className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#C9CEDF] p-4 max-sm:min-h-[380px] max-sm:rounded-[24px] max-sm:p-2.5">
-          <Photo fichier="etudiants-bibliotheque.jpg" position="55% 40%" sizes="(max-width: 1024px) 100vw, 520px" />
-          <span aria-hidden="true" className="verre verre-clair absolute top-1/2 left-1/2 flex size-[76px] -translate-x-1/2 -translate-y-[85%] items-center justify-center rounded-full text-nuit max-sm:size-16">
-            <Icon icon={PlayIcon} size={26} />
-          </span>
-          <div className="verre verre-sombre flex flex-col gap-2 rounded-[22px] p-[18px] max-sm:rounded-[18px] max-sm:p-4">
-            <h3 className="m-0 text-[21px] leading-[27px] font-bold tracking-[-0.02em] text-white max-sm:text-lg max-sm:leading-6">Les lives et leurs replays</h3>
-            <p className="m-0 text-sm leading-[21px] text-pretty text-white/88 max-sm:text-[13px] max-sm:leading-5">
+        <div {...apparition(1)} className={cn(CARTE_CAMPUS, "flex flex-col p-3")}>
+          <div className="relative h-[320px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-sm:h-[250px] max-sm:rounded-[18px]">
+            <Photo fichier="live-ordinateur.jpg" position="72% 40%" sizes="(max-width: 1024px) 100vw, 540px" />
+            <span
+              aria-hidden="true"
+              className="verre verre-sombre absolute top-3 left-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] leading-4 font-semibold text-white max-sm:text-[11.5px]"
+            >
+              <span className="size-2 rounded-full bg-[#F87171]" />
+              Live · samedi · 15 h 00
+            </span>
+            <span aria-hidden="true" className="verre verre-clair absolute top-3 right-3 flex size-12 items-center justify-center rounded-full text-nuit max-sm:size-10">
+              <Icon icon={PlayIcon} size={20} />
+            </span>
+          </div>
+          <div className="flex flex-col gap-2.5 px-3 pt-5 pb-3 max-sm:px-2 max-sm:pt-4 max-sm:pb-2">
+            <h3 className="m-0 text-[22px] leading-7 font-bold tracking-[-0.02em] text-nuit max-sm:text-lg max-sm:leading-6">Les lives et leurs replays</h3>
+            <p className="m-0 text-[15px] leading-[23px] text-pretty text-ardoise max-sm:text-sm max-sm:leading-[22px]">
               Avec Google Meet ou Zoom, programmés dans votre tableau de bord. Le replay reste ensuite dans l’espace de la communauté.
             </p>
           </div>
@@ -126,18 +186,7 @@ export function SectionCommunaute() {
           </span>
           <h3 className="m-0 text-[22px] leading-7 font-bold tracking-[-0.02em] text-nuit max-sm:text-lg max-sm:leading-6">Une bibliothèque numérique</h3>
           <p className="m-0 text-[15px] leading-[23px] text-ardoise max-sm:text-sm max-sm:leading-[22px]">Des livres et des guides à lire en ligne, classés par parcours.</p>
-          <div aria-hidden="true" className="mt-2 flex items-end gap-3 max-sm:gap-2">
-            {[
-              { titre: "Méthodo du mémoire", fond: "bg-bleu text-white", h: "h-[118px]" },
-              { titre: "Excel pas à pas", fond: "bg-bleu-pale text-bleu", h: "h-[130px]" },
-              { titre: "Le guide du freelance", fond: "bg-digital-fonce text-white", h: "h-[112px]" },
-              { titre: "Créer son entreprise", fond: "bg-nuit text-white", h: "h-[124px]" },
-            ].map((livre) => (
-              <span key={livre.titre} className={cn("flex w-[84px] items-end rounded-[10px] p-2.5 text-[11px] leading-[14px] font-bold max-sm:w-[22%] max-sm:text-[10px]", livre.fond, livre.h)}>
-                {livre.titre}
-              </span>
-            ))}
-          </div>
+          <EtagereIllustree />
           <div className="mt-2">
             <LienCarte href="/bibliotheque">Voir la bibliothèque</LienCarte>
           </div>

@@ -87,7 +87,13 @@ describe("La page d'accueil « Étudium Campus »", () => {
     expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
     const photos = container.querySelector('[data-photos="hero"]') as HTMLElement;
     expect(photos.querySelectorAll("img")).toHaveLength(3);
-    expect([...photos.querySelectorAll(".verre")].map((e) => e.textContent)).toEqual(["En parallèle de vos études", "Pendant", "Après"]);
+    expect([...photos.querySelectorAll("[data-etiquette]")].map((e) => e.textContent)).toEqual(["En parallèle de vos études", "Pendant", "Après"]);
+    for (const e of photos.querySelectorAll("[data-etiquette]")) expect(e).toHaveClass("verre");
+    // Une formation en cours, en verre sur la grande photo : dessinée, donc jamais lue ni cliquable.
+    const carte = photos.querySelector('[data-illustration="formation"]');
+    expect(carte).toHaveAttribute("aria-hidden", "true");
+    expect(carte).toHaveClass("verre");
+    expect(carte?.querySelector("a, button, [tabindex]")).toBeNull();
     // La première photo, en haut de page, est chargée tout de suite.
     expect(photos.querySelector("img")).toHaveAttribute("loading", "eager");
   });
@@ -141,7 +147,7 @@ describe("La page d'accueil « Étudium Campus »", () => {
 
   it("les illustrations inventées (téléphone, conversation, certificat) ne sont pas lues et ne contiennent ni lien ni bouton", () => {
     toutesLesSections();
-    for (const texte of ["Bonjour, Aïcha", "Koffi D.", "ET-2026-EXC-4821"]) {
+    for (const texte of ["Bonjour, Aïcha", "Koffi D.", "ET-2026-EXC-4821", "Leçon 9 sur 14"]) {
       const illustration = masque(texte);
       expect(illustration, texte).not.toBeNull();
       expect(illustration?.querySelector("a, button, [tabindex]"), texte).toBeNull();
