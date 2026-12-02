@@ -17,8 +17,7 @@ describe("Corrections de la relecture de la coque", () => {
     render(<AppShell>Contenu</AppShell>);
     expect(screen.getByRole("main")).not.toHaveClass("overflow-y-auto");
     // L'en-tête reste collé en haut, sur téléphone comme sur ordinateur (demande du 31 octobre 2026).
-    // Son fond, translucide et flouté depuis le 1er décembre 2026 (fond rayé), cache ce qui défile dessous.
-    expect(screen.getByRole("banner")).toHaveClass("sticky", "top-0", "bg-page/80", "backdrop-blur-md");
+    expect(screen.getByRole("banner")).toHaveClass("sticky", "top-0", "bg-page");
     expect(screen.getByRole("banner")).toHaveAttribute("data-entete-app");
     expect(screen.getByRole("navigation", { name: "Navigation" }).parentElement).toHaveClass("sticky", "bottom-0");
   });

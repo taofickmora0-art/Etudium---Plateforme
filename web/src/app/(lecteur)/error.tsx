@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
  */
 export default function LecteurError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
-    <main id="contenu" className="trame-diagonale flex min-h-dvh items-center justify-center bg-page p-4">
+    <main id="contenu" className="flex min-h-dvh items-center justify-center bg-page p-4">
       <EmptyState
         icon={Alert02Icon}
         title="Une erreur est survenue"

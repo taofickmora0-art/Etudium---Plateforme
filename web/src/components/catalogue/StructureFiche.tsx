@@ -1,4 +1,3 @@
-import { OMBRE_CARTE } from "@/components/ui/Doux";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight01Icon, BookOpen01Icon, StarIcon } from "@hugeicons/core-free-icons";
@@ -23,8 +22,12 @@ import { TagFormateur } from "@/components/formateurs/TagFormateur";
 // §5) : en haut, le fil et un seul bouton ; à gauche, le titre, « Contenus du cours » et la suite ; à droite, le
 // formateur, l'accès et « Inclus dans la formation ». La couverture n'y est plus (elle reste sur la carte du catalogue).
 
-export const CARTE_FICHE = `box-border flex min-w-0 flex-col rounded-carte border border-bordure-carte bg-panneau p-5 max-sm:p-4 ${OMBRE_CARTE}`;
-const TITRE_SECTION = "m-0 text-xl leading-7 font-semibold text-encre max-sm:text-lg max-sm:leading-[26px]";
+// L'ombre douce des cartes, pour un visiteur seulement : dans l'espace membre, la fiche ne change pas.
+export const CARTE_FICHE = "box-border flex min-w-0 flex-col rounded-carte border border-bordure-carte bg-panneau p-5 max-sm:p-4 in-[.cadre-public]:shadow-[0_1px_2px_rgba(20,20,30,0.03),0_16px_32px_-26px_rgba(11,24,201,0.4)]";
+// Pour un visiteur (cadre public), les titres prennent le style de la page d'accueil (gras, bleu nuit, 2 décembre 2026) ;
+// dans l'espace membre, ils ne changent pas.
+const TITRES_PUBLICS = "in-[.cadre-public]:font-bold in-[.cadre-public]:tracking-[-0.025em] in-[.cadre-public]:text-nuit";
+const TITRE_SECTION = `m-0 text-xl leading-7 font-semibold text-encre max-sm:text-lg max-sm:leading-[26px] ${TITRES_PUBLICS}`;
 export const TITRE_CARTE = "m-0 text-base leading-6 font-semibold text-encre max-sm:text-[15px] max-sm:leading-[22px]";
 
 /** Le bouton du haut : plus petit sur téléphone, où il passe en pleine largeur sous le fil. */
@@ -59,7 +62,9 @@ export function TitreFiche({ fiche, note, nbAvis }: { fiche: FicheFormation; not
   }[];
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
-      <Heading level="page">{fiche.titre}</Heading>
+      <Heading level="page" className={TITRES_PUBLICS}>
+        {fiche.titre}
+      </Heading>
       {fiche.modules.length > 0 && <p className="m-0 text-[15px] leading-[22px] font-medium text-texte max-sm:text-sm max-sm:leading-5">{resumeProgramme(fiche)}</p>}
       {(fiche.description || fiche.resume) && <Lead className="text-discret">{fiche.description || fiche.resume}</Lead>}
       <div className="mt-1 flex flex-wrap items-center gap-3">

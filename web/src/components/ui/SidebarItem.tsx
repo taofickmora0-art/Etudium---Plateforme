@@ -29,7 +29,7 @@ export function SidebarItem({ href, icon, label, active = false, tag, fin, pasti
       className={cn(
         // menu-lateral-* : la barre réduite n'en garde qu'un carré d'icône (globals.css).
         "menu-lateral-entree focus-etudium flex h-12 items-center gap-2.5 rounded-bouton px-3 text-base font-medium no-underline transition-colors",
-        active ? "bg-panneau text-bleu shadow-[0_1px_2px_rgba(20,20,30,0.05),0_12px_24px_-16px_rgba(11,24,201,0.5)]" : "text-texte hover:bg-white/60",
+        active ? "bg-panneau text-bleu shadow-pastille" : "text-texte hover:bg-white/55",
       )}
     >
       <span className="relative flex flex-none">

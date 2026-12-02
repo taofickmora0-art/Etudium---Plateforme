@@ -74,6 +74,15 @@ describe("Les animations d'entrée de la page d'accueil", () => {
     expect(surveilles.has(tardive)).toBe(true);
   });
 
+  it("en quittant la page d'accueil (démontage), la page suivante n'est plus cachée : la classe et la marque s'en vont", () => {
+    vi.stubGlobal("IntersectionObserver", FauxObservateur);
+    const { unmount } = render(<Apparitions />);
+    expect(document.documentElement).toHaveClass("apparitions");
+    unmount();
+    expect(document.documentElement).not.toHaveClass("apparitions");
+    expect(document.documentElement).not.toHaveAttribute("data-apparitions-pretes");
+  });
+
   it("sans observateur (vieux navigateur), tout est visible tout de suite", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     const { container } = render(

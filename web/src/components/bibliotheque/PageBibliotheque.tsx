@@ -1,10 +1,7 @@
 "use client";
 
 import { PANNEAU_DOUX } from "@/components/ui/Doux";
-import { BookOpen01Icon, Notebook01Icon } from "@hugeicons/core-free-icons";
-import { Pastille } from "@/components/landing/BlocsLanding";
-import { CARTE_DOUCE, TEINTES_CARTE } from "@/components/ui/Doux";
-import { TuileVolume } from "@/components/ui/TuileVolume";
+import { BandeauPublic } from "@/components/site/BandeauPublic";
 import { useId, useMemo, useState } from "react";
 import { LibraryIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/Button";
@@ -43,26 +40,23 @@ const compteur = (n: number) => `${n} ${n > 1 ? "livres" : "livre"}`;
 const RANGEE_MAX = 6;
 
 /**
- * L'en-tête du visiteur, comme celui du catalogue public des formations : carte douce à dégradé violet, deux livres en
- * tuiles (style clair de la page d'accueil, 1er décembre 2026).
+ * L'en-tête du visiteur, comme celui du catalogue public des formations (style de la page d'accueil, 2 décembre 2026) :
+ * le titre, son mot clé au surligneur bleu, et un étudiant qui lit en bibliothèque.
  */
 function HerosBibliotheque() {
   return (
-    <section className={cn(CARTE_DOUCE, TEINTES_CARTE.violet, "overflow-hidden p-[clamp(24px,4.5vw,56px)]")}>
-      <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
-        <div className="flex max-w-[800px] min-w-0 flex-[1_1_420px] flex-col gap-4 max-sm:gap-3">
-          <Pastille ton="violet">Bibliothèque</Pastille>
-          <h1 className="m-0 text-[clamp(28px,3.5vw,44px)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-titre">La bibliothèque Étudium</h1>
-          <p className="m-0 max-w-[640px] text-[17px] leading-[27px] text-pretty text-ardoise max-sm:text-[15px] max-sm:leading-6">
-            {SOUS_TITRE} Les fiches sont ouvertes à tous ; la lecture demande un compte.
-          </p>
-        </div>
-        <div aria-hidden="true" className="flex flex-none items-center px-3 py-2">
-          <TuileVolume icon={BookOpen01Icon} teinte="violet" className="size-[76px] -rotate-8 max-sm:size-16" />
-          <TuileVolume icon={Notebook01Icon} teinte="orange" className="z-10 -ml-3 size-[76px] rotate-6 max-sm:size-16" />
-        </div>
-      </div>
-    </section>
+    <BandeauPublic
+      surtitre="Bibliothèque"
+      titre={
+        <>
+          La bibliothèque <span className="surligneur">Étudium</span>
+        </>
+      }
+      chapeau={`${SOUS_TITRE} Les fiches sont ouvertes à tous ; la lecture demande un compte.`}
+      photo="etudiant-bibliotheque.jpg"
+      position="62% 35%"
+      etiquette="Lire en ligne"
+    />
   );
 }
 

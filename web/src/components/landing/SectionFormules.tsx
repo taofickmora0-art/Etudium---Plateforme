@@ -44,7 +44,8 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
         chapeau="Vous renouvelez quand vous voulez. Vos formations et vos certificats restent sur votre compte."
         centre
       />
-      <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-5 max-sm:mt-7 max-sm:gap-3">
+      {/* Trois colonnes dès la tablette, une au téléphone : jamais deux cartes puis une seule. */}
+      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 max-lg:gap-3 max-sm:mt-7">
         {FORMULES.map((formule, rang) => {
           const code = formule.nom.toLowerCase();
           const enBase = formules.find((f) => f.code === code);
@@ -59,7 +60,7 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
               {...animation}
               style={{ ...style, background: fondCarte(enAvant) }}
               className={cn(
-                "relative box-border flex min-w-0 flex-col rounded-[24px] p-7 max-sm:p-5",
+                "relative box-border flex min-w-0 flex-col rounded-[24px] p-7 max-lg:p-5",
                 enAvant
                   ? "border-[2.5px] border-transparent shadow-[0_1px_2px_rgba(20,20,30,0.04),0_30px_60px_-28px_rgba(11,24,201,0.6)]"
                   : "border-2 border-transparent shadow-[0_1px_2px_rgba(20,20,30,0.04),0_24px_46px_-30px_rgba(11,24,201,0.4)]",
@@ -79,7 +80,7 @@ export function SectionFormules({ formules }: { formules: Formule[] }) {
                   <span className="text-base leading-6 font-medium text-titre">{PRIX_A_VENIR}</span>
                 ) : (
                   <p className="m-0 flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-[44px] leading-[48px] font-semibold tracking-[-0.03em] text-titre max-sm:text-[34px] max-sm:leading-10">
+                    <span className="text-[44px] leading-[48px] font-semibold tracking-[-0.03em] text-titre max-lg:text-[30px] max-lg:leading-10 max-sm:text-[34px]">
                       {montantFcfa(prix)}
                     </span>
                     <span className="text-sm leading-[22px] text-discret">{`pour ${dureeAbonnement(enBase?.dureeMois ?? 3)}`}</span>

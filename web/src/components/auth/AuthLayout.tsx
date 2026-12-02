@@ -16,12 +16,12 @@ type AuthLayoutProps = {
 
 /**
  * Mise en page des écrans de compte (NdConnexion) : sur ordinateur, bannière à gauche et formulaire dans un panneau
- * blanc ; sur téléphone (NdMobConnexion), en-tête compact et panneau blanc arrondi en haut. Au style clair de la page
- * d'accueil depuis le 1er décembre 2026 : fond rayé, logo et retour en pilules, panneaux doux.
+ * blanc ; sur téléphone (NdMobConnexion), en-tête compact et panneau blanc arrondi en haut. Au style de la page
+ * d'accueil depuis le 2 décembre 2026 : fond uni, logo et retour en pilules, bannière sur photo avec du verre.
  */
 export function AuthLayout({ aside, back, children }: AuthLayoutProps) {
   return (
-    <div className="trame-diagonale flex min-h-dvh flex-col bg-page lg:px-5 lg:pb-5">
+    <div className="flex min-h-dvh flex-col bg-[#EEF0F6] lg:px-5 lg:pb-5">
       <header className="flex flex-none items-center justify-between gap-3 px-4 py-3 lg:flex-wrap lg:py-5 lg:pr-1 lg:pl-0">
         <div className="flex min-w-0 items-center gap-2">
           <Link
@@ -46,7 +46,7 @@ export function AuthLayout({ aside, back, children }: AuthLayoutProps) {
         <AuthAside variant={aside} />
         <main
           className={cn(
-            "mx-2 box-border flex min-w-0 flex-[1_1_400px] justify-center rounded-t-panneau px-4 py-5 lg:mx-0 lg:items-center lg:rounded-panneau lg:p-[clamp(24px,4vw,56px)]",
+            "mx-2 box-border flex min-w-0 flex-[1_1_400px] justify-center rounded-t-[28px] px-4 py-5 lg:mx-0 lg:items-center lg:rounded-[36px] lg:p-[clamp(24px,4vw,56px)]",
             PANNEAU_DOUX,
           )}
         >
@@ -85,7 +85,7 @@ export function AuthHeading({ title, children, icon, iconTone = "information", i
       )}
       {illustration}
       <div>
-        <h1 className="m-0 text-[32px] leading-[38px] font-semibold tracking-[-0.03em] text-balance text-titre">{title}</h1>
+        <h1 className="m-0 text-[32px] leading-[38px] font-bold tracking-[-0.035em] text-balance text-nuit">{title}</h1>
         {children && <p className="mt-2.5 mb-0 text-[15px] leading-6 text-pretty text-discret">{children}</p>}
       </div>
     </>

@@ -1,5 +1,3 @@
-import { PANNEAU_DOUX } from "@/components/ui/Doux";
-import { cn } from "@/lib/cn";
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
@@ -38,7 +36,7 @@ type Props = {
  */
 export function CadreLecon({ connecte, espace, titreFormation, retour, programme, haut, barre, tiroir, children }: Props) {
   const cadre = (
-    <div className="trame-diagonale flex min-h-dvh flex-col bg-page lg:h-dvh lg:px-5 lg:pb-5">
+    <div className="flex min-h-dvh flex-col bg-page lg:h-dvh lg:px-5 lg:pb-5">
       <a
         href="#contenu"
         className="focus-etudium sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-champ focus:bg-panneau focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-bleu focus:shadow-menu"
@@ -56,10 +54,10 @@ export function CadreLecon({ connecte, espace, titreFormation, retour, programme
             }
           />
         ) : (
-          <EnTetePublic flottant />
+          <EnTetePublic />
         )}
       </div>
-      <header className="sticky top-0 z-30 flex flex-none items-center gap-2 bg-page/80 px-4 py-3 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-30 flex flex-none items-center gap-2 bg-page px-4 py-3 lg:hidden">
         <Link
           href={retour}
           aria-label="Retour"
@@ -70,18 +68,14 @@ export function CadreLecon({ connecte, espace, titreFormation, retour, programme
         <span className="min-w-0 flex-1 truncate text-lg leading-[26px] font-semibold text-encre max-sm:text-base max-sm:leading-6">{titreFormation}</span>
         {tiroir}
       </header>
-      {/* Le style clair de la page d'accueil (1er décembre 2026) : cadre blanc translucide, panneau doux. */}
-      <div className="flex flex-1 lg:min-h-0 lg:items-stretch lg:rounded-coque lg:border lg:border-white/80 lg:bg-white/45 lg:backdrop-blur-[2px]">
+      <div className="flex flex-1 lg:min-h-0 lg:items-stretch lg:rounded-coque lg:bg-coque">
         <nav aria-label="Programme de la formation" className="programme-lecon box-border hidden min-h-0 min-w-0 flex-[0_1_337px] flex-col gap-3 pt-5 pr-[18px] pb-5 pl-5 lg:flex">
           {programme}
         </nav>
         <main
           id="contenu"
           tabIndex={-1}
-          className={cn(
-            "panneau-lecon mx-2 flex min-w-0 flex-1 flex-col rounded-t-panneau px-4 pt-5 outline-none lg:mt-[15px] lg:mr-5 lg:mb-5 lg:ml-0 lg:overflow-y-auto lg:rounded-panneau lg:p-8",
-            PANNEAU_DOUX,
-          )}
+          className="panneau-lecon mx-2 flex min-w-0 flex-1 flex-col rounded-t-panneau bg-panneau px-4 pt-5 outline-none lg:mt-[15px] lg:mr-5 lg:mb-5 lg:ml-0 lg:overflow-y-auto lg:rounded-panneau lg:p-8"
         >
           {haut}
           <div className="flex-1 pb-5 lg:pb-0">{children}</div>

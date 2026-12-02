@@ -50,7 +50,7 @@ describe("Fiche d'une formation, pour un visiteur", () => {
     for (const lien of liens) expect(within(lien).getByText("Aperçu")).toBeInTheDocument();
     expect(within(programme).queryByRole("link", { name: /Les formules essentielles/ })).toBeNull();
     expect(screen.getByText("2 modules • 12 leçons • 2 h 20")).toBeInTheDocument();
-    expect(screen.getByText("Commencez gratuitement dès aujourd’hui")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Votre parcours commence aujourd’hui." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Découvrir les formations" })).toHaveAttribute("href", "/formations");
   });
 
@@ -123,11 +123,12 @@ describe("Fiche d'une formation, pour un compte connecté", () => {
   it("sur petit écran, rien ne déborde : boutons qui passent à la ligne, illustrations masquées", () => {
     render(<FichePublique fiche={EXCEL} />);
     for (const lien of screen.getAllByRole("link", { name: "Créer mon compte gratuit" })) expect(lien.className).not.toMatch(/(^|s)whitespace-nowrap/);
-    // L'appel final, carte claire depuis le 1er décembre 2026 : ses tuiles sont posées par-dessus (elles ne prennent
-    // pas de place) dans une carte qui coupe ce qui dépasse.
-    const bande = screen.getByText("Commencez gratuitement dès aujourd’hui").closest("section")!;
+    // L'appel final, celui de la page d'accueil depuis le 2 décembre 2026 : une photo et un panneau en verre, dans une
+    // section qui coupe ce qui dépasse.
+    const bande = screen.getByRole("heading", { level: 2, name: "Votre parcours commence aujourd’hui." }).closest("section")!;
     expect(bande).toHaveClass("overflow-hidden");
-    expect(bande.querySelector('[data-decor="appel"]')).toHaveAttribute("aria-hidden", "true");
+    expect(bande.querySelector(".verre")).not.toBeNull();
+    expect(bande.querySelector("img")).toHaveAttribute("alt", "");
   });
 });
 

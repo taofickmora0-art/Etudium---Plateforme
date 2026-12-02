@@ -5,8 +5,8 @@ import { Photo } from "./Photo";
 
 /**
  * L'appel final de la page d'accueil (style « Étudium Campus », 2 décembre 2026) : la photo d'un étudiant heureux, et
- * dessus, à gauche (son visage reste visible), un panneau en verre clair avec le titre, l'inscription et le catalogue. Les fiches et le catalogue gardent leur
- * propre appel final (`AppelFinalLanding`).
+ * dessus, à gauche (son visage reste visible), un panneau en verre clair avec le titre, l'inscription et le catalogue.
+ * Aussi en bas des fiches publiques des formations.
  */
 export function AppelCampus() {
   return (

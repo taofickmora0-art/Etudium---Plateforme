@@ -76,21 +76,22 @@ export function SectionMoments() {
           </Link>
         </div>
       </div>
-      <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 max-sm:mt-7 max-sm:gap-3">
+      {/* Trois colonnes dès la tablette, une au téléphone : jamais deux cartes puis une seule. */}
+      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 max-lg:gap-3 max-sm:mt-7">
         {MOMENTS.map((moment, i) => (
           <article
             key={moment.quand}
             {...apparition(i)}
             className={cn(CARTE_CAMPUS, "flex flex-col p-3", i === 1 && "bg-bleu")}
           >
-            <div className="relative h-[300px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-sm:h-[210px] max-sm:rounded-[18px]">
+            <div className="relative h-[300px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-lg:h-[220px] max-sm:h-[210px] max-sm:rounded-[18px]">
               <Photo fichier={PHOTOS_MOMENTS[i].fichier} position={PHOTOS_MOMENTS[i].position} sizes="(max-width: 640px) 100vw, 420px" />
               <span className="verre verre-clair absolute top-3 left-3 rounded-full px-3.5 py-2 text-[12.5px] leading-4 font-semibold tracking-[0.04em] text-nuit uppercase max-sm:text-[11px]">
                 {moment.quand}
               </span>
             </div>
             <div className="flex flex-col gap-2.5 px-3 pt-5 pb-3 max-sm:px-2 max-sm:pt-4 max-sm:pb-2">
-              <h3 className={cn("m-0 text-2xl leading-[30px] font-bold tracking-[-0.025em] max-sm:text-xl max-sm:leading-[26px]", i === 1 ? "text-white" : "text-nuit")}>
+              <h3 className={cn("m-0 text-2xl leading-[30px] font-bold tracking-[-0.025em] max-lg:text-xl max-lg:leading-[26px]", i === 1 ? "text-white" : "text-nuit")}>
                 {moment.titre}
               </h3>
               <p className={cn("m-0 text-[15px] leading-6 text-pretty max-sm:text-sm max-sm:leading-[22px]", i === 1 ? "text-white/85" : "text-ardoise")}>{moment.texte}</p>

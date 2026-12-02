@@ -1,6 +1,6 @@
 import { Clock01Icon, AssignmentsIcon, PlayCircleIcon, Quiz01Icon, SmartPhone01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Avatar } from "@/components/ui/Avatar";
-import { AppelFinalLanding } from "@/components/landing/AppelFinalLanding";
+import { AppelCampus } from "@/components/landing/AppelCampus";
 import { Icon, type IconSvgElement } from "@/components/ui/Icon";
 import { dureeLisible, leconsApercu, nombreDExercices, nombreDeLecons, nombreDeQuiz } from "@/lib/catalogue/regles";
 import type { FicheFormation, FormateurFiche } from "@/lib/catalogue/types";
@@ -92,9 +92,9 @@ export function AvisVides({ variante, phrase = true }: { variante: "public" | "c
 }
 
 /**
- * L'appel final des pages publiques (fiches) : la même carte claire que la page d'accueil depuis le 1er décembre 2026
- * (titre, inscription, catalogue, tuiles en volume), au lieu de la bande bleue.
+ * L'appel final des pages publiques (fiches) : le même que la page d'accueil depuis le 2 décembre 2026 (une photo
+ * d'étudiant, un panneau en verre avec le titre, l'inscription et le catalogue).
  */
 export function BandeAppelAction() {
-  return <AppelFinalLanding />;
+  return <AppelCampus />;
 }

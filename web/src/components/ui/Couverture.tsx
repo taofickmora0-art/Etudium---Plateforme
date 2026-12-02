@@ -1,15 +1,14 @@
 import Image from "next/image";
 import { Book02Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/cn";
-import type { Parcours } from "./CourseIllustration";
+import { CourseIllustration, type Parcours } from "./CourseIllustration";
 import { Icon } from "./Icon";
-import { TuileParcours } from "./TuilesParcours";
 
-// Fond de la couverture par défaut : un dégradé pastel du parcours (style doux de la page d'accueil, 1er décembre 2026).
+// Fond de la couverture par défaut : la teinte claire du parcours (mêmes teintes que les tuiles de parcours).
 const FONDS: Record<Parcours, string> = {
-  academique: "bg-[radial-gradient(120%_100%_at_20%_0%,#E2E6FF,#F4F5FF_70%)]",
-  digital: "bg-[radial-gradient(120%_100%_at_20%_0%,#EDE6FF,#F8F5FF_70%)]",
-  business: "bg-[radial-gradient(120%_100%_at_20%_0%,#FFE3CF,#FFF6EE_70%)]",
+  academique: "bg-bleu-pale",
+  digital: "bg-premium-fond",
+  business: "bg-[#FFEDD9]",
 };
 
 // Le livre sans couverture : l'icône d'un livre, dans la couleur foncée du parcours.
@@ -33,8 +32,7 @@ type CouvertureProps = {
 
 /**
  * Image de couverture d'une formation, en 16:9 : l'image est cadrée sans déformation (le centre est gardé). Sans image,
- * la couverture par défaut aux couleurs du parcours, avec sa tuile en volume (toque, ampoule ou fusée : demande du
- * 1er décembre 2026, plutôt que la pile de formes). Décorative : le titre suit toujours.
+ * la couverture par défaut aux couleurs du parcours, avec son illustration. Décorative : le titre suit toujours.
  */
 export function Couverture({ src, parcours, sizes, prioritaire = false, format = "formation", className }: CouvertureProps) {
   const livre = format === "livre";
@@ -59,7 +57,7 @@ export function Couverture({ src, parcours, sizes, prioritaire = false, format =
         </span>
       ) : (
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-          <TuileParcours parcours={parcours} className="aspect-square h-[42%] max-h-20 min-h-12 w-auto -rotate-6" />
+          <CourseIllustration parcours={parcours} size={64} />
         </span>
       )}
     </div>

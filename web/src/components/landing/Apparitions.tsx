@@ -56,6 +56,9 @@ export function Apparitions() {
       window.clearTimeout(secours);
       mutations.disconnect();
       observateur.disconnect();
+      // En quittant la page d'accueil sans recharger (vers une fiche, le catalogue), rien ne doit rester caché là-bas.
+      racine.classList.remove("apparitions");
+      racine.removeAttribute("data-apparitions-pretes");
     };
   }, []);
   return null;

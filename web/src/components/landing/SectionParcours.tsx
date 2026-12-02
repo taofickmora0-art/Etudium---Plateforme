@@ -21,16 +21,18 @@ const PARCOURS: Record<CouleurParcours, { icone: IconSvgElement; fond: string; p
 function CarteParcours({ parcours, rang }: { parcours: (typeof PARCOURS_LANCEMENT)[number]; rang: number }) {
   const { icone, fond, photo, position } = PARCOURS[parcours.couleur] ?? PARCOURS.academique;
   return (
-    <div {...apparition(rang)} className="relative flex min-h-[520px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] bg-[#C9CEDF] p-3 max-sm:min-h-[400px] max-sm:rounded-[24px] max-sm:p-2">
+    <div {...apparition(rang)} className="relative flex min-h-[520px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] bg-[#C9CEDF] p-3 max-lg:min-h-[480px] max-lg:p-2 max-sm:min-h-[400px] max-sm:rounded-[24px]">
       <Photo fichier={photo} position={position} sizes="(max-width: 640px) 100vw, 420px" />
       <div className="verre verre-sombre flex flex-col gap-3 rounded-[22px] p-[18px] max-sm:gap-2.5 max-sm:rounded-[18px] max-sm:p-3.5">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className={cn("flex size-11 flex-none items-center justify-center rounded-[14px] max-sm:size-10", fond)}>
             <Icon icon={icone} size={22} />
           </span>
-          <h3 className="m-0 min-w-0 flex-1 text-[21px] leading-[26px] font-bold tracking-[-0.02em] text-white max-sm:text-lg max-sm:leading-6">{parcours.nom}</h3>
+          <h3 className="m-0 min-w-0 flex-1 text-[21px] leading-[26px] font-bold tracking-[-0.02em] text-white max-lg:text-[17px] max-lg:leading-[22px] max-sm:text-lg max-sm:leading-6">
+            {parcours.nom}
+          </h3>
         </div>
-        <p className="m-0 text-[14.5px] leading-[22px] text-pretty text-white/90 max-sm:text-[13px] max-sm:leading-[19px]">{parcours.description}</p>
+        <p className="m-0 text-[14.5px] leading-[22px] text-pretty text-white/90 max-lg:text-[13px] max-lg:leading-[19px]">{parcours.description}</p>
         <Link
           href={`/formations?parcours=${parcours.slug}`}
           className="focus-blanc mt-1 flex min-h-11 items-center justify-between gap-2 rounded-full bg-white/14 py-1.5 pr-1.5 pl-4 text-[14.5px] leading-5 font-semibold text-white no-underline transition-colors hover:bg-white/22 max-sm:text-sm"
@@ -66,7 +68,8 @@ export function SectionParcours() {
         chapeau="Chaque parcours regroupe des formations qui se complètent. D’autres parcours arriveront."
         centre
       />
-      <div className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 max-sm:mt-7 max-sm:gap-3">
+      {/* Trois colonnes dès la tablette, une au téléphone : jamais deux cartes puis une seule. */}
+      <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-3 max-lg:gap-3 max-sm:mt-7">
         {PARCOURS_LANCEMENT.map((p, i) => (
           <CarteParcours key={p.slug} parcours={p} rang={i} />
         ))}

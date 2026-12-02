@@ -29,10 +29,8 @@ describe("Couverture d'une formation", () => {
     expect(container.querySelector("img")).toBeNull();
     const cadre = container.firstElementChild!;
     expect(cadre).toHaveAttribute("data-parcours", "digital");
-    expect(cadre).toHaveClass("aspect-video");
-    expect(cadre.className).toContain("#EDE6FF"); // le dégradé pastel du parcours digital
-    // La tuile en volume du parcours (l'ampoule du digital), plutôt que la pile de formes (1er décembre 2026).
-    expect(cadre.querySelector("[data-tuile] svg")).not.toBeNull();
+    expect(cadre).toHaveClass("aspect-video", "bg-premium-fond");
+    expect(cadre.querySelector("svg")).not.toBeNull();
   });
 });
 
