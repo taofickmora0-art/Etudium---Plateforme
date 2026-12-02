@@ -39,7 +39,7 @@ export async function FormulesDepuisBase() {
 
 /**
  * La landing (NdLanding, spec du lot 1 §9), au style « Étudium Campus » depuis le 2 décembre 2026 : de vraies photos
- * d'étudiants africains, du verre façon iPhone, un surligneur jaune. Le haut de page, les faits en bref, le
+ * d'étudiants africains, du verre façon iPhone, un surligneur au bleu Étudium. Le haut de page, les faits en bref, le
  * positionnement (« pendant, en parallèle, après »), les parcours, les étapes, les formations, les formules, la communauté
  * et l'accompagnement, les questions fréquentes, l'appel final. Témoignages et chiffres sont absents tant qu'il n'y a ni
  * vrais témoignages ni chiffres parlants (Q11). Les formations et les prix des formules sont lus en base : ils arrivent

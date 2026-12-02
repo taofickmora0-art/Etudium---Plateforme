@@ -38,7 +38,7 @@ function CarteParcours({ parcours, rang }: { parcours: (typeof PARCOURS_LANCEMEN
           <span>
             Voir les formations du parcours <span className="sr-only">{parcours.nom}</span>
           </span>
-          <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-surligneur text-nuit">
+          <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-white text-bleu">
             <Icon icon={ArrowUpRight01Icon} size={16} />
           </span>
         </Link>

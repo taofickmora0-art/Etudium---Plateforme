@@ -49,7 +49,7 @@ const PHOTOS_MOMENTS = [
 
 /**
  * Ce qu'Étudium apporte, à chaque étape (positionnement du 1er décembre 2026) : trois cartes à photo, pendant les études,
- * en parallèle (la carte surlignée en jaune), après.
+ * en parallèle (la carte au bleu Étudium), après.
  */
 export function SectionMoments() {
   return (
@@ -81,7 +81,7 @@ export function SectionMoments() {
           <article
             key={moment.quand}
             {...apparition(i)}
-            className={cn(CARTE_CAMPUS, "flex flex-col p-3", i === 1 && "bg-surligneur")}
+            className={cn(CARTE_CAMPUS, "flex flex-col p-3", i === 1 && "bg-bleu")}
           >
             <div className="relative h-[300px] overflow-hidden rounded-[20px] bg-[#C9CEDF] max-sm:h-[210px] max-sm:rounded-[18px]">
               <Photo fichier={PHOTOS_MOMENTS[i].fichier} position={PHOTOS_MOMENTS[i].position} sizes="(max-width: 640px) 100vw, 420px" />
@@ -90,8 +90,10 @@ export function SectionMoments() {
               </span>
             </div>
             <div className="flex flex-col gap-2.5 px-3 pt-5 pb-3 max-sm:px-2 max-sm:pt-4 max-sm:pb-2">
-              <h3 className="m-0 text-2xl leading-[30px] font-bold tracking-[-0.025em] text-nuit max-sm:text-xl max-sm:leading-[26px]">{moment.titre}</h3>
-              <p className={cn("m-0 text-[15px] leading-6 text-pretty max-sm:text-sm max-sm:leading-[22px]", i === 1 ? "text-[#2B3050]" : "text-ardoise")}>{moment.texte}</p>
+              <h3 className={cn("m-0 text-2xl leading-[30px] font-bold tracking-[-0.025em] max-sm:text-xl max-sm:leading-[26px]", i === 1 ? "text-white" : "text-nuit")}>
+                {moment.titre}
+              </h3>
+              <p className={cn("m-0 text-[15px] leading-6 text-pretty max-sm:text-sm max-sm:leading-[22px]", i === 1 ? "text-white/85" : "text-ardoise")}>{moment.texte}</p>
             </div>
           </article>
         ))}
@@ -109,7 +111,7 @@ function TelephoneIllustre() {
     <div aria-hidden="true" data-illustration="telephone" className="mx-auto w-[300px] rounded-[50px] bg-nuit-carte p-2.5 shadow-[0_30px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/12">
       <div className="relative flex h-[600px] flex-col gap-3 overflow-hidden rounded-[40px] bg-[#EEF0F6] px-3.5 pt-11">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-surligneur text-sm font-bold text-nuit">A</span>
+          <span className="flex size-9 items-center justify-center rounded-full bg-bleu-pale text-sm font-bold text-bleu">A</span>
           <span className="flex flex-1 flex-col">
             <span className="text-[15px] leading-5 font-bold text-nuit">Bonjour, Aïcha</span>
             <span className="text-[11px] leading-4 text-discret">Continuez votre apprentissage.</span>
@@ -124,12 +126,12 @@ function TelephoneIllustre() {
             <span className="text-[10.5px] text-white/85">Formation en cours</span>
             <span className="flex items-center gap-2">
               <span className="flex-1 text-sm leading-[18px] font-semibold text-white">Maîtriser Microsoft Excel</span>
-              <span className="flex size-8 items-center justify-center rounded-full bg-surligneur text-nuit">
+              <span className="flex size-8 items-center justify-center rounded-full bg-white text-bleu">
                 <Icon icon={PlayIcon} size={14} />
               </span>
             </span>
             <span className="block h-1.5 overflow-hidden rounded-full bg-white/25">
-              <span className="block h-full w-[68%] rounded-full bg-surligneur" />
+              <span className="block h-full w-[68%] rounded-full bg-white" />
             </span>
             <span className="text-[10.5px] text-white/85">68 % terminé · Leçon 9 sur 14</span>
           </div>
@@ -182,7 +184,7 @@ export function SectionEtapes() {
                 aria-hidden="true"
                 className={cn(
                   "flex size-11 flex-none items-center justify-center rounded-full text-base font-bold max-sm:size-9 max-sm:text-sm",
-                  i === 0 ? "bg-surligneur text-nuit" : "bg-white/10 text-white",
+                  i === 0 ? "bg-bleu text-white" : "bg-white/10 text-white",
                 )}
               >
                 {i + 1}

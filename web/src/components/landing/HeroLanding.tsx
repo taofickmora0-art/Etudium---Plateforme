@@ -33,7 +33,7 @@ export function HeroLanding() {
       <div className="flex min-w-0 flex-col justify-center gap-6 px-[clamp(12px,3.2vw,44px)] py-[clamp(20px,3.6vw,48px)] max-sm:gap-5 max-sm:px-3 max-sm:pt-5 max-sm:pb-3">
         <div {...apparition(0)}>
           <Surtitre>
-            <span aria-hidden="true" className="size-2 rounded-full bg-surligneur ring-4 ring-surligneur/30" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-bleu ring-4 ring-bleu/20" />
             Pour les étudiants et les jeunes diplômés
           </Surtitre>
         </div>

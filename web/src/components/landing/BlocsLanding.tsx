@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 // Briques communes aux sections de la landing (NdLanding, annexe 1.12 §0.2), au style « Étudium Campus » depuis le
 // 2 décembre 2026 : de vraies photos d'étudiants africains, du verre façon iPhone posé dessus, des titres gras et un
-// surligneur jaune sur un à trois mots clés.
+// surligneur au bleu Étudium sur un à trois mots clés.
 
 /** Section sur fond blanc (SECTION-BLANCHE). */
 export const SECTION_BLANCHE = "box-border min-w-0 rounded-panneau bg-panneau p-[clamp(28px,5vw,64px)] max-sm:px-5 max-sm:py-7";

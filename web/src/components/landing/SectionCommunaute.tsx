@@ -48,7 +48,7 @@ function ConversationIllustree() {
         </div>
       ))}
       <div className="flex items-center gap-2.5 self-end rounded-[20px_20px_6px_20px] bg-bleu py-2 pr-3.5 pl-2 text-white">
-        <span className="flex size-8 items-center justify-center rounded-full bg-surligneur text-nuit">
+        <span className="flex size-8 items-center justify-center rounded-full bg-white text-bleu">
           <Icon icon={PlayIcon} size={13} />
         </span>
         <span className="flex h-6 items-center gap-[3px]">
@@ -129,7 +129,7 @@ export function SectionCommunaute() {
           <div aria-hidden="true" className="mt-2 flex items-end gap-3 max-sm:gap-2">
             {[
               { titre: "Méthodo du mémoire", fond: "bg-bleu text-white", h: "h-[118px]" },
-              { titre: "Excel pas à pas", fond: "bg-surligneur text-nuit", h: "h-[130px]" },
+              { titre: "Excel pas à pas", fond: "bg-bleu-pale text-bleu", h: "h-[130px]" },
               { titre: "Le guide du freelance", fond: "bg-digital-fonce text-white", h: "h-[112px]" },
               { titre: "Créer son entreprise", fond: "bg-nuit text-white", h: "h-[124px]" },
             ].map((livre) => (
@@ -184,7 +184,7 @@ export function SectionCommunaute() {
       <ul {...apparition(0)} className="m-0 grid list-none grid-cols-4 gap-x-8 gap-y-6 rounded-[28px] bg-nuit p-8 max-lg:grid-cols-2 max-sm:grid-cols-1 max-sm:rounded-[24px] max-sm:p-5">
         {ATOUTS.map((atout, i) => (
           <li key={atout.titre} className="flex min-w-0 items-start gap-3.5">
-            <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-[14px] bg-white/8 text-surligneur">
+            <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-[14px] bg-white/8 text-bleu-moyen">
               <Icon icon={ICONES_ATOUTS[i] ?? Video01Icon} size={21} />
             </span>
             <span className="flex flex-col gap-1">

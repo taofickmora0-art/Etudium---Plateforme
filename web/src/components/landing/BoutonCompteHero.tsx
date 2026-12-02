@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Le bouton principal : l'inscription pour un visiteur, l'espace membre pour un compte connecté. `campus` : la pilule
- * bleue de la page d'accueil (style « Étudium Campus », 2 décembre 2026), avec sa pastille jaune et sa flèche ; sinon le
+ * bleue de la page d'accueil (style « Étudium Campus », 2 décembre 2026), avec sa pastille blanche et sa flèche ; sinon le
  * bouton bleu des autres pages publiques (appel final des fiches).
  */
 export function BoutonCompteHero({ campus = false, className }: { campus?: boolean; className?: string }) {
@@ -24,7 +24,7 @@ export function BoutonCompteHero({ campus = false, className }: { campus?: boole
         )}
       >
         <span>{libelle}</span>
-        <span aria-hidden="true" className="flex size-10 flex-none items-center justify-center rounded-full bg-surligneur text-nuit">
+        <span aria-hidden="true" className="flex size-10 flex-none items-center justify-center rounded-full bg-white text-bleu">
           <Icon icon={ArrowUpRight01Icon} size={18} />
         </span>
       </Link>

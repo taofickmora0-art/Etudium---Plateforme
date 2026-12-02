@@ -67,10 +67,9 @@
 
   --color-etoile: #f5c02c;
 
-  /* La page d'accueil « Étudium Campus » (2 décembre 2026) : les sections sombres et le surligneur des mots clés. */
+  /* La page d'accueil « Étudium Campus » (2 décembre 2026) : les sections sombres. */
   --color-nuit: #0a0e33;
   --color-nuit-carte: #1b2156;
-  --color-surligneur: #ffd43b;
 
   /* Arrondis (planche « Fondations » et relevés) */
   --radius-etiquette: 4px;
@@ -262,10 +261,13 @@ body {
     }
   }
 
-  /* Le surligneur des mots clés d'un titre de la page d'accueil : un à trois mots, pas plus. */
+  /*
+   * Le surligneur des mots clés d'un titre de la page d'accueil, au bleu Étudium (le jaune n'est pas la marque, demande du
+   * 2 décembre 2026) : un à trois mots, en blanc sur bleu.
+   */
   .surligneur {
-    background: var(--color-surligneur);
-    color: var(--color-nuit);
+    background: var(--color-bleu);
+    color: #ffffff;
     padding: 0 0.14em;
     border-radius: 0.2em;
     -webkit-box-decoration-break: clone;
